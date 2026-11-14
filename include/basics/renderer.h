@@ -7,6 +7,10 @@
 #include <vector>
 class Renderer
 {
+private:
+    void setUniform(unsigned int shader, const std::string &name, UniformValue value) const;
+    void useMaterial(const Material &material) const;
+
 public:
     Renderer();
 

@@ -4,8 +4,12 @@
 
 class Texture
 {
+private:
+    unsigned int m_id;
+
 public:
     Texture(unsigned char *data, GLenum textureType, GLenum slot, GLenum format);
+    ~Texture();
 
     unsigned int getId();
 };

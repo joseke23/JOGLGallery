@@ -6,6 +6,7 @@
 
 class Model
 {
+
 public:
     glm::mat4 modelMatrix;
     Mesh *mesh;
