@@ -10,7 +10,7 @@ class Renderer
 public:
     Renderer();
 
-    void renderModel(Model model, std::vector<Light> lights, Camera camera);
-    void renderModels(std::vector<Model> models, std::vector<Light> lights, Camera camera);
+    void renderModel(const Model &model, const std::vector<Light> &lights, const Camera &camera);
+    void renderModels(const std::vector<Model> &models, const std::vector<Light> &lights, const Camera &camera);
 };
 #endif
