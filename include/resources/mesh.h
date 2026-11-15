@@ -1,21 +1,25 @@
 #ifndef MESH_H
 #define MESH_H
+#include <glad/glad.h>
 
 class Mesh
 {
-private:
-    unsigned int m_vaoId;
-    unsigned int m_vboId;
-    unsigned int m_eboId;
+    friend class Renderer;
 
 public:
     Mesh(float vertices[], int indices[]);
+    // Currently assumes default VAO specification
+    // position attribute: 0, color attribute: 1, texture coord attribute: 2
+
     ~Mesh();
 
-    // CHANGE VOID TYPE
-    unsigned int getVAOId();
-    // Not sure if these are needed
-    unsigned int getVBOId();
-    unsigned int getEBOId();
+protected:
+    // Ways to protect the IDs?
+    unsigned int m_vaoId;
+    unsigned int m_vboId;
+    unsigned int m_eboId;
+    unsigned int m_indexCount;
+    // Always draws the full object
+    void draw(int drawMode) const;
 };
 #endif

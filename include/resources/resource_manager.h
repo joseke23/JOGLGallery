@@ -4,6 +4,7 @@
 #include "shader.h"
 #include "texture.h"
 #include "mesh.h"
+#include "material.h"
 
 #include <string>
 #include <map>
@@ -22,11 +23,17 @@ private:
     // Meshes from procedural generation
     Mesh createSphereMesh(float radius, int sectorCount, int stackCount);
     Mesh createCubeMesh(float size);
+    Mesh createPlaneMesh(float width, float length);
 
 public:
-    static Shader getShader(const std::string &shaderName);
-    static Texture getTexture(const std::string &textureName);
-    static Mesh getMesh(const std::string &meshName);
+    // Could be more fancy to manage unloading resources
+    // Get will create the resource if it doesn't exist, otherwise return the existing one
+    const Material *getMaterial(const std::string &materialName);
+    const Mesh *getMesh(const std::string &meshName);
+
+    // Should not have to use these
+    const Shader *getShader(const std::string &shaderName);
+    const Texture *getTexture(const std::string &textureName);
 };
 
 #endif

@@ -4,6 +4,8 @@
 
 class Texture
 {
+    friend class Renderer;
+
 private:
     unsigned int m_id;
 
@@ -11,6 +13,7 @@ public:
     Texture(unsigned char *data, GLenum textureType, GLenum slot, GLenum format);
     ~Texture();
 
-    unsigned int getId();
+protected:
+    void bind() const;
 };
 #endif

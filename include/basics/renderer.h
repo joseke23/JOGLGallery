@@ -1,6 +1,9 @@
 #ifndef RENDERER
 #define RENDERER
 
+#include <glad/glad.h>
+#include <GLFW/glfw3.h>
+
 #include "model.h"
 #include "light.h"
 #include "camera.h"
@@ -10,6 +13,8 @@ class Renderer
 private:
     void setUniform(unsigned int shader, const std::string &name, UniformValue value) const;
     void useMaterial(const Material &material) const;
+    void loadShader(const Shader &shader) const;
+    void drawMesh(const Mesh &mesh) const;
 
 public:
     Renderer();

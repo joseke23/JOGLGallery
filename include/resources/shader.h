@@ -6,21 +6,29 @@
 #include <variant>
 #include <glm/glm.hpp>
 #include <texture.h>
+#include <iostream>
 using UniformValue = std::variant<int, float, glm::vec2, glm::vec3, glm::vec4, glm::mat4, Texture *>;
+
+enum class ShaderType
+{
+    Vertex,
+    Fragment,
+    Program
+};
 
 class Shader
 {
 private:
-    unsigned int m_id;
+    unsigned int m_programId;
 
-    bool compileShader(unsigned int shader, const std::string &source);
+    bool
+    logErrors(unsigned int shader, ShaderType type);
 
 public:
     Shader(std::string vertexShader, std::string fragmentShader);
     ~Shader();
 
-    unsigned int getId();
-
-    // Eventually write some stuff to help with uniform handling
+    void use() const;
+    void setUniform(const std::string &name, UniformValue value) const;
 };
 #endif
