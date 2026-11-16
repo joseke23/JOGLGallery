@@ -1,6 +1,6 @@
 #include "material.h"
 
-Material::Material(const Shader *shader, const std::map<std::string, UniformValue> &uniformBindings = {})
+Material::Material(const Shader *shader, const std::map<std::string, UniformValue> &uniformBindings)
 	: m_shader(shader), m_uniformBindings(uniformBindings)
 {
 }

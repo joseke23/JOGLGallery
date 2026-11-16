@@ -1,9 +1,9 @@
 #ifndef MATERIAL_H
 #define MATERIAL_H
-#include <resource_manager.h>
 
 #include <string>
 #include <map>
+#include "shader.h"
 
 class Material
 {

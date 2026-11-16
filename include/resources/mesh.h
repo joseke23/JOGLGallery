@@ -1,17 +1,23 @@
 #ifndef MESH_H
 #define MESH_H
 #include <glad/glad.h>
+#include <vector>
 
 class Mesh
 {
     friend class Renderer;
 
 public:
-    Mesh(float vertices[], int indices[]);
+    Mesh(std::vector<float> vertices, std::vector<unsigned int> indices);
     // Currently assumes default VAO specification
     // position attribute: 0, color attribute: 1, texture coord attribute: 2
 
     ~Mesh();
+
+    Mesh(const Mesh &) = delete;
+    Mesh &operator=(const Mesh &) = delete;
+    Mesh(Mesh &&o) noexcept;
+    Mesh &operator=(Mesh &&o) noexcept;
 
 protected:
     // Ways to protect the IDs?

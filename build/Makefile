@@ -129,6 +129,78 @@ main/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/build
 .PHONY : main/fast
 
+src/basics/camera.o: src/basics/camera.cpp.o
+.PHONY : src/basics/camera.o
+
+# target to build an object file
+src/basics/camera.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/basics/camera.cpp.o
+.PHONY : src/basics/camera.cpp.o
+
+src/basics/camera.i: src/basics/camera.cpp.i
+.PHONY : src/basics/camera.i
+
+# target to preprocess a source file
+src/basics/camera.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/basics/camera.cpp.i
+.PHONY : src/basics/camera.cpp.i
+
+src/basics/camera.s: src/basics/camera.cpp.s
+.PHONY : src/basics/camera.s
+
+# target to generate assembly for a file
+src/basics/camera.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/basics/camera.cpp.s
+.PHONY : src/basics/camera.cpp.s
+
+src/basics/model.o: src/basics/model.cpp.o
+.PHONY : src/basics/model.o
+
+# target to build an object file
+src/basics/model.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/basics/model.cpp.o
+.PHONY : src/basics/model.cpp.o
+
+src/basics/model.i: src/basics/model.cpp.i
+.PHONY : src/basics/model.i
+
+# target to preprocess a source file
+src/basics/model.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/basics/model.cpp.i
+.PHONY : src/basics/model.cpp.i
+
+src/basics/model.s: src/basics/model.cpp.s
+.PHONY : src/basics/model.s
+
+# target to generate assembly for a file
+src/basics/model.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/basics/model.cpp.s
+.PHONY : src/basics/model.cpp.s
+
+src/basics/renderer.o: src/basics/renderer.cpp.o
+.PHONY : src/basics/renderer.o
+
+# target to build an object file
+src/basics/renderer.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/basics/renderer.cpp.o
+.PHONY : src/basics/renderer.cpp.o
+
+src/basics/renderer.i: src/basics/renderer.cpp.i
+.PHONY : src/basics/renderer.i
+
+# target to preprocess a source file
+src/basics/renderer.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/basics/renderer.cpp.i
+.PHONY : src/basics/renderer.cpp.i
+
+src/basics/renderer.s: src/basics/renderer.cpp.s
+.PHONY : src/basics/renderer.s
+
+# target to generate assembly for a file
+src/basics/renderer.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/basics/renderer.cpp.s
+.PHONY : src/basics/renderer.cpp.s
+
 src/glad.o: src/glad.c.o
 .PHONY : src/glad.o
 
@@ -177,6 +249,126 @@ src/main.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/main.cpp.s
 .PHONY : src/main.cpp.s
 
+src/resources/material.o: src/resources/material.cpp.o
+.PHONY : src/resources/material.o
+
+# target to build an object file
+src/resources/material.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/resources/material.cpp.o
+.PHONY : src/resources/material.cpp.o
+
+src/resources/material.i: src/resources/material.cpp.i
+.PHONY : src/resources/material.i
+
+# target to preprocess a source file
+src/resources/material.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/resources/material.cpp.i
+.PHONY : src/resources/material.cpp.i
+
+src/resources/material.s: src/resources/material.cpp.s
+.PHONY : src/resources/material.s
+
+# target to generate assembly for a file
+src/resources/material.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/resources/material.cpp.s
+.PHONY : src/resources/material.cpp.s
+
+src/resources/mesh.o: src/resources/mesh.cpp.o
+.PHONY : src/resources/mesh.o
+
+# target to build an object file
+src/resources/mesh.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/resources/mesh.cpp.o
+.PHONY : src/resources/mesh.cpp.o
+
+src/resources/mesh.i: src/resources/mesh.cpp.i
+.PHONY : src/resources/mesh.i
+
+# target to preprocess a source file
+src/resources/mesh.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/resources/mesh.cpp.i
+.PHONY : src/resources/mesh.cpp.i
+
+src/resources/mesh.s: src/resources/mesh.cpp.s
+.PHONY : src/resources/mesh.s
+
+# target to generate assembly for a file
+src/resources/mesh.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/resources/mesh.cpp.s
+.PHONY : src/resources/mesh.cpp.s
+
+src/resources/resource_manager.o: src/resources/resource_manager.cpp.o
+.PHONY : src/resources/resource_manager.o
+
+# target to build an object file
+src/resources/resource_manager.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/resources/resource_manager.cpp.o
+.PHONY : src/resources/resource_manager.cpp.o
+
+src/resources/resource_manager.i: src/resources/resource_manager.cpp.i
+.PHONY : src/resources/resource_manager.i
+
+# target to preprocess a source file
+src/resources/resource_manager.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/resources/resource_manager.cpp.i
+.PHONY : src/resources/resource_manager.cpp.i
+
+src/resources/resource_manager.s: src/resources/resource_manager.cpp.s
+.PHONY : src/resources/resource_manager.s
+
+# target to generate assembly for a file
+src/resources/resource_manager.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/resources/resource_manager.cpp.s
+.PHONY : src/resources/resource_manager.cpp.s
+
+src/resources/shader.o: src/resources/shader.cpp.o
+.PHONY : src/resources/shader.o
+
+# target to build an object file
+src/resources/shader.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/resources/shader.cpp.o
+.PHONY : src/resources/shader.cpp.o
+
+src/resources/shader.i: src/resources/shader.cpp.i
+.PHONY : src/resources/shader.i
+
+# target to preprocess a source file
+src/resources/shader.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/resources/shader.cpp.i
+.PHONY : src/resources/shader.cpp.i
+
+src/resources/shader.s: src/resources/shader.cpp.s
+.PHONY : src/resources/shader.s
+
+# target to generate assembly for a file
+src/resources/shader.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/resources/shader.cpp.s
+.PHONY : src/resources/shader.cpp.s
+
+src/resources/texture.o: src/resources/texture.cpp.o
+.PHONY : src/resources/texture.o
+
+# target to build an object file
+src/resources/texture.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/resources/texture.cpp.o
+.PHONY : src/resources/texture.cpp.o
+
+src/resources/texture.i: src/resources/texture.cpp.i
+.PHONY : src/resources/texture.i
+
+# target to preprocess a source file
+src/resources/texture.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/resources/texture.cpp.i
+.PHONY : src/resources/texture.cpp.i
+
+src/resources/texture.s: src/resources/texture.cpp.s
+.PHONY : src/resources/texture.s
+
+# target to generate assembly for a file
+src/resources/texture.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/resources/texture.cpp.s
+.PHONY : src/resources/texture.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -186,12 +378,36 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... main"
+	@echo "... src/basics/camera.o"
+	@echo "... src/basics/camera.i"
+	@echo "... src/basics/camera.s"
+	@echo "... src/basics/model.o"
+	@echo "... src/basics/model.i"
+	@echo "... src/basics/model.s"
+	@echo "... src/basics/renderer.o"
+	@echo "... src/basics/renderer.i"
+	@echo "... src/basics/renderer.s"
 	@echo "... src/glad.o"
 	@echo "... src/glad.i"
 	@echo "... src/glad.s"
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"
+	@echo "... src/resources/material.o"
+	@echo "... src/resources/material.i"
+	@echo "... src/resources/material.s"
+	@echo "... src/resources/mesh.o"
+	@echo "... src/resources/mesh.i"
+	@echo "... src/resources/mesh.s"
+	@echo "... src/resources/resource_manager.o"
+	@echo "... src/resources/resource_manager.i"
+	@echo "... src/resources/resource_manager.s"
+	@echo "... src/resources/shader.o"
+	@echo "... src/resources/shader.i"
+	@echo "... src/resources/shader.s"
+	@echo "... src/resources/texture.o"
+	@echo "... src/resources/texture.i"
+	@echo "... src/resources/texture.s"
 .PHONY : help
 
 

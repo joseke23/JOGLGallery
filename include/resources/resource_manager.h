@@ -10,7 +10,11 @@
 #include <fstream>
 #include <sstream>
 #include <iostream>
-#include <stb_image.h>
+#include <map>
+#include <stb/stb_image.h>
+#include <regex>
+
+#include <glm/gtc/constants.hpp>
 
 namespace fs = std::filesystem;
 /*
@@ -38,9 +42,6 @@ private:
     std::map<std::string, Texture> m_textures;
     std::map<std::string, Mesh> m_meshes;
     std::map<std::string, Material> m_materials;
-    // Shaders and textures from files
-    Shader loadShader(const std::string &shaderFilename);
-    Texture loadTexture(const std::string &textureFilename);
 
     // Meshes from procedural generation
     Mesh createSphereMesh(float radius, int sectorCount, int stackCount);

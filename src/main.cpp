@@ -1,5 +1,13 @@
+#define STB_IMAGE_IMPLEMENTATION
+#include <glad/glad.h>
+#include <GLFW/glfw3.h>
+#include <glm/glm.hpp>
 #include <iostream>
 #include <renderer.h>
+#include <resource_manager.h>
+#include <model.h>
+#include <camera.h>
+#include <light.h>
 
 void framebuffer_size_callback(GLFWwindow *window, int width, int height)
 {
@@ -37,11 +45,20 @@ int main()
         return -1;
     }
 
+    ResourceManager resourceManager("assets/");
+    const Material *material = resourceManager.getMaterial("test");
+    const Mesh *mesh(resourceManager.getMesh("cube"));
+    const Model model(mesh, material, glm::mat4(1.0f));
+    Renderer renderer;
+
+    // Render loop
     while (!glfwWindowShouldClose(window))
     {
         processInput(window);
         glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT);
+
+        renderer.renderModel(model, {}, Camera(glm::vec3(0.0f, 0.0f, 3.0f)));
 
         glfwSwapBuffers(window);
         glfwPollEvents();

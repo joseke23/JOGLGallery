@@ -5,13 +5,13 @@
 # compile CXX with /usr/bin/c++
 C_DEFINES = 
 
-C_INCLUDES = -I/home/jose/Documents/Assessments/JOGLGallery/external
+C_INCLUDES = -I/home/jose/Documents/Assessments/JOGLGallery/external -I/home/jose/Documents/Assessments/JOGLGallery/include/basics -I/home/jose/Documents/Assessments/JOGLGallery/include/resources -I/home/jose/Documents/Assessments/JOGLGallery/include/scene_graph
 
 C_FLAGS = 
 
 CXX_DEFINES = 
 
-CXX_INCLUDES = -I/home/jose/Documents/Assessments/JOGLGallery/external
+CXX_INCLUDES = -I/home/jose/Documents/Assessments/JOGLGallery/external -I/home/jose/Documents/Assessments/JOGLGallery/include/basics -I/home/jose/Documents/Assessments/JOGLGallery/include/resources -I/home/jose/Documents/Assessments/JOGLGallery/include/scene_graph
 
 CXX_FLAGS = 
 

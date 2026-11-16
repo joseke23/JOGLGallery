@@ -1,9 +1,9 @@
 #include "model.h"
 
-Model::Model(const Mesh *mesh, const Material *material, glm::mat4 modelMatrix = glm::mat4(1.0f))
+Model::Model(const Mesh *mesh, const Material *material, glm::mat4 modelMatrix)
 	: mesh(mesh), material(material), modelMatrix(modelMatrix) {};
 
-Model::Model(ResourceManager resourceManager, std::string meshName, std::string materialName, glm::mat4 modelMatrix = glm::mat4(1.0f))
+Model::Model(ResourceManager resourceManager, std::string meshName, std::string materialName, glm::mat4 modelMatrix)
 	: modelMatrix(modelMatrix)
 {
 	this->mesh = resourceManager.getMesh(meshName);

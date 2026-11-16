@@ -28,6 +28,11 @@ public:
     Shader(std::string vertexShader, std::string fragmentShader);
     ~Shader();
 
+    Shader(const Shader &) = delete;
+    Shader &operator=(const Shader &) = delete;
+    Shader(Shader &&o) noexcept;
+    Shader &operator=(Shader &&o) noexcept;
+
     void use() const;
     void setUniform(const std::string &name, UniformValue value) const;
 };

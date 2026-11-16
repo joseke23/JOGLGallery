@@ -4,6 +4,14 @@ main: \
   /usr/lib/gcc/x86_64-pc-linux-gnu/16/crtbeginS.o \
   CMakeFiles/main.dir/src/main.cpp.o \
   CMakeFiles/main.dir/src/glad.c.o \
+  CMakeFiles/main.dir/src/resources/resource_manager.cpp.o \
+  CMakeFiles/main.dir/src/resources/texture.cpp.o \
+  CMakeFiles/main.dir/src/resources/mesh.cpp.o \
+  CMakeFiles/main.dir/src/resources/material.cpp.o \
+  CMakeFiles/main.dir/src/resources/shader.cpp.o \
+  CMakeFiles/main.dir/src/basics/renderer.cpp.o \
+  CMakeFiles/main.dir/src/basics/camera.cpp.o \
+  CMakeFiles/main.dir/src/basics/model.cpp.o \
   /usr/lib/gcc/x86_64-pc-linux-gnu/16/../../../../lib/libglfw.so \
   /usr/lib/gcc/x86_64-pc-linux-gnu/16/libstdc++.so \
   /usr/lib/gcc/x86_64-pc-linux-gnu/16/../../../../lib/libm.so \
@@ -46,6 +54,22 @@ main: \
 CMakeFiles/main.dir/src/main.cpp.o:
 
 CMakeFiles/main.dir/src/glad.c.o:
+
+CMakeFiles/main.dir/src/resources/resource_manager.cpp.o:
+
+CMakeFiles/main.dir/src/resources/texture.cpp.o:
+
+CMakeFiles/main.dir/src/resources/mesh.cpp.o:
+
+CMakeFiles/main.dir/src/resources/material.cpp.o:
+
+CMakeFiles/main.dir/src/resources/shader.cpp.o:
+
+CMakeFiles/main.dir/src/basics/renderer.cpp.o:
+
+CMakeFiles/main.dir/src/basics/camera.cpp.o:
+
+CMakeFiles/main.dir/src/basics/model.cpp.o:
 
 /usr/lib/gcc/x86_64-pc-linux-gnu/16/../../../../lib/libglfw.so:
 

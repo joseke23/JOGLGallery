@@ -1,6 +1,6 @@
 #include "shader.h"
 
-bool logErrors(unsigned int shader, ShaderType type)
+bool Shader::logErrors(unsigned int shader, ShaderType type)
 {
 	int success;
 	char infoLog[1024];
@@ -85,10 +85,12 @@ Shader::~Shader()
 
 void Shader::use() const
 {
+	std::cout << "Using shader program: " << m_programId << std::endl;
 	glUseProgram(m_programId);
 }
 void Shader::setUniform(const std::string &name, UniformValue value) const
 {
+	return;
 	GLint location = glGetUniformLocation(m_programId, name.c_str());
 	if (location == -1)
 	{
@@ -127,4 +129,10 @@ void Shader::setUniform(const std::string &name, UniformValue value) const
         {
             // Handle texture uniforms
         } }, value);
+}
+
+Shader::Shader(Shader &&o) noexcept
+	: m_programId(o.m_programId)
+{
+	o.m_programId = 0;
 }

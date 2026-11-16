@@ -9,7 +9,15 @@ set(CMAKE_DEPENDS_LANGUAGES
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/jose/Documents/Assessments/JOGLGallery/src/glad.c" "CMakeFiles/main.dir/src/glad.c.o" "gcc" "CMakeFiles/main.dir/src/glad.c.o.d"
+  "/home/jose/Documents/Assessments/JOGLGallery/src/basics/camera.cpp" "CMakeFiles/main.dir/src/basics/camera.cpp.o" "gcc" "CMakeFiles/main.dir/src/basics/camera.cpp.o.d"
+  "/home/jose/Documents/Assessments/JOGLGallery/src/basics/model.cpp" "CMakeFiles/main.dir/src/basics/model.cpp.o" "gcc" "CMakeFiles/main.dir/src/basics/model.cpp.o.d"
+  "/home/jose/Documents/Assessments/JOGLGallery/src/basics/renderer.cpp" "CMakeFiles/main.dir/src/basics/renderer.cpp.o" "gcc" "CMakeFiles/main.dir/src/basics/renderer.cpp.o.d"
   "/home/jose/Documents/Assessments/JOGLGallery/src/main.cpp" "CMakeFiles/main.dir/src/main.cpp.o" "gcc" "CMakeFiles/main.dir/src/main.cpp.o.d"
+  "/home/jose/Documents/Assessments/JOGLGallery/src/resources/material.cpp" "CMakeFiles/main.dir/src/resources/material.cpp.o" "gcc" "CMakeFiles/main.dir/src/resources/material.cpp.o.d"
+  "/home/jose/Documents/Assessments/JOGLGallery/src/resources/mesh.cpp" "CMakeFiles/main.dir/src/resources/mesh.cpp.o" "gcc" "CMakeFiles/main.dir/src/resources/mesh.cpp.o.d"
+  "/home/jose/Documents/Assessments/JOGLGallery/src/resources/resource_manager.cpp" "CMakeFiles/main.dir/src/resources/resource_manager.cpp.o" "gcc" "CMakeFiles/main.dir/src/resources/resource_manager.cpp.o.d"
+  "/home/jose/Documents/Assessments/JOGLGallery/src/resources/shader.cpp" "CMakeFiles/main.dir/src/resources/shader.cpp.o" "gcc" "CMakeFiles/main.dir/src/resources/shader.cpp.o.d"
+  "/home/jose/Documents/Assessments/JOGLGallery/src/resources/texture.cpp" "CMakeFiles/main.dir/src/resources/texture.cpp.o" "gcc" "CMakeFiles/main.dir/src/resources/texture.cpp.o.d"
   "" "main" "gcc" "CMakeFiles/main.dir/link.d"
   )
 

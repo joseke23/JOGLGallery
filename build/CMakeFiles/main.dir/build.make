@@ -100,20 +100,148 @@ CMakeFiles/main.dir/src/glad.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/main.dir/src/glad.c.s"
 	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/jose/Documents/Assessments/JOGLGallery/src/glad.c -o CMakeFiles/main.dir/src/glad.c.s
 
+CMakeFiles/main.dir/src/resources/resource_manager.cpp.o: CMakeFiles/main.dir/flags.make
+CMakeFiles/main.dir/src/resources/resource_manager.cpp.o: /home/jose/Documents/Assessments/JOGLGallery/src/resources/resource_manager.cpp
+CMakeFiles/main.dir/src/resources/resource_manager.cpp.o: CMakeFiles/main.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/jose/Documents/Assessments/JOGLGallery/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/main.dir/src/resources/resource_manager.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/main.dir/src/resources/resource_manager.cpp.o -MF CMakeFiles/main.dir/src/resources/resource_manager.cpp.o.d -o CMakeFiles/main.dir/src/resources/resource_manager.cpp.o -c /home/jose/Documents/Assessments/JOGLGallery/src/resources/resource_manager.cpp
+
+CMakeFiles/main.dir/src/resources/resource_manager.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/main.dir/src/resources/resource_manager.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/jose/Documents/Assessments/JOGLGallery/src/resources/resource_manager.cpp > CMakeFiles/main.dir/src/resources/resource_manager.cpp.i
+
+CMakeFiles/main.dir/src/resources/resource_manager.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/main.dir/src/resources/resource_manager.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/jose/Documents/Assessments/JOGLGallery/src/resources/resource_manager.cpp -o CMakeFiles/main.dir/src/resources/resource_manager.cpp.s
+
+CMakeFiles/main.dir/src/resources/texture.cpp.o: CMakeFiles/main.dir/flags.make
+CMakeFiles/main.dir/src/resources/texture.cpp.o: /home/jose/Documents/Assessments/JOGLGallery/src/resources/texture.cpp
+CMakeFiles/main.dir/src/resources/texture.cpp.o: CMakeFiles/main.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/jose/Documents/Assessments/JOGLGallery/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/main.dir/src/resources/texture.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/main.dir/src/resources/texture.cpp.o -MF CMakeFiles/main.dir/src/resources/texture.cpp.o.d -o CMakeFiles/main.dir/src/resources/texture.cpp.o -c /home/jose/Documents/Assessments/JOGLGallery/src/resources/texture.cpp
+
+CMakeFiles/main.dir/src/resources/texture.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/main.dir/src/resources/texture.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/jose/Documents/Assessments/JOGLGallery/src/resources/texture.cpp > CMakeFiles/main.dir/src/resources/texture.cpp.i
+
+CMakeFiles/main.dir/src/resources/texture.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/main.dir/src/resources/texture.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/jose/Documents/Assessments/JOGLGallery/src/resources/texture.cpp -o CMakeFiles/main.dir/src/resources/texture.cpp.s
+
+CMakeFiles/main.dir/src/resources/mesh.cpp.o: CMakeFiles/main.dir/flags.make
+CMakeFiles/main.dir/src/resources/mesh.cpp.o: /home/jose/Documents/Assessments/JOGLGallery/src/resources/mesh.cpp
+CMakeFiles/main.dir/src/resources/mesh.cpp.o: CMakeFiles/main.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/jose/Documents/Assessments/JOGLGallery/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/main.dir/src/resources/mesh.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/main.dir/src/resources/mesh.cpp.o -MF CMakeFiles/main.dir/src/resources/mesh.cpp.o.d -o CMakeFiles/main.dir/src/resources/mesh.cpp.o -c /home/jose/Documents/Assessments/JOGLGallery/src/resources/mesh.cpp
+
+CMakeFiles/main.dir/src/resources/mesh.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/main.dir/src/resources/mesh.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/jose/Documents/Assessments/JOGLGallery/src/resources/mesh.cpp > CMakeFiles/main.dir/src/resources/mesh.cpp.i
+
+CMakeFiles/main.dir/src/resources/mesh.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/main.dir/src/resources/mesh.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/jose/Documents/Assessments/JOGLGallery/src/resources/mesh.cpp -o CMakeFiles/main.dir/src/resources/mesh.cpp.s
+
+CMakeFiles/main.dir/src/resources/material.cpp.o: CMakeFiles/main.dir/flags.make
+CMakeFiles/main.dir/src/resources/material.cpp.o: /home/jose/Documents/Assessments/JOGLGallery/src/resources/material.cpp
+CMakeFiles/main.dir/src/resources/material.cpp.o: CMakeFiles/main.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/jose/Documents/Assessments/JOGLGallery/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/main.dir/src/resources/material.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/main.dir/src/resources/material.cpp.o -MF CMakeFiles/main.dir/src/resources/material.cpp.o.d -o CMakeFiles/main.dir/src/resources/material.cpp.o -c /home/jose/Documents/Assessments/JOGLGallery/src/resources/material.cpp
+
+CMakeFiles/main.dir/src/resources/material.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/main.dir/src/resources/material.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/jose/Documents/Assessments/JOGLGallery/src/resources/material.cpp > CMakeFiles/main.dir/src/resources/material.cpp.i
+
+CMakeFiles/main.dir/src/resources/material.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/main.dir/src/resources/material.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/jose/Documents/Assessments/JOGLGallery/src/resources/material.cpp -o CMakeFiles/main.dir/src/resources/material.cpp.s
+
+CMakeFiles/main.dir/src/resources/shader.cpp.o: CMakeFiles/main.dir/flags.make
+CMakeFiles/main.dir/src/resources/shader.cpp.o: /home/jose/Documents/Assessments/JOGLGallery/src/resources/shader.cpp
+CMakeFiles/main.dir/src/resources/shader.cpp.o: CMakeFiles/main.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/jose/Documents/Assessments/JOGLGallery/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/main.dir/src/resources/shader.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/main.dir/src/resources/shader.cpp.o -MF CMakeFiles/main.dir/src/resources/shader.cpp.o.d -o CMakeFiles/main.dir/src/resources/shader.cpp.o -c /home/jose/Documents/Assessments/JOGLGallery/src/resources/shader.cpp
+
+CMakeFiles/main.dir/src/resources/shader.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/main.dir/src/resources/shader.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/jose/Documents/Assessments/JOGLGallery/src/resources/shader.cpp > CMakeFiles/main.dir/src/resources/shader.cpp.i
+
+CMakeFiles/main.dir/src/resources/shader.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/main.dir/src/resources/shader.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/jose/Documents/Assessments/JOGLGallery/src/resources/shader.cpp -o CMakeFiles/main.dir/src/resources/shader.cpp.s
+
+CMakeFiles/main.dir/src/basics/renderer.cpp.o: CMakeFiles/main.dir/flags.make
+CMakeFiles/main.dir/src/basics/renderer.cpp.o: /home/jose/Documents/Assessments/JOGLGallery/src/basics/renderer.cpp
+CMakeFiles/main.dir/src/basics/renderer.cpp.o: CMakeFiles/main.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/jose/Documents/Assessments/JOGLGallery/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/main.dir/src/basics/renderer.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/main.dir/src/basics/renderer.cpp.o -MF CMakeFiles/main.dir/src/basics/renderer.cpp.o.d -o CMakeFiles/main.dir/src/basics/renderer.cpp.o -c /home/jose/Documents/Assessments/JOGLGallery/src/basics/renderer.cpp
+
+CMakeFiles/main.dir/src/basics/renderer.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/main.dir/src/basics/renderer.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/jose/Documents/Assessments/JOGLGallery/src/basics/renderer.cpp > CMakeFiles/main.dir/src/basics/renderer.cpp.i
+
+CMakeFiles/main.dir/src/basics/renderer.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/main.dir/src/basics/renderer.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/jose/Documents/Assessments/JOGLGallery/src/basics/renderer.cpp -o CMakeFiles/main.dir/src/basics/renderer.cpp.s
+
+CMakeFiles/main.dir/src/basics/camera.cpp.o: CMakeFiles/main.dir/flags.make
+CMakeFiles/main.dir/src/basics/camera.cpp.o: /home/jose/Documents/Assessments/JOGLGallery/src/basics/camera.cpp
+CMakeFiles/main.dir/src/basics/camera.cpp.o: CMakeFiles/main.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/jose/Documents/Assessments/JOGLGallery/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/main.dir/src/basics/camera.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/main.dir/src/basics/camera.cpp.o -MF CMakeFiles/main.dir/src/basics/camera.cpp.o.d -o CMakeFiles/main.dir/src/basics/camera.cpp.o -c /home/jose/Documents/Assessments/JOGLGallery/src/basics/camera.cpp
+
+CMakeFiles/main.dir/src/basics/camera.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/main.dir/src/basics/camera.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/jose/Documents/Assessments/JOGLGallery/src/basics/camera.cpp > CMakeFiles/main.dir/src/basics/camera.cpp.i
+
+CMakeFiles/main.dir/src/basics/camera.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/main.dir/src/basics/camera.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/jose/Documents/Assessments/JOGLGallery/src/basics/camera.cpp -o CMakeFiles/main.dir/src/basics/camera.cpp.s
+
+CMakeFiles/main.dir/src/basics/model.cpp.o: CMakeFiles/main.dir/flags.make
+CMakeFiles/main.dir/src/basics/model.cpp.o: /home/jose/Documents/Assessments/JOGLGallery/src/basics/model.cpp
+CMakeFiles/main.dir/src/basics/model.cpp.o: CMakeFiles/main.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/jose/Documents/Assessments/JOGLGallery/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/main.dir/src/basics/model.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/main.dir/src/basics/model.cpp.o -MF CMakeFiles/main.dir/src/basics/model.cpp.o.d -o CMakeFiles/main.dir/src/basics/model.cpp.o -c /home/jose/Documents/Assessments/JOGLGallery/src/basics/model.cpp
+
+CMakeFiles/main.dir/src/basics/model.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/main.dir/src/basics/model.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/jose/Documents/Assessments/JOGLGallery/src/basics/model.cpp > CMakeFiles/main.dir/src/basics/model.cpp.i
+
+CMakeFiles/main.dir/src/basics/model.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/main.dir/src/basics/model.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/jose/Documents/Assessments/JOGLGallery/src/basics/model.cpp -o CMakeFiles/main.dir/src/basics/model.cpp.s
+
 # Object files for target main
 main_OBJECTS = \
 "CMakeFiles/main.dir/src/main.cpp.o" \
-"CMakeFiles/main.dir/src/glad.c.o"
+"CMakeFiles/main.dir/src/glad.c.o" \
+"CMakeFiles/main.dir/src/resources/resource_manager.cpp.o" \
+"CMakeFiles/main.dir/src/resources/texture.cpp.o" \
+"CMakeFiles/main.dir/src/resources/mesh.cpp.o" \
+"CMakeFiles/main.dir/src/resources/material.cpp.o" \
+"CMakeFiles/main.dir/src/resources/shader.cpp.o" \
+"CMakeFiles/main.dir/src/basics/renderer.cpp.o" \
+"CMakeFiles/main.dir/src/basics/camera.cpp.o" \
+"CMakeFiles/main.dir/src/basics/model.cpp.o"
 
 # External object files for target main
 main_EXTERNAL_OBJECTS =
 
 main: CMakeFiles/main.dir/src/main.cpp.o
 main: CMakeFiles/main.dir/src/glad.c.o
+main: CMakeFiles/main.dir/src/resources/resource_manager.cpp.o
+main: CMakeFiles/main.dir/src/resources/texture.cpp.o
+main: CMakeFiles/main.dir/src/resources/mesh.cpp.o
+main: CMakeFiles/main.dir/src/resources/material.cpp.o
+main: CMakeFiles/main.dir/src/resources/shader.cpp.o
+main: CMakeFiles/main.dir/src/basics/renderer.cpp.o
+main: CMakeFiles/main.dir/src/basics/camera.cpp.o
+main: CMakeFiles/main.dir/src/basics/model.cpp.o
 main: CMakeFiles/main.dir/build.make
 main: CMakeFiles/main.dir/compiler_depend.ts
 main: CMakeFiles/main.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/jose/Documents/Assessments/JOGLGallery/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Linking CXX executable main"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/jose/Documents/Assessments/JOGLGallery/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Linking CXX executable main"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/main.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
