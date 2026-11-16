@@ -1,18 +1,21 @@
 #include "camera.h"
 
-Camera::Camera(glm::vec3 position, glm::vec3 target, glm::vec3 up)
+Camera::Camera(glm::vec3 position, glm::vec3 target, glm::vec3 up, float fov, float width, float height, bool ortho, float nearPlane, float farPlane)
+	: position(position), m_fov(fov), m_width(width), m_height(height), m_ortho(ortho), m_nearPlane(nearPlane), m_farPlane(farPlane)
 {
-	// TODO
+	m_direction = glm::normalize(target - position);
+	m_right = glm::normalize(glm::cross(m_direction, up));
+	m_up = glm::normalize(glm::cross(m_right, m_direction));
+	calcProjectionMatrix();
 }
 
-void Camera::setPerspective(float fov, float aspectRatio, float nearPlane, float farPlane)
+void Camera::setProjection(float fov, float aspectRatio, float nearPlane, float farPlane)
 {
 	// TODO
 }
 
 void Camera::setViewAngle(glm::vec3 direction, glm::vec3 up, glm::vec3 right)
 {
-	// TODO
 }
 
 void Camera::changeViewAngle(glm::vec3 rotation)
@@ -20,17 +23,7 @@ void Camera::changeViewAngle(glm::vec3 rotation)
 	// TODO
 }
 
-glm::vec3 Camera::getDirection() const
-{
-	// TODO
-}
-
-glm::vec3 Camera::getUp() const
-{
-	// TODO
-}
-
-glm::vec3 Camera::getRight() const
+void Camera::calcProjectionMatrix()
 {
 	// TODO
 }

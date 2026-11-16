@@ -4,21 +4,33 @@
 class Camera
 {
 private:
-    glm::vec3 direction;
-    glm::vec3 up;
-    glm::vec3 right;
+    glm::vec3 m_direction;
+    glm::vec3 m_up;
+    glm::vec3 m_right;
+    glm::mat4 m_viewMatrix;
+
+    glm::mat4 m_projectionMatrix;
+
+    float m_fov;
+    float m_width;
+    float m_height;
+    bool m_ortho;
+    float m_nearPlane;
+    float m_farPlane;
+
+    void calcProjectionMatrix();
 
 public:
     glm::vec3 position;
-    glm::mat4 perspectiveMatrix;
 
-    Camera(glm::vec3 position = glm::vec3(0.0f, 0.0f, 3.0f), glm::vec3 target = glm::vec3(0.0f, 0.0f, -1.0f), glm::vec3 up = glm::vec3(0.0f, 1.0f, 0.0f));
-    void setPerspective(float fov, float aspectRatio, float nearPlane, float farPlane);
+    Camera(glm::vec3 position = glm::vec3(0.0f, 0.0f, 3.0f), glm::vec3 target = glm::vec3(0.0f, 0.0f, -1.0f),
+           glm::vec3 up = glm::vec3(0.0f, 1.0f, 0.0f), float fov = glm::radians(45.0f), float width = 640,
+           float height = 480, bool ortho = false, float nearPlane = 0.1, float farPlane = 100);
+    void setProjection(float fov, float aspectRatio, float nearPlane, float farPlane);
     void setViewAngle(glm::vec3 direction, glm::vec3 up, glm::vec3 right);
     void changeViewAngle(glm::vec3 rotation);
 
-    glm::vec3 getDirection() const;
-    glm::vec3 getUp() const;
-    glm::vec3 getRight() const;
+    glm::mat4 getViewMatrix();
+    glm::mat4 getProjectionMatrix();
 };
 #endif
