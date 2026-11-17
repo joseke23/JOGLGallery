@@ -30,7 +30,7 @@ public:
     void setViewAngle(glm::vec3 direction, glm::vec3 up, glm::vec3 right);
     void changeViewAngle(glm::vec3 rotation);
 
-    glm::mat4 getViewMatrix();
-    glm::mat4 getProjectionMatrix();
+    glm::mat4 getViewMatrix() const;
+    glm::mat4 getProjectionMatrix() const;
 };
 #endif

@@ -15,6 +15,7 @@ add_executable(main
     src/basics/renderer.cpp
     src/basics/camera.cpp
     src/basics/model.cpp
+    src/basics/light.cpp
 
     
 )

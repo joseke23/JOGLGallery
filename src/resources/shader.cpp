@@ -86,31 +86,31 @@ Shader::Shader(std::string vertexShader, std::string fragmentShader)
 	const char *vertexSource = vertexShader.c_str();
 	glShaderSource(vertexId, 1, &vertexSource, NULL);
 	glCompileShader(vertexId);
-	if (!logErrors(vertexId, ShaderType::Vertex))
+	/*if (!logErrors(vertexId, ShaderType::Vertex))
 	{
 		std::cout << vertexShader << "\n------------------------------------\n\n\n";
-	}
+	}/**/
 
 	unsigned int fragmentId = glCreateShader(GL_FRAGMENT_SHADER);
 	const char *fragmentSource = fragmentShader.c_str();
 	glShaderSource(fragmentId, 1, &fragmentSource, NULL);
 	glCompileShader(fragmentId);
-	if (!logErrors(fragmentId, ShaderType::Fragment))
+	/*if (!logErrors(fragmentId, ShaderType::Fragment))
 	{
 		std::cout << fragmentShader << "\n------------------------------------\n\n\n";
-	}
+	}/**/
 
 	m_programId = glCreateProgram();
 	glAttachShader(m_programId, vertexId);
 	glAttachShader(m_programId, fragmentId);
 	glLinkProgram(m_programId);
-	if (!logErrors(m_programId, ShaderType::Program))
+	/*if (!logErrors(m_programId, ShaderType::Program))
 	{
 		std::cout << "Vertex Shader:\n"
 				  << vertexShader << "\n------------------------------------\n"
 				  << "Fragment Shader:\n"
 				  << fragmentShader << "\n------------------------------------\n\n\n";
-	}
+	}/**/
 	glDeleteShader(vertexId);
 	glDeleteShader(fragmentId);
 }
@@ -132,7 +132,7 @@ void Shader::setUniform(const std::string &name, UniformValue value, int &textur
 	GLint location = glGetUniformLocation(m_programId, name.c_str());
 	if (location == -1)
 	{
-		std::cout << "Uniform " << name << " not found\n";
+		// std::cout << "Uniform " << name << " not found\n";
 		return;
 	}
 

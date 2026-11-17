@@ -11,10 +11,8 @@
 class Renderer
 {
 private:
-    void setUniform(unsigned int shader, const std::string &name, UniformValue value) const;
-    void useMaterial(const Material &material) const;
-    void loadShader(const Shader &shader) const;
-    void drawMesh(const Mesh &mesh) const;
+    void setupLights(const std::vector<Light> &lights, const Shader *shader, int &textureUnit);
+    void setupCamera(const Camera &camera, const Shader *shader, int &textureUnit, glm::mat4 modelMatrix = glm::mat4(1.0f));
 
 public:
     Renderer();

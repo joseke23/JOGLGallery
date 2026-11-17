@@ -12,6 +12,7 @@ main: \
   CMakeFiles/main.dir/src/basics/renderer.cpp.o \
   CMakeFiles/main.dir/src/basics/camera.cpp.o \
   CMakeFiles/main.dir/src/basics/model.cpp.o \
+  CMakeFiles/main.dir/src/basics/light.cpp.o \
   /usr/lib/gcc/x86_64-pc-linux-gnu/16/../../../../lib/libglfw.so \
   /usr/lib/gcc/x86_64-pc-linux-gnu/16/libstdc++.so \
   /usr/lib/gcc/x86_64-pc-linux-gnu/16/../../../../lib/libm.so \
@@ -70,6 +71,8 @@ CMakeFiles/main.dir/src/basics/renderer.cpp.o:
 CMakeFiles/main.dir/src/basics/camera.cpp.o:
 
 CMakeFiles/main.dir/src/basics/model.cpp.o:
+
+CMakeFiles/main.dir/src/basics/light.cpp.o:
 
 /usr/lib/gcc/x86_64-pc-linux-gnu/16/../../../../lib/libglfw.so:
 

@@ -7,6 +7,8 @@ Camera::Camera(glm::vec3 position, glm::vec3 target, glm::vec3 up, float fov, fl
 	m_right = glm::normalize(glm::cross(m_direction, up));
 	m_up = glm::normalize(glm::cross(m_right, m_direction));
 	calcProjectionMatrix();
+	m_viewMatrix = glm::mat4(1.0f);		  // glm::lookAt(position, position + m_direction, m_up);
+	m_projectionMatrix = glm::mat4(1.0f); // glm::perspective(m_fov, m_width / m_height, m_nearPlane, m_farPlane);
 }
 
 void Camera::setProjection(float fov, float aspectRatio, float nearPlane, float farPlane)
@@ -26,4 +28,12 @@ void Camera::changeViewAngle(glm::vec3 rotation)
 void Camera::calcProjectionMatrix()
 {
 	// TODO
+}
+glm::mat4 Camera::getViewMatrix() const
+{
+	return m_viewMatrix;
+}
+glm::mat4 Camera::getProjectionMatrix() const
+{
+	return m_projectionMatrix;
 }

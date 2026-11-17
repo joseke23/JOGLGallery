@@ -1,34 +1,43 @@
 #include "renderer.h"
 
-void Renderer::setUniform(unsigned int shader, const std::string &name, UniformValue value) const
+void Renderer::setupLights(const std::vector<Light> &lights, const Shader *shader, int &textureUnit)
 {
-	// TODO
-}
+	shader->setUniform("numLights", (int)lights.size(), textureUnit);
+	std::string lightName;
+	for (int i = 0; i < lights.size(); i++)
+	{
+		lightName = "lights[" + std::to_string(i) + "]";
 
-void Renderer::useMaterial(const Material &material) const
-{
-	// TODO
+		shader->setUniform(lightName + ".position", lights[i].position, textureUnit);
+		shader->setUniform(lightName + ".color", lights[i].color, textureUnit);
+		shader->setUniform(lightName + ".type", (int)lights[i].type, textureUnit);
+		shader->setUniform(lightName + ".direction", lights[i].direction, textureUnit);
+		shader->setUniform(lightName + ".intensity", lights[i].intensity, textureUnit);
+		shader->setUniform(lightName + ".range", lights[i].range, textureUnit);
+		shader->setUniform(lightName + ".innerConeAngle", lights[i].innerConeAngle, textureUnit);
+		shader->setUniform(lightName + ".outerConeAngle", lights[i].outerConeAngle, textureUnit);
+	}
 }
-
-void Renderer::loadShader(const Shader &shader) const
+void Renderer::setupCamera(const Camera &camera, const Shader *shader, int &textureUnit, glm::mat4 modelMatrix)
 {
-	// TODO
-}
-
-void Renderer::drawMesh(const Mesh &mesh) const
-{
-	// TODO
+	glm::mat4 mvpMatrix = camera.getProjectionMatrix() * camera.getViewMatrix() * modelMatrix;
+	shader->setUniform("mvpMatrix", mvpMatrix, textureUnit);
+	shader->setUniform("modelMatrix", modelMatrix, textureUnit);
+	shader->setUniform("viewPos", camera.position, textureUnit);
 }
 
 Renderer::Renderer()
 {
-	// TODO
 }
 
 void Renderer::renderModel(const Model &model, const std::vector<Light> &lights, const Camera &camera)
 {
 	int textureUnit = 0;
+	// ASSUMES THAT THE MODEL MATRIX IS THE WORLDSPACE COORDS
+
 	model.material->use(textureUnit);
+	setupLights(lights, model.material->getShader(), textureUnit);
+	setupCamera(camera, model.material->getShader(), textureUnit);
 	model.mesh->draw(GL_TRIANGLES);
 	// std::cout << "Rendering model " << std::endl;
 }

@@ -1,0 +1,4 @@
+shader: "multi-light-BP"
+diffuseTex: "cat"
+ambient: (1.0,1.0,1.0)
+diffuse: (1.0,1.0,1.0)

@@ -46,9 +46,10 @@ int main()
     }
 
     ResourceManager resourceManager("assets/");
-    const Material *material = resourceManager.getMaterial("name");
+    const Material *material = resourceManager.getMaterial("test-BP");
     const Mesh *mesh(resourceManager.getMesh("cube"));
     const Model model(mesh, material, glm::mat4(1.0f));
+    std::vector<Light> lights = {Light()};
     Renderer renderer;
 
     // Render loop
@@ -58,7 +59,7 @@ int main()
         glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT);
 
-        renderer.renderModel(model, {}, Camera(glm::vec3(0.0f, 0.0f, 3.0f)));
+        renderer.renderModel(model, lights, Camera(glm::vec3(0.0f, 0.0f, 3.0f)));
 
         glfwSwapBuffers(window);
         glfwPollEvents();

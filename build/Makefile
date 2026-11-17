@@ -153,6 +153,30 @@ src/basics/camera.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/basics/camera.cpp.s
 .PHONY : src/basics/camera.cpp.s
 
+src/basics/light.o: src/basics/light.cpp.o
+.PHONY : src/basics/light.o
+
+# target to build an object file
+src/basics/light.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/basics/light.cpp.o
+.PHONY : src/basics/light.cpp.o
+
+src/basics/light.i: src/basics/light.cpp.i
+.PHONY : src/basics/light.i
+
+# target to preprocess a source file
+src/basics/light.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/basics/light.cpp.i
+.PHONY : src/basics/light.cpp.i
+
+src/basics/light.s: src/basics/light.cpp.s
+.PHONY : src/basics/light.s
+
+# target to generate assembly for a file
+src/basics/light.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/basics/light.cpp.s
+.PHONY : src/basics/light.cpp.s
+
 src/basics/model.o: src/basics/model.cpp.o
 .PHONY : src/basics/model.o
 
@@ -381,6 +405,9 @@ help:
 	@echo "... src/basics/camera.o"
 	@echo "... src/basics/camera.i"
 	@echo "... src/basics/camera.s"
+	@echo "... src/basics/light.o"
+	@echo "... src/basics/light.i"
+	@echo "... src/basics/light.s"
 	@echo "... src/basics/model.o"
 	@echo "... src/basics/model.i"
 	@echo "... src/basics/model.s"

@@ -62,8 +62,9 @@ public:
     const Material *getMaterial(const std::string &materialName);
     const Mesh *getMesh(const std::string &meshName);
 
-    // Should not have to use these
+    // Should not really have to use these outside the class
     const Shader *getShader(const std::string &shaderName);
+    // Add default black and white texture
     const Texture *getTexture(const std::string &textureName);
 };
 
