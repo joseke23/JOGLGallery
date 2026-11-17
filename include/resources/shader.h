@@ -16,13 +16,13 @@ enum class ShaderType
     Program
 };
 
+std::string typeName(UniformValue type);
 class Shader
 {
 private:
     unsigned int m_programId;
 
-    bool
-    logErrors(unsigned int shader, ShaderType type);
+    bool logErrors(unsigned int shader, ShaderType type);
 
 public:
     Shader(std::string vertexShader, std::string fragmentShader);
@@ -34,6 +34,6 @@ public:
     Shader &operator=(Shader &&o) noexcept;
 
     void use() const;
-    void setUniform(const std::string &name, UniformValue value) const;
+    void setUniform(const std::string &name, UniformValue value, int &textureUnit) const;
 };
 #endif

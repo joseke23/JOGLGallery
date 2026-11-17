@@ -27,9 +27,10 @@ Renderer::Renderer()
 
 void Renderer::renderModel(const Model &model, const std::vector<Light> &lights, const Camera &camera)
 {
-	model.material->use();
+	int textureUnit = 0;
+	model.material->use(textureUnit);
 	model.mesh->draw(GL_TRIANGLES);
-	std::cout << "Rendering model " << std::endl;
+	// std::cout << "Rendering model " << std::endl;
 }
 
 void Renderer::renderModels(const std::vector<Model> &models, const std::vector<Light> &lights, const Camera &camera)

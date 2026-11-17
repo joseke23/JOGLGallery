@@ -5,6 +5,7 @@
 class Texture
 {
     friend class Renderer;
+    friend class Shader;
 
 private:
     unsigned int m_id;

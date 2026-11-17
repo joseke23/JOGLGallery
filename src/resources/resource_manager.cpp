@@ -190,13 +190,24 @@ const Texture *ResourceManager::getTexture(const std::string &textureName)
 		if (entry.is_regular_file() && entry.path().filename().stem() == textureName)
 		{
 			data = stbi_load(entry.path().string().c_str(), &width, &height, &nrChannels, 0);
+			std::cout << "Loaded texture file: " << entry.path() << " (width: " << width << ", height: " << height << ", channels: " << nrChannels << ")" << std::endl;
+			for (int i = 0; i < 10; ++i)
+			{
+				const unsigned char *p = data + i * nrChannels;
+				std::cout << "px" << i << ": ";
+				for (int c = 0; c < nrChannels; ++c)
+					std::cout << int(p[c]) << " ";
+				std::cout << "\n";
+			}
+			std::cout << "\n"; /**/
+
 			if (!data)
 			{
 				std::cerr << "Failed to load texture: " << entry.path() << std::endl;
 				return nullptr; //
 			}
 			// Assuming the texture is 2D and using GL_RGB format for simplicity
-			m_textures.emplace(textureName, Texture(data, width, height, nrChannels, GL_REPEAT, GL_RGB));
+			m_textures.emplace(textureName, Texture(data, width, height, nrChannels, GL_REPEAT));
 			stbi_image_free(data);
 			return &m_textures.at(textureName);
 		}

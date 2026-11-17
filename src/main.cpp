@@ -46,7 +46,7 @@ int main()
     }
 
     ResourceManager resourceManager("assets/");
-    const Material *material = resourceManager.getMaterial("test");
+    const Material *material = resourceManager.getMaterial("name");
     const Mesh *mesh(resourceManager.getMesh("cube"));
     const Model model(mesh, material, glm::mat4(1.0f));
     Renderer renderer;

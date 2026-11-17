@@ -20,7 +20,7 @@ Mesh::Mesh(std::vector<float> vertices, std::vector<unsigned int> indices)
 	// position attribute
 	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void *)0);
 	glEnableVertexAttribArray(0);
-	// color attribute
+	// normal attribute
 	glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void *)(3 * sizeof(float)));
 	glEnableVertexAttribArray(1);
 	// texture coord attribute
@@ -37,7 +37,7 @@ Mesh::~Mesh()
 
 void Mesh::draw(int drawMode) const
 {
-	std::cout << "Drawing mesh with VAO ID: " << m_vaoId << " and index count: " << m_indexCount << std::endl;
+	// std::cout << "Drawing mesh with VAO ID: " << m_vaoId << " and index count: " << m_indexCount << std::endl;
 	glBindVertexArray(m_vaoId);
 	glDrawElements(drawMode, m_indexCount, GL_UNSIGNED_INT, 0);
 }

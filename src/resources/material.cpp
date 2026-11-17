@@ -15,11 +15,13 @@ const std::map<std::string, UniformValue> &Material::getUniformBindings() const
 	return m_uniformBindings;
 }
 
-void Material::use() const
+void Material::use(int &textureUnit) const
 {
 	m_shader->use();
 	for (const auto &pair : m_uniformBindings)
 	{
-		m_shader->setUniform(pair.first, pair.second);
+		// std::cout << "Setting uniform: " << pair.first << std::endl;
+		//	std::cout << "Uniform type: " << typeName(pair.second) << std::endl;
+		m_shader->setUniform(pair.first, pair.second, textureUnit);
 	}
 }

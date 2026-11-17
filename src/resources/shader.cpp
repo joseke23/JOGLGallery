@@ -1,4 +1,42 @@
 #include "shader.h"
+std::string typeName(UniformValue type)
+{
+	return std::visit([](auto &&arg) -> std::string
+					  {
+		using T = std::decay_t<decltype(arg)>;
+		if constexpr (std::is_same_v<T, int>)
+		{
+			return "int";
+		}
+		else if constexpr (std::is_same_v<T, float>)
+		{
+			return "float";
+		}
+		else if constexpr (std::is_same_v<T, glm::vec2>)
+		{
+			return "vec2";
+		}
+		else if constexpr (std::is_same_v<T, glm::vec3>)
+		{
+			return "vec3";
+		}
+		else if constexpr (std::is_same_v<T, glm::vec4>)
+		{
+			return "vec4";
+		}
+		else if constexpr (std::is_same_v<T, glm::mat4>)
+		{
+			return "mat4";
+		}
+		else if constexpr (std::is_same_v<T, const Texture*>)
+		{
+			return "texture";
+		}
+		else
+		{
+			return "unknown";
+		} }, type);
+}
 
 bool Shader::logErrors(unsigned int shader, ShaderType type)
 {
@@ -85,12 +123,12 @@ Shader::~Shader()
 
 void Shader::use() const
 {
-	std::cout << "Using shader program: " << m_programId << std::endl;
+	// std::cout << "Using shader program: " << m_programId << std::endl;
 	glUseProgram(m_programId);
 }
-void Shader::setUniform(const std::string &name, UniformValue value) const
+// Slightly effed i know
+void Shader::setUniform(const std::string &name, UniformValue value, int &textureUnit) const
 {
-	return;
 	GLint location = glGetUniformLocation(m_programId, name.c_str());
 	if (location == -1)
 	{
@@ -98,7 +136,7 @@ void Shader::setUniform(const std::string &name, UniformValue value) const
 		return;
 	}
 
-	std::visit([location](auto &&arg)
+	std::visit([location, &textureUnit](auto &&arg)
 			   {
 		using T = std::decay_t<decltype(arg)>;
 		if constexpr (std::is_same_v<T, int>)
@@ -125,9 +163,13 @@ void Shader::setUniform(const std::string &name, UniformValue value) const
         {
             glUniformMatrix4fv(location, 1, GL_FALSE, &arg[0][0]);
         }
-        else if constexpr (std::is_same_v<T, Texture*>)
+        else if constexpr (std::is_same_v<T, const Texture*>)
         {
-            // Handle texture uniforms
+			//std::cout << "Binding texture to unit " << textureUnit << std::endl;
+            const Texture* texture = arg;
+			texture->bindToUnit(textureUnit);
+			glUniform1i(location, textureUnit);
+			textureUnit++;
         } }, value);
 }
 

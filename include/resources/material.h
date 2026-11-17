@@ -17,7 +17,7 @@ public:
 protected:
     const Shader *m_shader;
     std::map<std::string, UniformValue> m_uniformBindings;
-    void use() const;
+    void use(int &textureUnit) const;
 };
 
 #endif
