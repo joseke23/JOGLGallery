@@ -132,7 +132,7 @@ void Shader::setUniform(const std::string &name, UniformValue value, int &textur
 	GLint location = glGetUniformLocation(m_programId, name.c_str());
 	if (location == -1)
 	{
-		// std::cout << "Uniform " << name << " not found\n";
+		std::cout << "Uniform " << name << " not found\n";
 		return;
 	}
 
@@ -161,7 +161,7 @@ void Shader::setUniform(const std::string &name, UniformValue value, int &textur
 		}
 		else if constexpr (std::is_same_v<T, glm::mat4>)
         {
-            glUniformMatrix4fv(location, 1, GL_FALSE, &arg[0][0]);
+            glUniformMatrix4fv(location, 1, GL_FALSE, glm::value_ptr(arg));
         }
         else if constexpr (std::is_same_v<T, const Texture*>)
         {

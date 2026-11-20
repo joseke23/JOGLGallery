@@ -1,0 +1,2 @@
+shader: "cameraTest"
+ourTexture: "cat"

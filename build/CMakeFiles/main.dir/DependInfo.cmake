@@ -10,6 +10,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/jose/Documents/Assessments/JOGLGallery/src/glad.c" "CMakeFiles/main.dir/src/glad.c.o" "gcc" "CMakeFiles/main.dir/src/glad.c.o.d"
   "/home/jose/Documents/Assessments/JOGLGallery/src/basics/camera.cpp" "CMakeFiles/main.dir/src/basics/camera.cpp.o" "gcc" "CMakeFiles/main.dir/src/basics/camera.cpp.o.d"
+  "/home/jose/Documents/Assessments/JOGLGallery/src/basics/input_handler.cpp" "CMakeFiles/main.dir/src/basics/input_handler.cpp.o" "gcc" "CMakeFiles/main.dir/src/basics/input_handler.cpp.o.d"
   "/home/jose/Documents/Assessments/JOGLGallery/src/basics/light.cpp" "CMakeFiles/main.dir/src/basics/light.cpp.o" "gcc" "CMakeFiles/main.dir/src/basics/light.cpp.o.d"
   "/home/jose/Documents/Assessments/JOGLGallery/src/basics/model.cpp" "CMakeFiles/main.dir/src/basics/model.cpp.o" "gcc" "CMakeFiles/main.dir/src/basics/model.cpp.o.d"
   "/home/jose/Documents/Assessments/JOGLGallery/src/basics/renderer.cpp" "CMakeFiles/main.dir/src/basics/renderer.cpp.o" "gcc" "CMakeFiles/main.dir/src/basics/renderer.cpp.o.d"

@@ -153,6 +153,30 @@ src/basics/camera.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/basics/camera.cpp.s
 .PHONY : src/basics/camera.cpp.s
 
+src/basics/input_handler.o: src/basics/input_handler.cpp.o
+.PHONY : src/basics/input_handler.o
+
+# target to build an object file
+src/basics/input_handler.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/basics/input_handler.cpp.o
+.PHONY : src/basics/input_handler.cpp.o
+
+src/basics/input_handler.i: src/basics/input_handler.cpp.i
+.PHONY : src/basics/input_handler.i
+
+# target to preprocess a source file
+src/basics/input_handler.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/basics/input_handler.cpp.i
+.PHONY : src/basics/input_handler.cpp.i
+
+src/basics/input_handler.s: src/basics/input_handler.cpp.s
+.PHONY : src/basics/input_handler.s
+
+# target to generate assembly for a file
+src/basics/input_handler.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/basics/input_handler.cpp.s
+.PHONY : src/basics/input_handler.cpp.s
+
 src/basics/light.o: src/basics/light.cpp.o
 .PHONY : src/basics/light.o
 
@@ -405,6 +429,9 @@ help:
 	@echo "... src/basics/camera.o"
 	@echo "... src/basics/camera.i"
 	@echo "... src/basics/camera.s"
+	@echo "... src/basics/input_handler.o"
+	@echo "... src/basics/input_handler.i"
+	@echo "... src/basics/input_handler.s"
 	@echo "... src/basics/light.o"
 	@echo "... src/basics/light.i"
 	@echo "... src/basics/light.s"

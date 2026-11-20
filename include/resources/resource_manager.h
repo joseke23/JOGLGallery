@@ -49,6 +49,7 @@ private:
     Mesh createPlaneMesh(float width, float length);
 
     // Could be array
+    fs::path m_shaderPath;
     fs::path m_vertexShaderPath;
     fs::path m_fragmentShaderPath;
     fs::path m_texturePath;

@@ -2,6 +2,7 @@
 
 ResourceManager::ResourceManager(std::string assetPath)
 {
+	m_shaderPath = fs::current_path() / fs::path(assetPath) / "shaders";
 	m_vertexShaderPath = fs::current_path() / fs::path(assetPath) / "shaders" / "vertex";
 	m_fragmentShaderPath = fs::current_path() / fs::path(assetPath) / "shaders" / "fragment";
 	m_texturePath = fs::current_path() / fs::path(assetPath) / "textures";
@@ -136,12 +137,53 @@ const Shader *ResourceManager::getShader(const std::string &shaderName)
 		return &m_shaders.at(shaderName);
 	}
 	std::cout << "Loading shader: " << shaderName << std::endl;
+	std::string vertexShaderName;
+	std::string fragmentShaderName;
+	for (const fs::directory_entry &entry : fs::directory_iterator(m_shaderPath))
+	{
+		if (entry.is_regular_file() && entry.path().filename() == shaderName + ".txt")
+		{
+			std::ifstream file(entry.path());
+			if (!file.is_open())
+			{
+				std::cerr << "Failed to open material file: " << entry.path() << std::endl;
+				return nullptr;
+			}
+			std::string line;
+			while (std::getline(file, line))
+			{
+				std::istringstream iss(line);
+				std::string key, value;
+				if (std::getline(iss, key, ':') && std::getline(iss, value))
+				{
+					std::cout << "Shader key: " << key << ", value: " << value << std::endl;
+					key = std::regex_replace(key, std::regex("^ +| +$|( ) +"), "$1");
+					value = std::regex_replace(value, std::regex("^ +| +$|( ) +"), "$1");
+					value = std::regex_replace(value, std::regex("^\\s+|\\s+$"), "");
+					value = std::regex_replace(value, std::regex("\""), "");
+					if (key == "vertex")
+					{
+						vertexShaderName = value;
+					}
+					else if (key == "fragment")
+					{
+						fragmentShaderName = value;
+					}
+				}
+			}
+			file.close();
+			break;
+		}
+	}
+	std::cout << "Vertex shader name: " << vertexShaderName << std::endl;
+	std::cout << "Fragment shader name: " << fragmentShaderName << std::endl;
+
 	std::string vertexShaderCode;
 	std::string fragmentShaderCode;
 	for (const fs::directory_entry &entry : fs::directory_iterator(m_vertexShaderPath))
 	{
 		std::cout << "Checking vertex shader file: " << entry.path().filename() << std::endl;
-		if (entry.is_regular_file() && entry.path().filename() == shaderName + ".txt")
+		if (entry.is_regular_file() && entry.path().filename() == vertexShaderName + ".txt")
 		{
 			std::cout << "Found vertex shader file: " << entry.path() << std::endl;
 			std::ifstream vertexShaderFile(entry.path());
@@ -157,7 +199,7 @@ const Shader *ResourceManager::getShader(const std::string &shaderName)
 	}
 	for (const fs::directory_entry &entry : fs::directory_iterator(m_fragmentShaderPath))
 	{
-		if (entry.is_regular_file() && entry.path().filename() == shaderName + ".txt")
+		if (entry.is_regular_file() && entry.path().filename() == fragmentShaderName + ".txt")
 		{
 			std::cout << "Found fragment shader file: " << entry.path() << std::endl;
 			std::ifstream fragmentShaderFile(entry.path());
@@ -170,6 +212,16 @@ const Shader *ResourceManager::getShader(const std::string &shaderName)
 			fragmentShaderFile.close();
 			break;
 		}
+	}
+	if (vertexShaderCode.empty())
+	{
+		std::cerr << "Failed to load shader code for: " << shaderName << "with vertex shader." << vertexShaderName << std::endl;
+		return nullptr;
+	}
+	if (fragmentShaderCode.empty())
+	{
+		std::cerr << "Failed to load shader code for: " << shaderName << "with fragment shader." << fragmentShaderName << std::endl;
+		return nullptr;
 	}
 	m_shaders.emplace(shaderName, Shader(vertexShaderCode, fragmentShaderCode));
 	return &m_shaders.at(shaderName);
@@ -273,16 +325,16 @@ const Material *ResourceManager::getMaterial(const std::string &materialName)
 			std::string value;
 			while (std::getline(file, line))
 			{
-				std::cout << "Reading line: " << line << std::endl;
+				// std::cout << "Reading line: " << line << std::endl;
 
 				key = line.substr(0, line.find(':'));
 				value = line.substr(line.find(':') + 1);
 
-				std::cout << "Material key: " << key << ", value: " << value << std::endl;
+				// std::cout << "Material key: " << key << ", value: " << value << std::endl;
 				if (key == "shader")
 				{
 					value = std::regex_replace(value, std::regex("^\\s+|\\s+$"), "");
-					std::cout << " value(post whitespace removal): " << value << std::endl;
+					// std::cout << " value(post whitespace removal): " << value << std::endl;
 					value = std::regex_replace(value, std::regex("\""), "");
 					shader = getShader(value);
 					if (!shader)
@@ -296,7 +348,7 @@ const Material *ResourceManager::getMaterial(const std::string &materialName)
 					if (value.find('"') != std::string::npos)
 					{
 						value = std::regex_replace(value, std::regex("^\\s+|\\s+$"), "");
-						std::cout << " value(post whitespace removal): " << value << std::endl;
+						// std::cout << " value(post whitespace removal): " << value << std::endl;
 						value = std::regex_replace(value, std::regex("\""), "");
 						const Texture *texture = getTexture(value);
 						if (!texture)
@@ -317,12 +369,12 @@ const Material *ResourceManager::getMaterial(const std::string &materialName)
 							component = std::regex_replace(component, std::regex("[^0-9.]"), "");
 							values.push_back(std::stof(component));
 						}
-						std::cout << "Parsed values for uniform " << key << ": ";
+						/* std::cout << "Parsed values for uniform " << key << ": ";
 						for (const auto &v : values)
 						{
 							std::cout << v << " ";
 						}
-						std::cout << std::endl;
+						std::cout << std::endl;/* */
 
 						switch (values.size())
 						{

@@ -5,6 +5,7 @@
 #include <glad/glad.h>
 #include <variant>
 #include <glm/glm.hpp>
+#include <glm/gtc/type_ptr.hpp>
 #include <texture.h>
 #include <iostream>
 using UniformValue = std::variant<int, float, glm::vec2, glm::vec3, glm::vec4, glm::mat4, const Texture *>;

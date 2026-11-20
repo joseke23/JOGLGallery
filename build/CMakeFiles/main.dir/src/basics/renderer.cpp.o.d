@@ -300,6 +300,58 @@ CMakeFiles/main.dir/src/basics/renderer.cpp.o: \
  /usr/include/c++/16/bits/basic_string.tcc /usr/include/c++/16/variant \
  /usr/include/c++/16/bits/monostate.h \
  /usr/include/c++/16/bits/parse_numbers.h \
+ /home/jose/Documents/Assessments/JOGLGallery/external/glm/gtc/type_ptr.hpp \
+ /home/jose/Documents/Assessments/JOGLGallery/external/glm/gtc/../gtc/quaternion.hpp \
+ /home/jose/Documents/Assessments/JOGLGallery/external/glm/gtc/../gtc/../gtc/constants.hpp \
+ /home/jose/Documents/Assessments/JOGLGallery/external/glm/gtc/../gtc/../gtc/../ext/scalar_constants.hpp \
+ /home/jose/Documents/Assessments/JOGLGallery/external/glm/gtc/../gtc/../gtc/../ext/../detail/setup.hpp \
+ /home/jose/Documents/Assessments/JOGLGallery/external/glm/gtc/../gtc/../gtc/../ext/scalar_constants.inl \
+ /home/jose/Documents/Assessments/JOGLGallery/external/glm/gtc/../gtc/../gtc/constants.inl \
+ /home/jose/Documents/Assessments/JOGLGallery/external/glm/gtc/../gtc/../gtc/matrix_transform.hpp \
+ /home/jose/Documents/Assessments/JOGLGallery/external/glm/gtc/../gtc/../gtc/../ext/matrix_projection.hpp \
+ /home/jose/Documents/Assessments/JOGLGallery/external/glm/gtc/../gtc/../gtc/../ext/matrix_projection.inl \
+ /home/jose/Documents/Assessments/JOGLGallery/external/glm/gtc/../gtc/../gtc/../ext/matrix_clip_space.hpp \
+ /home/jose/Documents/Assessments/JOGLGallery/external/glm/gtc/../gtc/../gtc/../ext/matrix_clip_space.inl \
+ /home/jose/Documents/Assessments/JOGLGallery/external/glm/gtc/../gtc/../gtc/../ext/matrix_transform.hpp \
+ /home/jose/Documents/Assessments/JOGLGallery/external/glm/gtc/../gtc/../gtc/../ext/matrix_transform.inl \
+ /home/jose/Documents/Assessments/JOGLGallery/external/glm/gtc/../gtc/../gtc/matrix_transform.inl \
+ /home/jose/Documents/Assessments/JOGLGallery/external/glm/gtc/../gtc/../ext/vector_relational.hpp \
+ /home/jose/Documents/Assessments/JOGLGallery/external/glm/gtc/../gtc/../ext/vector_relational.inl \
+ /home/jose/Documents/Assessments/JOGLGallery/external/glm/gtc/../gtc/../ext/../detail/type_float.hpp \
+ /home/jose/Documents/Assessments/JOGLGallery/external/glm/gtc/../gtc/../ext/../detail/setup.hpp \
+ /home/jose/Documents/Assessments/JOGLGallery/external/glm/gtc/../gtc/../ext/quaternion_common.hpp \
+ /home/jose/Documents/Assessments/JOGLGallery/external/glm/gtc/../gtc/../ext/../ext/quaternion_geometric.hpp \
+ /home/jose/Documents/Assessments/JOGLGallery/external/glm/gtc/../gtc/../ext/../ext/quaternion_geometric.inl \
+ /home/jose/Documents/Assessments/JOGLGallery/external/glm/gtc/../gtc/../ext/quaternion_common.inl \
+ /home/jose/Documents/Assessments/JOGLGallery/external/glm/gtc/../gtc/../ext/quaternion_float.hpp \
+ /home/jose/Documents/Assessments/JOGLGallery/external/glm/gtc/../gtc/../ext/../detail/type_quat.hpp \
+ /home/jose/Documents/Assessments/JOGLGallery/external/glm/gtc/../gtc/../ext/../detail/../ext/quaternion_relational.hpp \
+ /home/jose/Documents/Assessments/JOGLGallery/external/glm/gtc/../gtc/../ext/../detail/../ext/quaternion_relational.inl \
+ /home/jose/Documents/Assessments/JOGLGallery/external/glm/gtc/../gtc/../ext/../detail/type_quat.inl \
+ /home/jose/Documents/Assessments/JOGLGallery/external/glm/gtc/../gtc/../ext/quaternion_float_precision.hpp \
+ /home/jose/Documents/Assessments/JOGLGallery/external/glm/gtc/../gtc/../ext/quaternion_double.hpp \
+ /home/jose/Documents/Assessments/JOGLGallery/external/glm/gtc/../gtc/../ext/quaternion_double_precision.hpp \
+ /home/jose/Documents/Assessments/JOGLGallery/external/glm/gtc/../gtc/../ext/quaternion_trigonometric.hpp \
+ /home/jose/Documents/Assessments/JOGLGallery/external/glm/gtc/../gtc/../ext/quaternion_trigonometric.inl \
+ /home/jose/Documents/Assessments/JOGLGallery/external/glm/gtc/../gtc/../ext/quaternion_transform.hpp \
+ /home/jose/Documents/Assessments/JOGLGallery/external/glm/gtc/../gtc/../ext/quaternion_transform.inl \
+ /home/jose/Documents/Assessments/JOGLGallery/external/glm/gtc/../gtc/quaternion.inl \
+ /home/jose/Documents/Assessments/JOGLGallery/external/glm/gtc/../gtc/epsilon.hpp \
+ /home/jose/Documents/Assessments/JOGLGallery/external/glm/gtc/../gtc/../detail/setup.hpp \
+ /home/jose/Documents/Assessments/JOGLGallery/external/glm/gtc/../gtc/epsilon.inl \
+ /home/jose/Documents/Assessments/JOGLGallery/external/glm/gtc/../gtc/vec1.hpp \
+ /home/jose/Documents/Assessments/JOGLGallery/external/glm/gtc/../gtc/../ext/vector_bool1.hpp \
+ /home/jose/Documents/Assessments/JOGLGallery/external/glm/gtc/../gtc/../ext/vector_bool1_precision.hpp \
+ /home/jose/Documents/Assessments/JOGLGallery/external/glm/gtc/../gtc/../ext/vector_float1.hpp \
+ /home/jose/Documents/Assessments/JOGLGallery/external/glm/gtc/../gtc/../ext/vector_float1_precision.hpp \
+ /home/jose/Documents/Assessments/JOGLGallery/external/glm/gtc/../gtc/../ext/vector_double1.hpp \
+ /home/jose/Documents/Assessments/JOGLGallery/external/glm/gtc/../gtc/../ext/vector_double1_precision.hpp \
+ /home/jose/Documents/Assessments/JOGLGallery/external/glm/gtc/../gtc/../ext/vector_int1.hpp \
+ /home/jose/Documents/Assessments/JOGLGallery/external/glm/gtc/../gtc/../ext/vector_int1_sized.hpp \
+ /home/jose/Documents/Assessments/JOGLGallery/external/glm/gtc/../gtc/../ext/vector_uint1.hpp \
+ /home/jose/Documents/Assessments/JOGLGallery/external/glm/gtc/../gtc/../ext/vector_uint1_sized.hpp \
+ /usr/include/c++/16/cstring /usr/include/string.h /usr/include/strings.h \
+ /home/jose/Documents/Assessments/JOGLGallery/external/glm/gtc/type_ptr.inl \
  /home/jose/Documents/Assessments/JOGLGallery/include/resources/texture.h \
  /usr/include/c++/16/iostream /usr/include/c++/16/ostream \
  /usr/include/c++/16/bits/ostream.h /usr/include/c++/16/ios \
@@ -389,11 +441,7 @@ CMakeFiles/main.dir/src/basics/renderer.cpp.o: \
  /usr/include/c++/16/bits/regex.h /usr/include/c++/16/bits/regex.tcc \
  /usr/include/c++/16/bits/regex_executor.h \
  /usr/include/c++/16/bits/regex_executor.tcc \
- /home/jose/Documents/Assessments/JOGLGallery/external/glm/gtc/constants.hpp \
- /home/jose/Documents/Assessments/JOGLGallery/external/glm/gtc/../ext/scalar_constants.hpp \
- /home/jose/Documents/Assessments/JOGLGallery/external/glm/gtc/../ext/../detail/setup.hpp \
- /home/jose/Documents/Assessments/JOGLGallery/external/glm/gtc/../ext/scalar_constants.inl \
- /home/jose/Documents/Assessments/JOGLGallery/external/glm/gtc/constants.inl \
  /home/jose/Documents/Assessments/JOGLGallery/include/resources/material.h \
  /home/jose/Documents/Assessments/JOGLGallery/include/basics/light.h \
- /home/jose/Documents/Assessments/JOGLGallery/include/basics/camera.h
+ /home/jose/Documents/Assessments/JOGLGallery/include/basics/camera.h \
+ /home/jose/Documents/Assessments/JOGLGallery/include/basics/input_handler.h

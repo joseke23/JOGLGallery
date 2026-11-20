@@ -1,6 +1,9 @@
 #ifndef CAMERA
 #define CAMERA
 #include <glm/glm.hpp>
+#include <input_handler.h>
+#include <glm/gtc/matrix_transform.hpp>
+
 class Camera
 {
 private:
@@ -22,6 +25,8 @@ private:
 
 public:
     glm::vec3 position;
+    float speed = 1.0f;
+    float sensitivity = 0.02f;
 
     Camera(glm::vec3 position = glm::vec3(0.0f, 0.0f, 3.0f), glm::vec3 target = glm::vec3(0.0f, 0.0f, -1.0f),
            glm::vec3 up = glm::vec3(0.0f, 1.0f, 0.0f), float fov = glm::radians(45.0f), float width = 640,
@@ -29,8 +34,11 @@ public:
     void setProjection(float fov, float aspectRatio, float nearPlane, float farPlane);
     void setViewAngle(glm::vec3 direction, glm::vec3 up, glm::vec3 right);
     void changeViewAngle(glm::vec3 rotation);
+    void update(Change change);
 
     glm::mat4 getViewMatrix() const;
     glm::mat4 getProjectionMatrix() const;
+
+    void ProcessMouseMovement(float xoffset, float yoffset);
 };
 #endif

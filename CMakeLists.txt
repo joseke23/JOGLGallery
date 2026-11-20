@@ -16,6 +16,7 @@ add_executable(main
     src/basics/camera.cpp
     src/basics/model.cpp
     src/basics/light.cpp
+    src/basics/input_handler.cpp
 
     
 )

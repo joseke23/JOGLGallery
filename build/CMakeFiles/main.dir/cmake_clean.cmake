@@ -2,6 +2,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/main.dir/link.d"
   "CMakeFiles/main.dir/src/basics/camera.cpp.o"
   "CMakeFiles/main.dir/src/basics/camera.cpp.o.d"
+  "CMakeFiles/main.dir/src/basics/input_handler.cpp.o"
+  "CMakeFiles/main.dir/src/basics/input_handler.cpp.o.d"
   "CMakeFiles/main.dir/src/basics/light.cpp.o"
   "CMakeFiles/main.dir/src/basics/light.cpp.o.d"
   "CMakeFiles/main.dir/src/basics/model.cpp.o"

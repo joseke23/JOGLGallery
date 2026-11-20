@@ -20,7 +20,9 @@ void Renderer::setupLights(const std::vector<Light> &lights, const Shader *shade
 }
 void Renderer::setupCamera(const Camera &camera, const Shader *shader, int &textureUnit, glm::mat4 modelMatrix)
 {
+
 	glm::mat4 mvpMatrix = camera.getProjectionMatrix() * camera.getViewMatrix() * modelMatrix;
+	// std::cout << "MVP Matrix is 1?: " << std::to_string(mvpMatrix == glm::mat4(1.0f)) << std::endl;
 	shader->setUniform("mvpMatrix", mvpMatrix, textureUnit);
 	shader->setUniform("modelMatrix", modelMatrix, textureUnit);
 	shader->setUniform("viewPos", camera.position, textureUnit);
@@ -36,7 +38,7 @@ void Renderer::renderModel(const Model &model, const std::vector<Light> &lights,
 	// ASSUMES THAT THE MODEL MATRIX IS THE WORLDSPACE COORDS
 
 	model.material->use(textureUnit);
-	setupLights(lights, model.material->getShader(), textureUnit);
+	// setupLights(lights, model.material->getShader(), textureUnit);
 	setupCamera(camera, model.material->getShader(), textureUnit);
 	model.mesh->draw(GL_TRIANGLES);
 	// std::cout << "Rendering model " << std::endl;
