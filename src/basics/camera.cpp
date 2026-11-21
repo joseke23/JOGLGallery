@@ -55,17 +55,18 @@ void Camera::calcProjectionMatrix()
 }
 glm::mat4 Camera::getViewMatrix() const
 {
-	std::cout << "Camera position: " << position.x << ", " << position.y << ", " << position.z << std::endl;
+	// std::cout << "Camera position: " << position.x << ", " << position.y << ", " << position.z << std::endl;
 	return m_viewMatrix;
 }
 glm::mat4 Camera::getProjectionMatrix() const
 {
-	std::cout << "Camera projection matrix: " << std::endl;
+	// std::cout << "Camera projection matrix: " << std::endl;
 	return m_projectionMatrix;
 }
 
 void Camera::update(Change change)
 {
+	// MAKE THIS WORK WITH ROATATION
 	changeViewAngle(change.rotationChange);
 	position += change.positionChange * speed;
 	m_viewMatrix = glm::lookAt(position, position + m_direction, m_up);

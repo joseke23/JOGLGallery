@@ -21,10 +21,8 @@ void main()
 {
     gl_Position = mvpMatrix * vec4(position, 1.0);
     aPosition = vec3(modelMatrix * vec4(position, 1.0));
-    // aPosition = position;
     aNormal = mat3(transpose(inverse(modelMatrix))) * normal;
 
     aTexCoord = uv;
-    //gl_Position = vec4(position,1.0);
     
 }

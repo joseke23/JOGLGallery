@@ -1483,6 +1483,7 @@ CMakeFiles/main.dir/src/basics/model.cpp.o: /home/jose/Documents/Assessments/JOG
   /usr/include/c++/16/bits/uniform_int_dist.h \
   /usr/include/c++/16/bits/unique_ptr.h \
   /usr/include/c++/16/bits/unordered_map.h \
+  /usr/include/c++/16/bits/unordered_set.h \
   /usr/include/c++/16/bits/uses_allocator.h \
   /usr/include/c++/16/bits/uses_allocator_args.h \
   /usr/include/c++/16/bits/utility.h \
@@ -1560,6 +1561,7 @@ CMakeFiles/main.dir/src/basics/model.cpp.o: /home/jose/Documents/Assessments/JOG
   /usr/include/c++/16/type_traits \
   /usr/include/c++/16/typeinfo \
   /usr/include/c++/16/unordered_map \
+  /usr/include/c++/16/unordered_set \
   /usr/include/c++/16/variant \
   /usr/include/c++/16/vector \
   /usr/include/c++/16/x86_64-pc-linux-gnu/bits/atomic_word.h \
@@ -2032,6 +2034,7 @@ CMakeFiles/main.dir/src/basics/renderer.cpp.o: /home/jose/Documents/Assessments/
   /usr/include/c++/16/bits/uniform_int_dist.h \
   /usr/include/c++/16/bits/unique_ptr.h \
   /usr/include/c++/16/bits/unordered_map.h \
+  /usr/include/c++/16/bits/unordered_set.h \
   /usr/include/c++/16/bits/uses_allocator.h \
   /usr/include/c++/16/bits/uses_allocator_args.h \
   /usr/include/c++/16/bits/utility.h \
@@ -2109,6 +2112,7 @@ CMakeFiles/main.dir/src/basics/renderer.cpp.o: /home/jose/Documents/Assessments/
   /usr/include/c++/16/type_traits \
   /usr/include/c++/16/typeinfo \
   /usr/include/c++/16/unordered_map \
+  /usr/include/c++/16/unordered_set \
   /usr/include/c++/16/variant \
   /usr/include/c++/16/vector \
   /usr/include/c++/16/x86_64-pc-linux-gnu/bits/atomic_word.h \
@@ -2651,6 +2655,7 @@ CMakeFiles/main.dir/src/main.cpp.o: /home/jose/Documents/Assessments/JOGLGallery
   /usr/include/c++/16/bits/uniform_int_dist.h \
   /usr/include/c++/16/bits/unique_ptr.h \
   /usr/include/c++/16/bits/unordered_map.h \
+  /usr/include/c++/16/bits/unordered_set.h \
   /usr/include/c++/16/bits/uses_allocator.h \
   /usr/include/c++/16/bits/uses_allocator_args.h \
   /usr/include/c++/16/bits/utility.h \
@@ -2729,6 +2734,7 @@ CMakeFiles/main.dir/src/main.cpp.o: /home/jose/Documents/Assessments/JOGLGallery
   /usr/include/c++/16/type_traits \
   /usr/include/c++/16/typeinfo \
   /usr/include/c++/16/unordered_map \
+  /usr/include/c++/16/unordered_set \
   /usr/include/c++/16/variant \
   /usr/include/c++/16/vector \
   /usr/include/c++/16/x86_64-pc-linux-gnu/bits/atomic_word.h \
@@ -3159,6 +3165,7 @@ CMakeFiles/main.dir/src/resources/material.cpp.o: /home/jose/Documents/Assessmen
   /usr/include/c++/16/bits/string_view.tcc \
   /usr/include/c++/16/bits/stringfwd.h \
   /usr/include/c++/16/bits/unordered_map.h \
+  /usr/include/c++/16/bits/unordered_set.h \
   /usr/include/c++/16/bits/uses_allocator.h \
   /usr/include/c++/16/bits/uses_allocator_args.h \
   /usr/include/c++/16/bits/utility.h \
@@ -3222,6 +3229,7 @@ CMakeFiles/main.dir/src/resources/material.cpp.o: /home/jose/Documents/Assessmen
   /usr/include/c++/16/type_traits \
   /usr/include/c++/16/typeinfo \
   /usr/include/c++/16/unordered_map \
+  /usr/include/c++/16/unordered_set \
   /usr/include/c++/16/variant \
   /usr/include/c++/16/vector \
   /usr/include/c++/16/x86_64-pc-linux-gnu/bits/atomic_word.h \
@@ -3911,6 +3919,7 @@ CMakeFiles/main.dir/src/resources/resource_manager.cpp.o: /home/jose/Documents/A
   /usr/include/c++/16/bits/uniform_int_dist.h \
   /usr/include/c++/16/bits/unique_ptr.h \
   /usr/include/c++/16/bits/unordered_map.h \
+  /usr/include/c++/16/bits/unordered_set.h \
   /usr/include/c++/16/bits/uses_allocator.h \
   /usr/include/c++/16/bits/uses_allocator_args.h \
   /usr/include/c++/16/bits/utility.h \
@@ -3988,6 +3997,7 @@ CMakeFiles/main.dir/src/resources/resource_manager.cpp.o: /home/jose/Documents/A
   /usr/include/c++/16/type_traits \
   /usr/include/c++/16/typeinfo \
   /usr/include/c++/16/unordered_map \
+  /usr/include/c++/16/unordered_set \
   /usr/include/c++/16/variant \
   /usr/include/c++/16/vector \
   /usr/include/c++/16/x86_64-pc-linux-gnu/bits/atomic_word.h \
@@ -4410,6 +4420,7 @@ CMakeFiles/main.dir/src/resources/shader.cpp.o: /home/jose/Documents/Assessments
   /usr/include/c++/16/bits/string_view.tcc \
   /usr/include/c++/16/bits/stringfwd.h \
   /usr/include/c++/16/bits/unordered_map.h \
+  /usr/include/c++/16/bits/unordered_set.h \
   /usr/include/c++/16/bits/uses_allocator.h \
   /usr/include/c++/16/bits/uses_allocator_args.h \
   /usr/include/c++/16/bits/utility.h \
@@ -4472,6 +4483,7 @@ CMakeFiles/main.dir/src/resources/shader.cpp.o: /home/jose/Documents/Assessments
   /usr/include/c++/16/type_traits \
   /usr/include/c++/16/typeinfo \
   /usr/include/c++/16/unordered_map \
+  /usr/include/c++/16/unordered_set \
   /usr/include/c++/16/variant \
   /usr/include/c++/16/vector \
   /usr/include/c++/16/x86_64-pc-linux-gnu/bits/atomic_word.h \
@@ -4622,8 +4634,6 @@ CMakeFiles/main.dir/src/basics/camera.cpp.o:
 
 /home/jose/Documents/Assessments/JOGLGallery/src/resources/mesh.cpp:
 
-/home/jose/Documents/Assessments/JOGLGallery/src/resources/material.cpp:
-
 /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/mmintrin.h:
 
 /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/emmintrin.h:
@@ -4633,6 +4643,10 @@ CMakeFiles/main.dir/src/basics/camera.cpp.o:
 /usr/include/dlfcn.h:
 
 /home/jose/Documents/Assessments/JOGLGallery/include/basics/renderer.h:
+
+/usr/include/string.h:
+
+/usr/include/libintl.h:
 
 /usr/include/c++/16/bits/cpp_type_traits.h:
 
@@ -4770,11 +4784,11 @@ CMakeFiles/main.dir/src/resources/material.cpp.o:
 
 /home/jose/Documents/Assessments/JOGLGallery/external/glm/ext/matrix_float4x3_precision.hpp:
 
+/usr/include/c++/16/bits/unordered_set.h:
+
 /usr/include/bits/floatn.h:
 
 /usr/include/c++/16/bits/vector.tcc:
-
-/usr/include/libintl.h:
 
 /usr/include/bits/endian.h:
 
@@ -4973,6 +4987,10 @@ CMakeFiles/main.dir/src/resources/material.cpp.o:
 /home/jose/Documents/Assessments/JOGLGallery/src/basics/camera.cpp:
 
 /home/jose/Documents/Assessments/JOGLGallery/external/glm/detail/type_mat2x3.inl:
+
+/home/jose/Documents/Assessments/JOGLGallery/src/resources/material.cpp:
+
+/usr/include/c++/16/unordered_set:
 
 /home/jose/Documents/Assessments/JOGLGallery/external/glm/detail/type_mat4x2.inl:
 
@@ -5757,5 +5775,3 @@ CMakeFiles/main.dir/src/basics/light.cpp.o:
 /usr/include/c++/16/sstream:
 
 /usr/include/c++/16/x86_64-pc-linux-gnu/bits/messages_members.h:
-
-/usr/include/string.h:

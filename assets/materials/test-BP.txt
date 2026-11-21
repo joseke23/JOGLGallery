@@ -1,8 +1,0 @@
-shader: "multi-light-BP"
-diffuseTex: "cat"
-specularTex: "cat"
-emmissiveTex: "cat"
-ambient: (1.0,1.0,1.0)
-diffuse: (1.0,1.0,1.0)
-specular: (1.0,1.0,1.0)
-shininess: 1.0

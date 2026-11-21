@@ -312,6 +312,7 @@ const Material *ResourceManager::getMaterial(const std::string &materialName)
 		std::cout << "Checking material file: " << entry.path().filename() << std::endl;
 		if (entry.is_regular_file() && entry.path().filename() == materialName + ".txt")
 		{
+			std::cout << "Found material file: " << entry.path() << std::endl;
 			std::ifstream file(entry.path());
 			if (!file.is_open())
 			{
@@ -414,5 +415,6 @@ const Material *ResourceManager::getMaterial(const std::string &materialName)
 			return &m_materials.at(materialName);
 		}
 	}
+	std::cerr << "Material " << materialName << " not found." << std::endl;
 	return nullptr;
 }

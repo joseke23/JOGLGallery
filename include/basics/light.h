@@ -14,11 +14,12 @@ public:
     glm::vec3 color;
     LightType type;
     glm::vec3 direction;
-    float intensity;
-    float range;
     float innerConeAngle;
     float outerConeAngle;
+    glm::vec3 attenuation;
 
-    Light(glm::vec3 position = glm::vec3(0.0f), glm::vec3 color = glm::vec3(1.0f), LightType type = LightType::POINT, glm::vec3 direction = glm::vec3(0.0f, -1.0f, 0.0f), float intensity = 1.0f, float range = 10.0f, float innerConeAngle = 0.5f, float outerConeAngle = 0.6f);
+    Light(glm::vec3 position = glm::vec3(3.0f), glm::vec3 color = glm::vec3(1.0f), LightType type = LightType::POINT, glm::vec3 direction = glm::vec3(0.0f, -1.0f, 0.0f), glm::vec3 attenuation = glm::vec3(1.0f, 0.0f, 0.0f), float innerConeAngle = 0.5f, float outerConeAngle = 0.6f);
 };
 #endif
+// Could have each light type handled separately in order to save on branching in shader.
+// Would lead to additional complexity and for this reason no

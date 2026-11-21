@@ -8,6 +8,7 @@
 #include <glm/gtc/type_ptr.hpp>
 #include <texture.h>
 #include <iostream>
+#include <unordered_set>
 using UniformValue = std::variant<int, float, glm::vec2, glm::vec3, glm::vec4, glm::mat4, const Texture *>;
 
 enum class ShaderType
@@ -24,6 +25,7 @@ private:
     unsigned int m_programId;
 
     bool logErrors(unsigned int shader, ShaderType type);
+    mutable std::unordered_set<std::string> m_cachedUniforms; // Cache for uniform locations
 
 public:
     Shader(std::string vertexShader, std::string fragmentShader);
@@ -38,3 +40,5 @@ public:
     void setUniform(const std::string &name, UniformValue value, int &textureUnit) const;
 };
 #endif
+
+// Texture unit should be a mutable member function but i found out too late and it works

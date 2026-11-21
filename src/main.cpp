@@ -77,7 +77,8 @@ int main()
 
     // Resource manager and model setup
     ResourceManager resourceManager("assets/");
-    const Material *material = resourceManager.getMaterial("cameraTest");
+    const Material *material = resourceManager.getMaterial("lightingTest");
+    std::cout << "literally anything" << std::endl;
     const Mesh *mesh(resourceManager.getMesh("cube"));
     const Model model(mesh, material, glm::mat4(1.0f));
     //  Light and renderer setup
