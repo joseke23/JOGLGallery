@@ -78,11 +78,16 @@ int main()
     // Resource manager and model setup
     ResourceManager resourceManager("assets/");
     const Material *material = resourceManager.getMaterial("lightingTest");
-    std::cout << "literally anything" << std::endl;
-    const Mesh *mesh(resourceManager.getMesh("cube"));
-    const Model model(mesh, material, glm::mat4(2.0f));
+    // std::cout << "literally anything" << std::endl;
+    const Mesh *cube(resourceManager.getMesh("cube"));
+    const Mesh *sphere(resourceManager.getMesh("sphere"));
+    const Mesh *plane(resourceManager.getMesh("plane"));
+    const Model model(sphere, material, glm::mat4(2.0f));
+    const Model floor(plane, material, glm::scale(glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, -4.0f, 0.0f)), glm::vec3(100.0f, 1.0f, 100.0f)));
     //  Light and renderer setup
-    std::vector<Light> lights = {Light()};
+    std::vector<Light> lights = {Light(glm::vec3(0.0f, 5.0f, 5.0f), glm::vec3(1.0f, 0.0f, 1.0f), LightType::POINT, glm::vec3(1.0f, -0.007f, -0.0017f)),
+                                 Light(glm::vec3(0.0f, 5.0f, -5.0f), glm::vec3(0.0f, 1.0f, 1.0f), LightType::SPOT, glm::vec3(1.0f, -0.007f, -0.0017f), glm::vec3(-1.0f), glm::cos(glm::radians(12.5f)), glm::cos(glm::radians(17.5f))),
+                                 Light(glm::vec3(5.0f, 5.0f, 0.0f), glm::vec3(0.5f), LightType::DIRECTIONAL, glm::vec3(1.0f, 0.0f, 0.0f), glm::vec3(1.0f, -1.0f, 0.0f))};
 
     Renderer renderer;
 
@@ -109,6 +114,7 @@ int main()
         glClear(GL_DEPTH_BUFFER_BIT);
 
         renderer.renderModel(model, lights, camera);
+        renderer.renderModel(floor, lights, camera);
 
         glfwSwapBuffers(window);
         glfwPollEvents();

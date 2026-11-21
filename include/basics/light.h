@@ -3,9 +3,9 @@
 #include <glm/glm.hpp>
 enum class LightType
 {
-    DIRECTIONAL,
-    POINT,
-    SPOT
+    DIRECTIONAL = 0,
+    POINT = 1,
+    SPOT = 2
 };
 class Light
 {
@@ -18,7 +18,7 @@ public:
     float outerConeAngle;
     glm::vec3 attenuation; // Constant, Linear, Quadratic
 
-    Light(glm::vec3 position = glm::vec3(3.0f), glm::vec3 color = glm::vec3(1.0f), LightType type = LightType::POINT, glm::vec3 direction = glm::vec3(0.0f, -1.0f, 0.0f), glm::vec3 attenuation = glm::vec3(1.0f, 0.0f, 0.0f), float innerConeAngle = 0.5f, float outerConeAngle = 0.6f);
+    Light(glm::vec3 position = glm::vec3(0.0f), glm::vec3 color = glm::vec3(1.0f), LightType type = LightType::POINT, glm::vec3 attenuation = glm::vec3(1.0f, 0.0f, 0.0f), glm::vec3 direction = glm::vec3(-1.0f, 0.0f, 0.0f), float innerConeAngle = 0.5f, float outerConeAngle = 0.6f);
 };
 #endif
 // Could have each light type handled separately in order to save on branching in shader.

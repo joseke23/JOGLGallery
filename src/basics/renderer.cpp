@@ -3,6 +3,7 @@
 void Renderer::setupLights(const std::vector<Light> &lights, const Shader *shader, int &textureUnit)
 {
 	shader->setUniform("numLights", (int)lights.size(), textureUnit);
+	// std::cout << "Number of lights: " << std::to_string(lights.size()) << std::endl;
 	std::string lightName;
 	for (int i = 0; i < lights.size(); i++)
 	{

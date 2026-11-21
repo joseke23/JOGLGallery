@@ -12,8 +12,8 @@ ResourceManager::ResourceManager(std::string assetPath)
 Mesh ResourceManager::createSphereMesh(float radius, int sectorCount, int stackCount)
 {
 	int step = 8;
-	std::vector<float> vertices(sectorCount * stackCount * step);
-	std::vector<unsigned int> indices(sectorCount * stackCount * 6);
+	std::vector<float> vertices((sectorCount + 1) * (stackCount + 1) * step);
+	std::vector<unsigned int> indices((sectorCount + 1) * (stackCount + 1) * 6);
 	for (int i = 0; i <= stackCount; ++i)
 	{
 		float stackAngle = glm::pi<float>() / 2 - i * glm::pi<float>() / stackCount; // from pi/2 to -pi/2
