@@ -10,6 +10,8 @@ Camera::Camera(glm::vec3 position, glm::vec3 target, glm::vec3 up, float fov, fl
 	m_up = glm::normalize(glm::cross(m_right, m_direction));
 	m_viewMatrix = glm::lookAt(position, position + m_direction, m_up);
 
+	m_yaw = glm::degrees(atan2(m_direction.z, m_direction.x));
+	m_pitch = glm::degrees(asin(m_direction.y));
 	calcProjectionMatrix();
 }
 
@@ -42,7 +44,7 @@ void Camera::calcProjectionMatrix()
 	if (m_ortho)
 	{
 		const float halfHeight = 1.0f;
-		const float halfWidth = halfHeight * (m_width / m_height);
+		const float halfWidth = halfHeight * (float)m_width / (float)m_height;
 		m_projectionMatrix = glm::ortho(
 			-halfWidth, halfWidth, -halfHeight, halfHeight,
 			m_nearPlane, m_farPlane);
@@ -50,7 +52,7 @@ void Camera::calcProjectionMatrix()
 	else
 	{
 		m_projectionMatrix = glm::perspective(
-			m_fov, m_width / m_height, m_nearPlane, m_farPlane);
+			m_fov, (float)m_width / (float)m_height, m_nearPlane, m_farPlane);
 	}
 }
 glm::mat4 Camera::getViewMatrix() const
@@ -66,9 +68,10 @@ glm::mat4 Camera::getProjectionMatrix() const
 
 void Camera::update(Change change)
 {
-	// MAKE THIS WORK WITH ROATATION
+
 	changeViewAngle(change.rotationChange);
-	position += change.positionChange * speed;
+
+	position += (change.positionChange.x * m_right + glm::vec3(0.0f, change.positionChange.y, 0.0f) - change.positionChange.z * m_direction) * speed;
 	m_viewMatrix = glm::lookAt(position, position + m_direction, m_up);
 }
 
@@ -78,12 +81,14 @@ void Camera::ProcessMouseMovement(float xoffset, float yoffset)
 	xoffset *= sensitivity;
 	yoffset *= sensitivity;
 
-	glm::vec3 right = glm::normalize(glm::cross(m_direction, m_up));
-	glm::mat4 rotationMatrix = glm::rotate(glm::mat4(1.0f), glm::radians(-xoffset), m_up) *
-							   glm::rotate(glm::mat4(1.0f), glm::radians(yoffset), right);
+	m_yaw += xoffset;
+	m_pitch += yoffset;
+	m_pitch = glm::clamp(m_pitch, glm::radians(-89.0f), glm::radians(89.0f));
 
-	m_direction = glm::normalize(glm::vec3(rotationMatrix * glm::vec4(m_direction, 0.0f)));
-	m_right = glm::normalize(glm::cross(m_direction, m_up));
+	m_direction = glm::normalize(glm::vec3(glm::cos(m_pitch) * glm::cos(m_yaw),
+										   glm::sin(m_pitch),
+										   glm::cos(m_pitch) * glm::sin(m_yaw)));
+	m_right = glm::normalize(glm::cross(m_direction, glm::vec3(0.0f, 1.0f, 0.0f)));
 	m_up = glm::normalize(glm::cross(m_right, m_direction));
 
 	m_viewMatrix = glm::lookAt(position, position + m_direction, m_up);

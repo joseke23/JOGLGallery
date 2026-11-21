@@ -80,7 +80,7 @@ int main()
     const Material *material = resourceManager.getMaterial("lightingTest");
     std::cout << "literally anything" << std::endl;
     const Mesh *mesh(resourceManager.getMesh("cube"));
-    const Model model(mesh, material, glm::mat4(1.0f));
+    const Model model(mesh, material, glm::mat4(2.0f));
     //  Light and renderer setup
     std::vector<Light> lights = {Light()};
 
@@ -89,6 +89,8 @@ int main()
     InputHandler input_handler(window);
     glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
     glfwSetCursorPosCallback(window, mouse_callback);
+    glDisable(GL_CULL_FACE);
+    glEnable(GL_DEPTH_TEST);
 
     // Render loop
     while (!glfwWindowShouldClose(window))
@@ -104,6 +106,7 @@ int main()
         // Clear
         glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT);
+        glClear(GL_DEPTH_BUFFER_BIT);
 
         renderer.renderModel(model, lights, camera);
 

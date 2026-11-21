@@ -21,7 +21,12 @@ void InputHandler::processInput()
 		m_positionChange.x = 1.0f;
 	else
 		m_positionChange.x = 0.0f;
-	m_positionChange *= deltaTime;
+	if (glfwGetKey(m_window, GLFW_KEY_SPACE) == GLFW_PRESS)
+		m_positionChange.y = 1.0f;
+	else if (glfwGetKey(m_window, GLFW_KEY_LEFT_SHIFT) == GLFW_PRESS)
+		m_positionChange.y = -1.0f;
+	else
+		m_positionChange.y = 0.0f;
 }
 
 Change InputHandler::getChange() const

@@ -53,8 +53,11 @@ vec3 CalcLightContribution(Light light, vec3 normal, vec3 position, vec3 viewDir
         : light.position - position
         );
 
+    float distance = distance(light.position, position);
+    float attenuation = light.attenuation.x + light.attenuation.y * distance + light.attenuation.z * pow(distance, 2.0);
+
     // All lights, even spotlights, contribute to ambient equally
-    vec3 ambient =vec3(0);// light.color  * mAmbient *0.1f/highestIntensity;//* vec3 (texture(diffuseTex, aTexCoord))
+    vec3 ambient =light.color  * mAmbient * vec3 (texture(diffuseTex, aTexCoord)) *0.1f/highestIntensity;
 
     // gives the cosine of the angle between light direction and light-frag vector
     float diffAngle = dot (-lightDir, light.direction);
@@ -65,7 +68,7 @@ vec3 CalcLightContribution(Light light, vec3 normal, vec3 position, vec3 viewDir
 
     //gives the cosine of the angle between normal and light direction
     float diff = max(dot(normal, lightDir), 0.0);
-    vec3 diffuse =  light.color * diff  * mDiffuse * 1/highestIntensity; //* vec3(texture(diffuseTex,aTexCoord))
+    vec3 diffuse =  light.color * diff  * mDiffuse * vec3(texture(diffuseTex,aTexCoord)) * attenuation/highestIntensity; //
 
     vec3 specular = vec3(0);
 

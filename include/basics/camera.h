@@ -14,6 +14,10 @@ private:
 
     glm::mat4 m_projectionMatrix;
 
+    // Clamped to 90 degrees
+    float m_yaw;
+    float m_pitch;
+
     float m_fov;
     float m_width;
     float m_height;
@@ -25,8 +29,8 @@ private:
 
 public:
     glm::vec3 position;
-    float speed = 1.0f;
-    float sensitivity = 0.02f;
+    float speed = 0.2f;
+    float sensitivity = 0.0015f; // Pixels to radians
 
     Camera(glm::vec3 position = glm::vec3(0.0f, 0.0f, 3.0f), glm::vec3 target = glm::vec3(0.0f, 0.0f, -1.0f),
            glm::vec3 up = glm::vec3(0.0f, 1.0f, 0.0f), float fov = glm::radians(45.0f), float width = 640,

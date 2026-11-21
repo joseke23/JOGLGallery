@@ -40,7 +40,7 @@ void Renderer::renderModel(const Model &model, const std::vector<Light> &lights,
 
 	model.material->use(textureUnit);
 	setupLights(lights, model.material->getShader(), textureUnit);
-	setupCamera(camera, model.material->getShader(), textureUnit);
+	setupCamera(camera, model.material->getShader(), textureUnit, model.modelMatrix);
 	model.mesh->draw(GL_TRIANGLES);
 	// std::cout << "Rendering model " << std::endl;
 }
