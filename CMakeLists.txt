@@ -18,6 +18,14 @@ add_executable(main
     src/basics/light.cpp
     src/basics/input_handler.cpp
 
+    src/scene_graph/sg_node.cpp
+    src/scene_graph/sg_model_node.cpp
+    src/scene_graph/sg_light_node.cpp
+    src/scene_graph/sg_transform_node.cpp
+    src/scene_graph/sg_root.cpp
+
+    src/custom_nodes/skybox.cpp
+
     
 )
 
@@ -28,5 +36,6 @@ target_include_directories(main PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/include/basics
     ${CMAKE_CURRENT_SOURCE_DIR}/include/resources
     ${CMAKE_CURRENT_SOURCE_DIR}/include/scene_graph
+    ${CMAKE_CURRENT_SOURCE_DIR}/include/custom_nodes
 
 )

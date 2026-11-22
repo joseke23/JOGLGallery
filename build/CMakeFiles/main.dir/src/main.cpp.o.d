@@ -454,4 +454,7 @@ CMakeFiles/main.dir/src/main.cpp.o: \
  /home/jose/Documents/Assessments/JOGLGallery/include/basics/input_handler.h \
  /home/jose/Documents/Assessments/JOGLGallery/include/basics/model.h \
  /home/jose/Documents/Assessments/JOGLGallery/include/basics/camera.h \
- /home/jose/Documents/Assessments/JOGLGallery/include/basics/light.h
+ /home/jose/Documents/Assessments/JOGLGallery/include/basics/light.h \
+ /home/jose/Documents/Assessments/JOGLGallery/include/custom_nodes/skybox.h \
+ /home/jose/Documents/Assessments/JOGLGallery/include/scene_graph/sg_node.h \
+ /home/jose/Documents/Assessments/JOGLGallery/include/scene_graph/sg_root.h

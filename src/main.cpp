@@ -10,6 +10,8 @@
 #include <camera.h>
 #include <light.h>
 #include <input_handler.h>
+#include <skybox.h>
+#include <sg_root.h>
 const unsigned int SCR_WIDTH = 800;
 const unsigned int SCR_HEIGHT = 600;
 
@@ -84,12 +86,17 @@ int main()
     const Mesh *plane(resourceManager.getMesh("plane"));
     const Model model(sphere, material, glm::mat4(2.0f));
     const Model floor(plane, material, glm::scale(glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, -4.0f, 0.0f)), glm::vec3(100.0f, 1.0f, 100.0f)));
+
     //  Light and renderer setup
     std::vector<Light> lights = {Light(glm::vec3(0.0f, 5.0f, 5.0f), glm::vec3(1.0f, 0.0f, 1.0f), LightType::POINT, glm::vec3(1.0f, -0.007f, -0.0017f)),
                                  Light(glm::vec3(0.0f, 5.0f, -5.0f), glm::vec3(0.0f, 1.0f, 1.0f), LightType::SPOT, glm::vec3(1.0f, -0.007f, -0.0017f), glm::vec3(-1.0f), glm::cos(glm::radians(12.5f)), glm::cos(glm::radians(17.5f))),
                                  Light(glm::vec3(5.0f, 5.0f, 0.0f), glm::vec3(0.5f), LightType::DIRECTIONAL, glm::vec3(1.0f, 0.0f, 0.0f), glm::vec3(1.0f, -1.0f, 0.0f))};
 
     Renderer renderer;
+
+    const Material *skyboxM[6] = {material, material, material, material, material, material};
+    Skybox skybox(resourceManager.getMesh("plane"), skyboxM);
+    SGRoot sceneGraph(&skybox);
 
     InputHandler input_handler(window);
     glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
@@ -113,8 +120,10 @@ int main()
         glClear(GL_COLOR_BUFFER_BIT);
         glClear(GL_DEPTH_BUFFER_BIT);
 
-        renderer.renderModel(model, lights, camera);
+        // renderer.renderModel(model, lights, camera);
         renderer.renderModel(floor, lights, camera);
+        sceneGraph.traverse();
+        renderer.renderModels(sceneGraph.models, sceneGraph.lights, camera);
 
         glfwSwapBuffers(window);
         glfwPollEvents();

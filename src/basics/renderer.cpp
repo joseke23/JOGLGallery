@@ -48,5 +48,9 @@ void Renderer::renderModel(const Model &model, const std::vector<Light> &lights,
 
 void Renderer::renderModels(const std::vector<Model> &models, const std::vector<Light> &lights, const Camera &camera)
 {
-	// TODO
+	for (const Model &model : models)
+	{
+		// Can be optimised with batching materials but probablly fine
+		renderModel(model, lights, camera);
+	}
 }

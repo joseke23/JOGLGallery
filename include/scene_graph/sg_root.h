@@ -4,8 +4,11 @@
 class SGRoot
 {
 public:
+    SGRoot(SGNode *rootNode = nullptr);
     void traverse();
     std::vector<Model> models;
     std::vector<Light> lights;
-    std::SGNode root;
-}
+    SGNode *root;
+};
+
+#endif
