@@ -156,7 +156,7 @@ const Shader *ResourceManager::getShader(const std::string &shaderName)
 				std::string key, value;
 				if (std::getline(iss, key, ':') && std::getline(iss, value))
 				{
-					std::cout << "Shader key: " << key << ", value: " << value << std::endl;
+					// std::cout << "Shader key: " << key << ", value: " << value << std::endl;
 					key = std::regex_replace(key, std::regex("^ +| +$|( ) +"), "$1");
 					value = std::regex_replace(value, std::regex("^ +| +$|( ) +"), "$1");
 					value = std::regex_replace(value, std::regex("^\\s+|\\s+$"), "");
@@ -175,17 +175,17 @@ const Shader *ResourceManager::getShader(const std::string &shaderName)
 			break;
 		}
 	}
-	std::cout << "Vertex shader name: " << vertexShaderName << std::endl;
-	std::cout << "Fragment shader name: " << fragmentShaderName << std::endl;
+	// std::cout << "Vertex shader name: " << vertexShaderName << std::endl;
+	//  std::cout << "Fragment shader name: " << fragmentShaderName << std::endl;
 
 	std::string vertexShaderCode;
 	std::string fragmentShaderCode;
 	for (const fs::directory_entry &entry : fs::directory_iterator(m_vertexShaderPath))
 	{
-		std::cout << "Checking vertex shader file: " << entry.path().filename() << std::endl;
+		// std::cout << "Checking vertex shader file: " << entry.path().filename() << std::endl;
 		if (entry.is_regular_file() && entry.path().filename() == vertexShaderName + ".txt")
 		{
-			std::cout << "Found vertex shader file: " << entry.path() << std::endl;
+			// std::cout << "Found vertex shader file: " << entry.path() << std::endl;
 			std::ifstream vertexShaderFile(entry.path());
 			if (!vertexShaderFile.is_open())
 			{
@@ -201,7 +201,7 @@ const Shader *ResourceManager::getShader(const std::string &shaderName)
 	{
 		if (entry.is_regular_file() && entry.path().filename() == fragmentShaderName + ".txt")
 		{
-			std::cout << "Found fragment shader file: " << entry.path() << std::endl;
+			// std::cout << "Found fragment shader file: " << entry.path() << std::endl;
 			std::ifstream fragmentShaderFile(entry.path());
 			if (!fragmentShaderFile.is_open())
 			{
@@ -254,8 +254,8 @@ const Texture *ResourceManager::getTexture(const std::string &textureName)
 		if (entry.is_regular_file() && entry.path().filename().stem() == textureName)
 		{
 			data = stbi_load(entry.path().string().c_str(), &width, &height, &nrChannels, 0);
-			std::cout << "Loaded texture file: " << entry.path() << " (width: " << width << ", height: " << height << ", channels: " << nrChannels << ")" << std::endl;
-			for (int i = 0; i < 10; ++i)
+			// std::cout << "Loaded texture file: " << entry.path() << " (width: " << width << ", height: " << height << ", channels: " << nrChannels << ")" << std::endl;
+			/*for (int i = 0; i < 10; ++i)
 			{
 				const unsigned char *p = data + i * nrChannels;
 				std::cout << "px" << i << ": ";
@@ -321,17 +321,17 @@ const Material *ResourceManager::getMaterial(const std::string &materialName)
 	// Directory handling loop
 	for (const fs::directory_entry &entry : fs::directory_iterator(m_materialPath))
 	{
-		std::cout << "Checking material file: " << entry.path().filename() << std::endl;
+		// std::cout << "Checking material file: " << entry.path().filename() << std::endl;
 		if (entry.is_regular_file() && entry.path().filename() == materialName + ".txt")
 		{
-			std::cout << "Found material file: " << entry.path() << std::endl;
+			// std::cout << "Found material file: " << entry.path() << std::endl;
 			std::ifstream file(entry.path());
 			if (!file.is_open())
 			{
 				std::cerr << "Failed to open material file: " << entry.path() << std::endl;
 				return nullptr;
 			}
-			std::cout << "Reading material file: " << entry.path() << std::endl;
+			// std::cout << "Reading material file: " << entry.path() << std::endl;
 			std::string line;
 			// Filehandling loop
 			std::string key;

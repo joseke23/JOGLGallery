@@ -25,6 +25,9 @@ add_executable(Robbie
     src/scene_graph/sg_root.cpp
 
     src/custom_nodes/skybox.cpp
+    src/custom_nodes/robot.cpp
+    src/custom_nodes/phone.cpp
+    src/custom_nodes/gallery.cpp
 
     
 )

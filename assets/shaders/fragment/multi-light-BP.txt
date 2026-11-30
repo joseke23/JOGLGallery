@@ -89,7 +89,7 @@ void main()
     for(int i = 0; i < numLights; i++)
         result +=CalcLightContribution(lights[i], norm, aPosition, viewDir);
     
-    vec3 emmission = vec3(0);//vec3(texture(emmissiveTex, aTexCoord));
+    vec3 emmission =vec3(texture(emmissiveTex, aTexCoord));
 
     result = result + emmission;/**/
 

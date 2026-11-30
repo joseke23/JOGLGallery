@@ -8,7 +8,7 @@ public:
     void traverse();
     std::vector<Model> models;
     std::vector<Light> lights;
-    SGNode *root;
+    SGNode *rootNode;
 };
 
 #endif

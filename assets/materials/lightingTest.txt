@@ -1,7 +1,7 @@
 shader: "lightingTest"
 diffuseTex: "cat"
 specularTex: "cat"
-emmissiveTex: "cat"
+emmissiveTex: "black"
 mAmbient: (1.0,1.0,1.0)
 mDiffuse: (1.0,1.0,1.0)
 mSpecular: (1.0,1.0,1.0)

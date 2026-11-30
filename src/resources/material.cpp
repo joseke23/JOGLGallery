@@ -25,3 +25,7 @@ void Material::use(int &textureUnit) const
 		m_shader->setUniform(pair.first, pair.second, textureUnit);
 	}
 }
+void Material::setUniform(const std::string &name, const UniformValue &value)
+{
+	m_uniformBindings[name] = value;
+}

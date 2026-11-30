@@ -12,6 +12,7 @@
 #include <input_handler.h>
 #include <skybox.h>
 #include <sg_root.h>
+#include <gallery.h>
 const unsigned int SCR_WIDTH = 800;
 const unsigned int SCR_HEIGHT = 600;
 
@@ -79,7 +80,8 @@ int main()
 
     // Resource manager and model setup
     ResourceManager resourceManager("assets/");
-    const Material *material = resourceManager.getMaterial("wood");
+    const Material *material = resourceManager.getMaterial("lightingTest");
+
     // std::cout << "literally anything" << std::endl;
     const Mesh *cube(resourceManager.getMesh("cube"));
     const Mesh *sphere(resourceManager.getMesh("sphere"));
@@ -94,9 +96,19 @@ int main()
 
     Renderer renderer;
 
-    const Material *skyboxM[6] = {material, material, material, material, material, material};
-    Skybox skybox(resourceManager.getMesh("plane"), skyboxM);
-    SGRoot sceneGraph(&skybox);
+    SGRoot root(new SGNode("Root Node"));
+    // Skybox (Should be reworked)
+    const Shader *skyboxShader = resourceManager.getShader("skybox");
+    const Texture *dayTexture = resourceManager.getTexture("Day");
+    Skybox skybox(resourceManager.getMesh("plane"), skyboxShader, dayTexture, "Skybox", 100.0f);
+    root.rootNode->addChild(&skybox);
+    //
+    Gallery gallery(resourceManager, "Gallery");
+    Phone *phone = static_cast<Phone *>(gallery.findNodeByName("Phone"));
+    // std::cout << "Phone node found: " << (phone != nullptr ? "Yes" : "No") << std::endl;
+    phone->isOn = true;
+
+    root.rootNode->addChild(&gallery);
 
     InputHandler input_handler(window);
     glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
@@ -107,13 +119,18 @@ int main()
     // Render loop
     while (!glfwWindowShouldClose(window))
     {
+        // PROCESSING
         // std::cout << "Rendering frame..." << std::endl;
         deltaTime = glfwGetTime() - lastFrame;
         lastFrame = glfwGetTime();
+        phone->isOn = static_cast<bool>(glfwGetKey(window, GLFW_KEY_P) == GLFW_PRESS);
+        phone->animate(deltaTime);
         // Camera
         input_handler.processInput();
-        // std::cout << "processed" << std::endl;
         camera.update(input_handler.getChange());
+        skybox.position = camera.position;
+
+        // Robot
 
         // Clear
         glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
@@ -122,8 +139,8 @@ int main()
 
         // renderer.renderModel(model, lights, camera);
         renderer.renderModel(floor, lights, camera);
-        sceneGraph.traverse();
-        renderer.renderModels(sceneGraph.models, sceneGraph.lights, camera);
+        root.traverse();
+        renderer.renderModels(root.models, lights, camera);
 
         glfwSwapBuffers(window);
         glfwPollEvents();

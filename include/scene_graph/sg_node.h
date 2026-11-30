@@ -13,9 +13,9 @@ public:
     void addChild(SGNode *child);
     SGNode *findNodeByName(std::string name);
 
-    virtual void print() = 0;
+    virtual void print();
 
 protected:
-    std::vector<SGNode *> children;
+    std::vector<SGNode *> m_children;
 };
 #endif

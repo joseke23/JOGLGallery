@@ -125,7 +125,7 @@ void Shader::setUniform(const std::string &name, UniformValue value, int &textur
 	if (location == -1)
 	{
 		m_cachedUniforms.insert(name);
-		std::cout << "Uniform " << name << " not found\n";
+		std::cout << "Uniform " << name << " not found for shader program " << m_programId << std::endl;
 		return;
 	}
 

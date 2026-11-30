@@ -1,11 +1,15 @@
 #include "sg_root.h"
 SGRoot::SGRoot(SGNode *rootNode)
-	: root(rootNode)
+	: rootNode(rootNode)
 {
+	if (rootNode == nullptr)
+	{
+		rootNode = new SGNode("Root Node");
+	}
 }
 void SGRoot::traverse()
 {
 	models.clear();
 	lights.clear();
-	root->traverse(glm::mat4(1.0f), models, lights);
+	rootNode->traverse(glm::mat4(1.0f), models, lights);
 }
