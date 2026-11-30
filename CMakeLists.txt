@@ -3,7 +3,7 @@ cmake_minimum_required(VERSION 3.23)
 project(JOGLGallery)
 
 
-add_executable(main
+add_executable(Robbie
     src/main.cpp
     src/glad.c
     src/resources/resource_manager.cpp
@@ -29,9 +29,9 @@ add_executable(main
     
 )
 
-target_link_libraries(main PRIVATE glfw)
+target_link_libraries(Robbie PRIVATE glfw)
 
-target_include_directories(main PRIVATE
+target_include_directories(Robbie PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/external
     ${CMAKE_CURRENT_SOURCE_DIR}/include/basics
     ${CMAKE_CURRENT_SOURCE_DIR}/include/resources

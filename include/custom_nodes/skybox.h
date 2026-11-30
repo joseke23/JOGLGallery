@@ -8,8 +8,10 @@ private:
     const Mesh *m_planeMesh;
     const Material *m_materials[6];
 
+    float m_distance;
+
 public:
-    Skybox(const Mesh *planeMesh, const Material *materials[6], std::string name = "Unnamed Skybox Node");
+    Skybox(const Mesh *planeMesh, const Material *materials[6], std::string name = "Unnamed Skybox Node", float distance = 50.0f);
     void traverse(const glm::mat4 &parentTransform, std::vector<Model> &models, std::vector<Light> &lights) override;
     void print() override;
     void setMaterial(int index, Material *material);

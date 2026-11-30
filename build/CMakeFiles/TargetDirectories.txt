@@ -1,3 +1,0 @@
-/home/jose/Documents/Assessments/JOGLGallery/build/CMakeFiles/main.dir
-/home/jose/Documents/Assessments/JOGLGallery/build/CMakeFiles/edit_cache.dir
-/home/jose/Documents/Assessments/JOGLGallery/build/CMakeFiles/rebuild_cache.dir

@@ -1,5 +1,13 @@
 A "JOGL" gallery project.
+# Running
+In the source directory
+```
+cmake -S . -B build
+cmake --build build
+./build/Robbie
+```
 
+# Implementation details
 The implementation is split into basics, scenegraph and resources.
 
 Resources represent what must be loaded on the GPU. These are managed by the `ResourceManager` class which handles generation and all filesystem operations for loading. Each individual resource type handles it's lifespan on the GPU along with how to use it. The functions to use the resources are protected and accessible through the friended Renderer.
@@ -11,3 +19,7 @@ Basics include everything needed to render something.
 - InputHandler deals with inputs.
 
 The scenegraph does scenegraph stuff with SGRoot creating the list of Models and Lights.
+
+# Declaration of Own Work
+All code not explicitly stated to be adapted/inspired is my own work
+Author: Jose Gomes, Email: jgomes2@sheffield.ac.uk

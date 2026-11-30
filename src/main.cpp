@@ -79,7 +79,7 @@ int main()
 
     // Resource manager and model setup
     ResourceManager resourceManager("assets/");
-    const Material *material = resourceManager.getMaterial("lightingTest");
+    const Material *material = resourceManager.getMaterial("wood");
     // std::cout << "literally anything" << std::endl;
     const Mesh *cube(resourceManager.getMesh("cube"));
     const Mesh *sphere(resourceManager.getMesh("sphere"));

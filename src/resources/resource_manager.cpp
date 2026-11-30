@@ -233,6 +233,18 @@ const Texture *ResourceManager::getTexture(const std::string &textureName)
 	{
 		return &m_textures.at(textureName);
 	}
+	if (textureName == "black")
+	{
+		std::vector<unsigned char> blackData(3, 0); // 1x1 black pixel
+		m_textures.emplace(textureName, Texture(blackData.data(), 1, 1, 3, GL_REPEAT));
+		return &m_textures.at(textureName);
+	}
+	else if (textureName == "white")
+	{
+		std::vector<unsigned char> whiteData(3, 255); // 1x1 white pixel
+		m_textures.emplace(textureName, Texture(whiteData.data(), 1, 1, 3, GL_REPEAT));
+		return &m_textures.at(textureName);
+	}
 
 	std::cout << "Loading texture: " << textureName << std::endl;
 	unsigned char *data = nullptr;
