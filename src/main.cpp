@@ -51,7 +51,7 @@ void framebuffer_size_callback(GLFWwindow *window, int width, int height)
 
 int main()
 {
-    // Window init
+    // Window init Stolen from Joey De Vraies tutorial
     glfwInit();
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
@@ -77,57 +77,59 @@ int main()
         std::cout << "Failed to initialize GLAD" << std::endl;
         return -1;
     }
+    glDisable(GL_CULL_FACE);
+    glEnable(GL_DEPTH_TEST);
 
-    // Resource manager and model setup
+    /*-------------RESOURCE LOADING-------------*/
     ResourceManager resourceManager("assets/");
     const Material *material = resourceManager.getMaterial("lightingTest");
-
-    // std::cout << "literally anything" << std::endl;
     const Mesh *cube(resourceManager.getMesh("cube"));
     const Mesh *sphere(resourceManager.getMesh("sphere"));
     const Mesh *plane(resourceManager.getMesh("plane"));
+    Renderer renderer;
+
+    InputHandler input_handler(window);
+    glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
+    glfwSetCursorPosCallback(window, mouse_callback);
+
+    // Test Models and light
     const Model model(sphere, material, glm::mat4(2.0f));
-    const Model floor(plane, material, glm::scale(glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, -4.0f, 0.0f)), glm::vec3(100.0f, 1.0f, 100.0f)));
+    const Model floor(plane, material, glm::scale(glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, -4.0f, 0.0f)), glm::vec3(30.0f, 1.0f, 30.0f)));
 
     //  Light and renderer setup
     std::vector<Light> lights = {Light(glm::vec3(0.0f, 5.0f, 5.0f), glm::vec3(1.0f, 0.0f, 1.0f), LightType::POINT, glm::vec3(1.0f, -0.007f, -0.0017f)),
                                  Light(glm::vec3(0.0f, 5.0f, -5.0f), glm::vec3(0.0f, 1.0f, 1.0f), LightType::SPOT, glm::vec3(1.0f, -0.007f, -0.0017f), glm::vec3(-1.0f), glm::cos(glm::radians(12.5f)), glm::cos(glm::radians(17.5f))),
                                  Light(glm::vec3(5.0f, 5.0f, 0.0f), glm::vec3(0.5f), LightType::DIRECTIONAL, glm::vec3(1.0f, 0.0f, 0.0f), glm::vec3(1.0f, -1.0f, 0.0f))};
 
-    Renderer renderer;
-
+    /*-------------SCENE GRAPH SETUP-------------*/
     SGRoot root(new SGNode("Root Node"));
-    // Skybox (Should be reworked)
+    for (Light &light : lights)
+    {
+        root.rootNode->addChild(new SGLightNode(light));
+    }
+    // Skybox setup
     const Shader *skyboxShader = resourceManager.getShader("skybox");
     const Texture *dayTexture = resourceManager.getTexture("Day");
     Skybox skybox(resourceManager.getMesh("plane"), skyboxShader, dayTexture, "Skybox", 100.0f);
     root.rootNode->addChild(&skybox);
-    //
+    // Gallery Setup
     Gallery gallery(resourceManager, "Gallery");
+    root.rootNode->addChild(&gallery);
+    // Finding phone
     Phone *phone = static_cast<Phone *>(gallery.findNodeByName("Phone"));
     SGTransformNode *phoneTrans = static_cast<SGTransformNode *>(gallery.findNodeByName("Phone Transform"));
-    // std::cout << "Phone node found: " << (phone != nullptr ? "Yes" : "No") << std::endl;
-    phone->isOn = true;
-
-    root.rootNode->addChild(&gallery);
-
-    InputHandler input_handler(window);
-    glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
-    glfwSetCursorPosCallback(window, mouse_callback);
-    glDisable(GL_CULL_FACE);
-    glEnable(GL_DEPTH_TEST);
 
     // Render loop
     while (!glfwWindowShouldClose(window))
     {
-        // PROCESSING
-        // std::cout << "Rendering frame..." << std::endl;
+        /* -------------PROCESSING and animation--------------*/
         deltaTime = glfwGetTime() - lastFrame;
         lastFrame = glfwGetTime();
 
         float distanceFromCamera = glm::length(camera.position - phoneTrans->getPosition());
         phone->isOn = distanceFromCamera < 10.0f;
         phone->animate(deltaTime);
+
         // Camera
         input_handler.processInput();
         float targetFov = glfwGetKey(window, GLFW_KEY_C) == GLFW_PRESS ? glm::radians(15.0f) : glm::radians(45.0f);
@@ -140,16 +142,18 @@ int main()
 
         // Robot
 
+        /*-------------RENDERING--------------*/
         // Clear
         glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT);
         glClear(GL_DEPTH_BUFFER_BIT);
 
         // renderer.renderModel(model, lights, camera);
-        renderer.renderModel(floor, lights, camera);
+        renderer.renderModel(floor, lights, camera); // Test
         root.traverse();
-        renderer.renderModels(root.models, lights, camera);
+        renderer.renderModels(root.models, root.lights, camera); // Change lights to root lights when checked
 
+        // FInalize
         glfwSwapBuffers(window);
         glfwPollEvents();
     }

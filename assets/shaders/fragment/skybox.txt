@@ -14,6 +14,6 @@ void main()
     texSub.y += face<=3 ? 1.0/3.0 : (face == 5 ? 2.0/3.0:0.0);
     texSub.x += face<=3? face/4.0 : 1.0/4.0;
     float distance = distance(aPosition, vec3(0.0))/75;
-    vec3 fogColor = vec3(1.0);
+    vec3 fogColor = texture (skyboxTex, texSub).rgb;
     FragColor = vec4 (texture (skyboxTex, texSub).rgb*(1-distance) + distance*fogColor,1.0);
 }

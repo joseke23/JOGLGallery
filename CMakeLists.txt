@@ -28,6 +28,8 @@ add_executable(Robbie
     src/custom_nodes/robot.cpp
     src/custom_nodes/phone.cpp
     src/custom_nodes/gallery.cpp
+    src/custom_nodes/sculpture.cpp
+    src/custom_nodes/cloud.cpp
 
     
 )
