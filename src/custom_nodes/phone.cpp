@@ -11,7 +11,7 @@ Phone::Phone(ResourceManager &resourceManager, std::string name)
 {
 	m_onTextures.push_back(resourceManager.getTexture("cat"));
 	m_onTextures.push_back(resourceManager.getTexture("white"));
-	m_phoneModel.modelMatrix = glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 1.0f, 0.0f)) * glm::scale(glm::mat4(1.0f), glm::vec3(1.0f, 2.0f, 0.1f));
+	m_phoneModel.modelMatrix = glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 1.4f, 0.0f)) * glm::scale(glm::mat4(1.0f), glm::vec3(0.9f, 1.8f, 0.1f));
 }
 
 void Phone::traverse(const glm::mat4 &parentTransform, std::vector<Model> &models, std::vector<Light> &lights)
@@ -39,6 +39,7 @@ void Phone::animate(float deltaTime)
 	else
 	{
 		m_phoneModel.material = m_offMaterial;
+		m_animationTime = 0.0f;
 	}
 }
 

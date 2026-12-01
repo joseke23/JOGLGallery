@@ -13,6 +13,7 @@ private:
 
 public:
     bool isOn;
+
     Phone(ResourceManager &resourceManager, std::string name = "Unnamed Phone Node");
     void traverse(const glm::mat4 &parentTransform, std::vector<Model> &models, std::vector<Light> &lights) override;
     void animate(float deltaTime);

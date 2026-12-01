@@ -24,7 +24,11 @@ void Camera::setProjection(float fov, float aspectRatio, float nearPlane, float 
 	m_farPlane = farPlane;
 	calcProjectionMatrix();
 }
-
+void Camera::setFov(float fov)
+{
+	m_fov = fov;
+	calcProjectionMatrix();
+}
 void Camera::setViewAngle(glm::vec3 direction, glm::vec3 up, glm::vec3 right)
 {
 }
@@ -66,6 +70,10 @@ glm::mat4 Camera::getProjectionMatrix() const
 	return m_projectionMatrix;
 }
 
+float Camera::getFov() const
+{
+	return m_fov;
+}
 void Camera::update(Change change)
 {
 

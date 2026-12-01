@@ -3,6 +3,7 @@
 #include <sg_node.h>
 #include <phone.h>
 #include <robot.h>
+#include <sg_transform_node.h>
 class Gallery : public SGNode
 {
 private:

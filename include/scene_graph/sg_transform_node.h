@@ -11,5 +11,7 @@ public:
     void translate(glm::vec3 translation);
     void scale(glm::vec3 scale);
     void rotate(glm::vec3 eulerAngles);
+
+    glm::vec3 getPosition() const;
 };
 #endif

@@ -105,6 +105,7 @@ int main()
     //
     Gallery gallery(resourceManager, "Gallery");
     Phone *phone = static_cast<Phone *>(gallery.findNodeByName("Phone"));
+    SGTransformNode *phoneTrans = static_cast<SGTransformNode *>(gallery.findNodeByName("Phone Transform"));
     // std::cout << "Phone node found: " << (phone != nullptr ? "Yes" : "No") << std::endl;
     phone->isOn = true;
 
@@ -123,10 +124,17 @@ int main()
         // std::cout << "Rendering frame..." << std::endl;
         deltaTime = glfwGetTime() - lastFrame;
         lastFrame = glfwGetTime();
-        phone->isOn = static_cast<bool>(glfwGetKey(window, GLFW_KEY_P) == GLFW_PRESS);
+
+        float distanceFromCamera = glm::length(camera.position - phoneTrans->getPosition());
+        phone->isOn = distanceFromCamera < 10.0f;
         phone->animate(deltaTime);
         // Camera
         input_handler.processInput();
+        float targetFov = glfwGetKey(window, GLFW_KEY_C) == GLFW_PRESS ? glm::radians(15.0f) : glm::radians(45.0f);
+        if (camera.getFov() != targetFov)
+        {
+            camera.setFov(targetFov);
+        }
         camera.update(input_handler.getChange());
         skybox.position = camera.position;
 

@@ -36,12 +36,15 @@ public:
            glm::vec3 up = glm::vec3(0.0f, 1.0f, 0.0f), float fov = glm::radians(45.0f), float width = 640,
            float height = 480, bool ortho = false, float nearPlane = 0.1, float farPlane = 100);
     void setProjection(float fov, float aspectRatio, float nearPlane, float farPlane);
+    void setFov(float fov);
+
     void setViewAngle(glm::vec3 direction, glm::vec3 up, glm::vec3 right);
     void changeViewAngle(glm::vec3 rotation);
     void update(Change change);
 
     glm::mat4 getViewMatrix() const;
     glm::mat4 getProjectionMatrix() const;
+    float getFov() const;
 
     void ProcessMouseMovement(float xoffset, float yoffset);
 };
