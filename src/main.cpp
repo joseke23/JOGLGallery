@@ -92,10 +92,6 @@ int main()
     glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
     glfwSetCursorPosCallback(window, mouse_callback);
 
-    // Test Models and light
-    const Model model(sphere, material, glm::mat4(2.0f));
-    const Model floor(plane, material, glm::scale(glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, -4.0f, 0.0f)), glm::vec3(30.0f, 1.0f, 30.0f)));
-
     //  Light and renderer setup
     std::vector<Light> lights = {Light(glm::vec3(0.0f, 5.0f, 5.0f), glm::vec3(1.0f, 0.0f, 1.0f), LightType::POINT, glm::vec3(1.0f, -0.007f, -0.0017f)),
                                  Light(glm::vec3(0.0f, 5.0f, -5.0f), glm::vec3(0.0f, 1.0f, 1.0f), LightType::SPOT, glm::vec3(1.0f, -0.007f, -0.0017f), glm::vec3(-1.0f), glm::cos(glm::radians(12.5f)), glm::cos(glm::radians(17.5f))),
@@ -110,7 +106,7 @@ int main()
     // Skybox setup
     const Shader *skyboxShader = resourceManager.getShader("skybox");
     const Texture *dayTexture = resourceManager.getTexture("Day");
-    Skybox skybox(resourceManager.getMesh("plane"), skyboxShader, dayTexture, "Skybox", 100.0f);
+    Skybox skybox(resourceManager.getMesh("plane"), skyboxShader, dayTexture, "Skybox", 200.0f);
     root.rootNode->addChild(&skybox);
     // Gallery Setup
     Gallery gallery(resourceManager, "Gallery");
@@ -148,8 +144,6 @@ int main()
         glClear(GL_COLOR_BUFFER_BIT);
         glClear(GL_DEPTH_BUFFER_BIT);
 
-        // renderer.renderModel(model, lights, camera);
-        renderer.renderModel(floor, lights, camera); // Test
         root.traverse();
         renderer.renderModels(root.models, root.lights, camera); // Change lights to root lights when checked
 

@@ -34,7 +34,7 @@ public:
 
     Camera(glm::vec3 position = glm::vec3(0.0f, 0.0f, 3.0f), glm::vec3 target = glm::vec3(0.0f, 0.0f, -1.0f),
            glm::vec3 up = glm::vec3(0.0f, 1.0f, 0.0f), float fov = glm::radians(45.0f), float width = 640,
-           float height = 480, bool ortho = false, float nearPlane = 0.1, float farPlane = 100);
+           float height = 480, bool ortho = false, float nearPlane = 0.1, float farPlane = 500.0f);
     void setProjection(float fov, float aspectRatio, float nearPlane, float farPlane);
     void setFov(float fov);
 
