@@ -11,6 +11,7 @@ Phone::Phone(ResourceManager &resourceManager, std::string name)
 {
 	m_onTextures.push_back(resourceManager.getTexture("cat"));
 	m_onTextures.push_back(resourceManager.getTexture("white"));
+	m_baseModel.modelMatrix = glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 0.7f, 0.0f)) * glm::scale(glm::mat4(1.0f), glm::vec3(1.2f, 0.2f, 1.2f));
 	m_phoneModel.modelMatrix = glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 1.4f, 0.0f)) * glm::scale(glm::mat4(1.0f), glm::vec3(0.9f, 1.8f, 0.1f));
 }
 

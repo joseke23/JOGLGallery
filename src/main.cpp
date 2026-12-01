@@ -99,18 +99,22 @@ int main()
 
     /*-------------SCENE GRAPH SETUP-------------*/
     SGRoot root(new SGNode("Root Node"));
-    for (Light &light : lights)
-    {
-        root.rootNode->addChild(new SGLightNode(light));
-    }
     // Skybox setup
     const Shader *skyboxShader = resourceManager.getShader("skybox");
     const Texture *dayTexture = resourceManager.getTexture("Day");
     Skybox skybox(resourceManager.getMesh("plane"), skyboxShader, dayTexture, "Skybox", 200.0f);
     root.rootNode->addChild(&skybox);
     // Gallery Setup
+    SGTransformNode *galleryTransform = new SGTransformNode(glm::mat4(1.0f), "Gallery Transform");
+    galleryTransform->translate(glm::vec3(0.0f, 0.0f, -30.0f));
     Gallery gallery(resourceManager, "Gallery");
-    root.rootNode->addChild(&gallery);
+    root.rootNode->addChild(galleryTransform);
+    galleryTransform->addChild(&gallery);
+
+    for (Light &light : lights)
+    {
+        gallery.addChild(new SGLightNode(light));
+    }
     // Finding phone
     Phone *phone = static_cast<Phone *>(gallery.findNodeByName("Phone"));
     SGTransformNode *phoneTrans = static_cast<SGTransformNode *>(gallery.findNodeByName("Phone Transform"));

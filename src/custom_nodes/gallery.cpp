@@ -42,7 +42,7 @@ Gallery::Gallery(ResourceManager &resourceManager, std::string name)
 	m_children.push_back(phoneTrans);
 	phoneTrans->addChild(new Phone(resourceManager, "Phone"));
 	phoneTrans->rotate(glm::vec3(0.0f, 45.0f, 0.0f));
-	phoneTrans->translate(glm::vec3(-10.0f, -4.5f, -5.0f));
+	phoneTrans->translate(glm::vec3(-10.0f, -5.0f, -5.0f));
 }
 
 void Gallery::traverse(const glm::mat4 &parentTransform, std::vector<Model> &models, std::vector<Light> &lights)
