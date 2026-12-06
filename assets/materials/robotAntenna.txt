@@ -1,6 +1,6 @@
-shader: "lightingTest"
-diffuseTex: "cat"
-specularTex: "cat"
+shader: "standard"
+diffuseTex: "black"
+specularTex: "white"
 emmissiveTex: "black"
 mAmbient: (1.0,1.0,1.0)
 mDiffuse: (1.0,1.0,1.0)

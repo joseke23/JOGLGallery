@@ -82,7 +82,7 @@ int main()
 
     /*-------------RESOURCE LOADING-------------*/
     ResourceManager resourceManager("assets/");
-    const Material *material = resourceManager.getMaterial("lightingTest");
+    const Material *material = resourceManager.getMaterial("standard");
     const Mesh *cube(resourceManager.getMesh("cube"));
     const Mesh *sphere(resourceManager.getMesh("sphere"));
     const Mesh *plane(resourceManager.getMesh("plane"));
@@ -93,6 +93,7 @@ int main()
     glfwSetCursorPosCallback(window, mouse_callback);
 
     //  Light and renderer setup
+    // Will change
     std::vector<Light> lights = {Light(glm::vec3(0.0f, 5.0f, 5.0f), glm::vec3(1.0f, 0.0f, 1.0f), LightType::POINT, glm::vec3(1.0f, -0.007f, -0.0017f)),
                                  Light(glm::vec3(0.0f, 5.0f, -5.0f), glm::vec3(0.0f, 1.0f, 1.0f), LightType::SPOT, glm::vec3(1.0f, -0.007f, -0.0017f), glm::vec3(-1.0f), glm::cos(glm::radians(12.5f)), glm::cos(glm::radians(17.5f))),
                                  Light(glm::vec3(5.0f, 5.0f, 0.0f), glm::vec3(0.5f), LightType::DIRECTIONAL, glm::vec3(1.0f, 0.0f, 0.0f), glm::vec3(1.0f, -1.0f, 0.0f))};
@@ -127,6 +128,7 @@ int main()
         lastFrame = glfwGetTime();
 
         float distanceFromCamera = glm::length(camera.position - phoneTrans->getPosition());
+        std::cout << distanceFromCamera << std::endl;
         phone->isOn = distanceFromCamera < 10.0f;
         phone->animate(deltaTime);
 

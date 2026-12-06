@@ -1,5 +1,5 @@
-shader: "lightingTest"
-diffuseTex: "white"
+shader: "standard"
+diffuseTex: "cat"
 specularTex: "white"
 emmissiveTex: "black"
 mAmbient: (1.0,1.0,1.0)

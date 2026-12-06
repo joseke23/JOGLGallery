@@ -9,7 +9,7 @@ private:
     const Texture *m_sculptureTexture;
     std::vector<const Texture *> m_faceTextures;
     SGLightNode *m_spot;
-    SGTransformNode *m_sculptureTransform;
+    Model *m_sculptureModel;
     SGTransformNode *m_stalkTransform;
     float m_animationTime;
 

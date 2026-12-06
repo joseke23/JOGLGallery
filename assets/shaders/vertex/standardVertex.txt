@@ -23,6 +23,6 @@ void main()
     aPosition = vec3(modelMatrix * vec4(position, 1.0));
     aNormal = mat3(transpose(inverse(modelMatrix))) * normal;
 
-    aTexCoord = uv;
+    aTexCoord = vec2(uv.x,1-uv.y);
     
 }

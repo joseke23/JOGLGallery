@@ -15,8 +15,8 @@ const glm::mat4 Skybox::SKYBOX_TRANSFORMS[6] = {
 	faceTransform(-90.0f, -90.0f), // Right
 	faceTransform(180.0f, -90.0f), // Back
 	faceTransform(90.0f, -90.0f),  // Left
-	faceTransform(180.0f, 0.0f),   // Top
-	faceTransform(180.0f, 180.0f)  // Bottom
+	faceTransform(-90.0f, 0.0f),   // Top
+	faceTransform(-90.0f, 180.0f)  // Bottom
 };
 
 Skybox::Skybox(const Mesh *planeMesh, const Material *materials[6], std::string name, float distance)

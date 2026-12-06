@@ -3,7 +3,8 @@
 Sculpture::Sculpture(ResourceManager &resourceManager, std::string name)
 	: SGNode(name)
 {
-	// TODO
+
+	// m_children.push_back()
 }
 
 void Sculpture::traverse(const glm::mat4 &parentTransform, std::vector<Model> &models, std::vector<Light> &lights)

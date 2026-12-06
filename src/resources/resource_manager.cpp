@@ -12,15 +12,15 @@ ResourceManager::ResourceManager(std::string assetPath)
 Mesh ResourceManager::createSphereMesh(float radius, int sectorCount, int stackCount)
 {
 	int step = 8;
-	std::vector<float> vertices((sectorCount + 1) * (stackCount + 1) * step);
-	std::vector<unsigned int> indices((sectorCount + 1) * (stackCount + 1) * 6);
+	std::vector<float> vertices((sectorCount + 2) * (stackCount + 1) * step);
+	std::vector<unsigned int> indices((sectorCount + 2) * (stackCount + 1) * 6);
 	for (int i = 0; i <= stackCount; ++i)
 	{
 		float stackAngle = glm::pi<float>() / 2 - i * glm::pi<float>() / stackCount; // from pi/2 to -pi/2
 		float xy = radius * cosf(stackAngle);										 // r * cos(u)
 		float z = radius * sinf(stackAngle);										 // r * sin(u)
 
-		for (int j = 0; j <= sectorCount; ++j)
+		for (int j = 0; j <= sectorCount + 1; ++j)
 		{
 			float sectorAngle = j * 2 * glm::pi<float>() / sectorCount; // from 0 to 2pi
 
@@ -42,11 +42,11 @@ Mesh ResourceManager::createSphereMesh(float radius, int sectorCount, int stackC
 		}
 	}
 	int base = 0;
-	for (int j = 0; j < stackCount - 1; ++j)
+	for (int j = 0; j < stackCount + 1; ++j)
 	{
-		for (int i = 0; i < sectorCount - 1; ++i)
+		for (int i = 0; i < sectorCount + 2; ++i)
 		{
-			base = j * (sectorCount - 1) * 6;
+			base = j * (sectorCount) * 6;
 			indices[base + i * 6 + 0] = j * sectorCount + i;
 			indices[base + i * 6 + 1] = j * sectorCount + i + 1;
 			indices[base + i * 6 + 2] = (j + 1) * sectorCount + i + 1;

@@ -31,5 +31,5 @@ void SGTransformNode::rotate(glm::vec3 eulerAngles)
 
 glm::vec3 SGTransformNode::getPosition() const
 {
-	return glm::vec3(transform[3]);
+	return glm::vec3((transform * m_parentTransformCache)[3]);
 }

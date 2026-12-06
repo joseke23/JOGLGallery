@@ -1,2 +1,0 @@
-vertex: "standardVertex"
-fragment: "basicTexture"

@@ -1,8 +1,8 @@
-shader: "lightingTest"
-diffuseTex: "black"
+shader: "standard"
+diffuseTex: "white"
 specularTex: "white"
 emmissiveTex: "black"
-mAmbient: (1.0,1.0,1.0)
-mDiffuse: (1.0,1.0,1.0)
+mAmbient: (0.1,0.1,0.1)
+mDiffuse: (0.1,0.1,0.1)
 mSpecular: (1.0,1.0,1.0)
-mShininess: 2048.0
+mShininess: 29.0

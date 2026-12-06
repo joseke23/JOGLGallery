@@ -12,6 +12,7 @@ void SGNode::addChild(SGNode *child)
 
 void SGNode::traverse(const glm::mat4 &parentTransform, std::vector<Model> &models, std::vector<Light> &lights)
 {
+	m_parentTransformCache = glm::mat4(parentTransform);
 	for (SGNode *child : m_children)
 	{
 		child->traverse(parentTransform, models, lights);
@@ -24,7 +25,7 @@ void SGNode::print()
 }
 SGNode *SGNode::findNodeByName(std::string nodeName)
 {
-	std::cout << "Searching for node: " << nodeName << " in node: " << name << std::endl;
+	// std::cout << "Searching for node: " << nodeName << " in node: " << name << std::endl;
 	if (name == nodeName)
 	{
 		return this;
