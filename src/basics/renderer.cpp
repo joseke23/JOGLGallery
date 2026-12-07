@@ -48,9 +48,31 @@ void Renderer::renderModel(const Model &model, const std::vector<Light> &lights,
 
 void Renderer::renderModels(const std::vector<Model> &models, const std::vector<Light> &lights, const Camera &camera)
 {
-	for (const Model &model : models)
+	std::vector<const Model *> opaque, transparent;
+	for (const Model &m : models)
+		(m.transparent ? transparent : opaque).push_back(&m);
+
+	glDepthMask(GL_TRUE);
+	glDisable(GL_BLEND);
+	for (const Model *m : opaque)
 	{
-		// Can be optimised with batching materials but probablly fine
-		renderModel(model, lights, camera);
+		renderModel(*m, lights, camera);
 	}
+
+	glDepthMask(GL_FALSE);
+	glEnable(GL_BLEND);
+	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+	glm::vec3 cameraPos = camera.position;
+	auto sortFunc = [&cameraPos](const Model *a, const Model *b)
+	{
+		float distA = glm::length(cameraPos - glm::vec3(a->modelMatrix[3]));
+		float distB = glm::length(cameraPos - glm::vec3(b->modelMatrix[3]));
+		return distA > distB;
+	};
+	std::sort(transparent.begin(), transparent.end(), sortFunc);
+	for (const Model *m : transparent)
+	{
+		renderModel(*m, lights, camera);
+	}
+	glDepthMask(GL_TRUE);
 }
