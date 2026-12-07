@@ -12,7 +12,7 @@ void SGNode::addChild(SGNode *child)
 
 void SGNode::traverse(const glm::mat4 &parentTransform, std::vector<Model> &models, std::vector<Light> &lights)
 {
-	m_parentTransformCache = glm::mat4(parentTransform);
+	m_transformCache = glm::mat4(parentTransform);
 	for (SGNode *child : m_children)
 	{
 		child->traverse(parentTransform, models, lights);

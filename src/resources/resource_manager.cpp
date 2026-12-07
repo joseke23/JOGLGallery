@@ -224,6 +224,7 @@ const Shader *ResourceManager::getShader(const std::string &shaderName)
 		return nullptr;
 	}
 	m_shaders.emplace(shaderName, Shader(vertexShaderCode, fragmentShaderCode));
+	std::cout << "Shader " << shaderName << " loaded successfully." << std::endl;
 	return &m_shaders.at(shaderName);
 }
 
@@ -268,7 +269,7 @@ const Texture *ResourceManager::getTexture(const std::string &textureName)
 			if (!data)
 			{
 				std::cerr << "Failed to load texture: " << entry.path() << std::endl;
-				return nullptr; //
+				return nullptr;
 			}
 			// Assuming the texture is 2D and using GL_RGB format for simplicity
 			m_textures.emplace(textureName, Texture(data, width, height, nrChannels, GL_REPEAT));
@@ -276,6 +277,7 @@ const Texture *ResourceManager::getTexture(const std::string &textureName)
 			return &m_textures.at(textureName);
 		}
 	}
+	std::cerr << "Texture " << textureName << " not found." << std::endl;
 	return nullptr;
 }
 

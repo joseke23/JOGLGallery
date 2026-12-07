@@ -101,6 +101,7 @@ Shader::Shader(std::string vertexShader, std::string fragmentShader)
 	logErrors(m_programId, ShaderType::Program);
 	glDeleteShader(vertexId);
 	glDeleteShader(fragmentId);
+	std::cout << "Shader program created with ID: " << m_programId << std::endl;
 }
 
 Shader::~Shader()

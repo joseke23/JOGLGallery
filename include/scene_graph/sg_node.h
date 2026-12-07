@@ -17,6 +17,6 @@ public:
 
 protected:
     std::vector<SGNode *> m_children;
-    glm::mat4 m_parentTransformCache;
+    glm::mat4 m_transformCache;
 };
 #endif

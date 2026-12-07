@@ -6,6 +6,7 @@ class SGRoot
 public:
     SGRoot(SGNode *rootNode = nullptr);
     void traverse();
+    SGNode *findNodeByName(std::string nodeName);
     std::vector<Model> models;
     std::vector<Light> lights;
     SGNode *rootNode;

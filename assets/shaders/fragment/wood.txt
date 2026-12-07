@@ -86,8 +86,9 @@ void main()
     vec3 norm = normalize (aNormal);
     vec3 viewDir = normalize(viewPos - aPosition);
     vec3 result = vec3(0.0);
+
     vec3 genColor = vec3(1-clamp((pow( fract(aPosition.x*4 + rand(vec2(floor(aPosition.z*10),floor(aPosition.x*10)))*sin(aPosition.z*10)/10 ) ,2)) ,0,1));
-    //genColor = vec3(rand(vec2(aPosition)));
+
 
     for(int i = 0; i < numLights; i++)
         result +=CalcLightContribution(lights[i], norm, aPosition, viewDir,genColor);

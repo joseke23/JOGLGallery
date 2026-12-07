@@ -117,8 +117,11 @@ int main()
         gallery.addChild(new SGLightNode(light));
     }
     // Finding phone
-    Phone *phone = static_cast<Phone *>(gallery.findNodeByName("Phone"));
-    SGTransformNode *phoneTrans = static_cast<SGTransformNode *>(gallery.findNodeByName("Phone Transform"));
+    Phone *phone = static_cast<Phone *>(root.findNodeByName("Phone"));
+    SGTransformNode *phoneTrans = static_cast<SGTransformNode *>(root.findNodeByName("Phone Transform"));
+
+    // Robot
+    Robot *robot = static_cast<Robot *>(root.findNodeByName("Robot"));
 
     // Render loop
     while (!glfwWindowShouldClose(window))
@@ -128,7 +131,9 @@ int main()
         lastFrame = glfwGetTime();
 
         float distanceFromCamera = glm::length(camera.position - phoneTrans->getPosition());
-        std::cout << distanceFromCamera << std::endl;
+        // std::cout << distanceFromCamera << std::endl;
+        // std::cout << "Camera Position: " << camera.position.x << ", " << camera.position.y << ", " << camera.position.z << std::endl;
+        // std::cout << "Phone Position: " << phoneTrans->getPosition().x << ", " << phoneTrans->getPosition().y << ", " << phoneTrans->getPosition().z << std::endl;
         phone->isOn = distanceFromCamera < 10.0f;
         phone->animate(deltaTime);
 
@@ -143,6 +148,7 @@ int main()
         skybox.position = camera.position;
 
         // Robot
+        robot->animate(deltaTime, glfwGetTime());
 
         /*-------------RENDERING--------------*/
         // Clear

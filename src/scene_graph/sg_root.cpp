@@ -13,3 +13,15 @@ void SGRoot::traverse()
 	lights.clear();
 	rootNode->traverse(glm::mat4(1.0f), models, lights);
 }
+
+SGNode *SGRoot::findNodeByName(std::string nodeName)
+{
+
+	SGNode *found = rootNode->findNodeByName(nodeName);
+	if (found != nullptr)
+	{
+		return found;
+	}
+	std::cerr << "Node " << nodeName << " not found." << std::endl;
+	return nullptr;
+}
