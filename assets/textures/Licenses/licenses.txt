@@ -3,5 +3,15 @@ fur.jpg - https://www.manytextures.com/texture/29/fur/ - CC4.0
 stone.jpg - https://www.deviantart.com/agf81/art/Stone-Texture-Seamless-197981741 - CC3.0
 metal.jpg - https://flickr.com/photos/webtreatsetc/4724731217/in/photostream/ - CC2.0
 metalScratch - https://www.deviantart.com/hhh316/art/Seamless-metal-texture-smooth-164165216 - CC3.0 
+frame - https://www.publicdomainpictures.net/en/view-image.php?image=315927&picture=pictures-frame-border-vintage - CC0
+treeCutout1 - https://freepngimg.com/png/6714-tree-png-image-download-picture - CC4.0
+treeCutout2 - https://freepngimg.com/png/6719-tree-png-image-download-picture - CC4.0
+grass - https://freepngimg.com/png/4785-grass-png-image-green-picture - CC4.0
+grassSmall - https://freepngimg.com/png/4787-grass-png-image-green-grass-png-picture - CC4.0
+grassFloor - https://www.deviantart.com/mushin3d/art/Seamless-tileable-Grass-texture-516838656 - CC3.0
+dirt - https://www.deviantart.com/fabooguy/art/Dirt-Ground-Texture-Tileable-2048x2048-441212191 - CC3.0
+cloud - https://freepngimg.com/png/90792-cumulus-overcast-sky-cloud-png-download-free - CC4.0
+cloud2 - https://freepngimg.com/png/27990-mist-file - CC4.0
+cloud3 - https://freepngimg.com/png/27989-mist-clipart - CC4.0
 
 All other textures either procedurally generated or created by me in GIMP
