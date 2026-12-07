@@ -252,7 +252,7 @@ const Texture *ResourceManager::getTexture(const std::string &textureName)
 	int width, height, nrChannels;
 	for (const fs::directory_entry &entry : fs::directory_iterator(m_texturePath))
 	{
-		if (entry.is_regular_file() && entry.path().filename().stem() == textureName)
+		if (entry.is_regular_file() && entry.path().filename().stem() == textureName && (entry.path().extension() == ".png" || entry.path().extension() == ".jpg" || entry.path().extension() == ".jpeg"))
 		{
 			data = stbi_load(entry.path().string().c_str(), &width, &height, &nrChannels, 0);
 			// std::cout << "Loaded texture file: " << entry.path() << " (width: " << width << ", height: " << height << ", channels: " << nrChannels << ")" << std::endl;

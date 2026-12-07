@@ -3,3 +3,5 @@ fur.jpg - https://www.manytextures.com/texture/29/fur/ - CC4.0
 stone.jpg - https://www.deviantart.com/agf81/art/Stone-Texture-Seamless-197981741 - CC3.0
 metal.jpg - https://flickr.com/photos/webtreatsetc/4724731217/in/photostream/ - CC2.0
 metalScratch - https://www.deviantart.com/hhh316/art/Seamless-metal-texture-smooth-164165216 - CC3.0 
+
+All other textures either procedurally generated or created by me in GIMP
