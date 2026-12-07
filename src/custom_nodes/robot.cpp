@@ -11,12 +11,14 @@ Robot::Robot(ResourceManager &resourceManager, std::string name)
 	: SGNode(name), m_rollDirection(0.0f)
 {
 	std::cout << "Creating Robot Node" << std::endl;
-	m_robotTransform = new SGTransformNode(glm::scale(glm::mat4(1.0f), glm::vec3(ROBOT_SIZE)), "Robot Transform");
+	m_robotTransform = new SGTransformNode(glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, -4.5f, 0.0f)), "Robot Transform");
+	SGTransformNode *robotScaleTransform = new SGTransformNode(glm::scale(glm::mat4(1.0f), glm::vec3(ROBOT_SIZE)), "Robot Scale Transform");
+	m_robotTransform->addChild(robotScaleTransform);
 	m_footTransform = new SGTransformNode(glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 0.5f, 0.0f)), "Robot Body Transform");
 	m_footModel = new SGModelNode(Model(resourceManager.getMesh("sphere"), resourceManager.getMaterial("robotFoot"),
 										glm::mat4(1.0f)),
 								  "Robot Foot");
-	m_robotTransform->addChild(m_footTransform);
+	robotScaleTransform->addChild(m_footTransform);
 	m_footTransform->addChild(m_footModel);
 
 	m_bodyTransform = new SGTransformNode(glm::mat4(1.0f), "Robot Body Transform"); // Unneeded but might be useful

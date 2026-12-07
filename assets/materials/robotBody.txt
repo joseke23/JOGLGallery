@@ -1,5 +1,5 @@
 shader: "standard"
-diffuseTex: "cat"
+diffuseTex: "metal"
 specularTex: "white"
 emmissiveTex: "black"
 mAmbient: (1.0,1.0,1.0)

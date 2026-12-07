@@ -1,8 +1,10 @@
-shader: "standard"
-diffuseTex: "cat"
-specularTex: "white"
+shader: "standardTile"
+diffuseTex: "fur"
+specularTex: "black"
 emmissiveTex: "black"
 mAmbient: (1.0,1.0,1.0)
 mDiffuse: (1.0,1.0,1.0)
-mSpecular: (0.1,0.1,0.1)
+mSpecular: (0.0,0.0,0.0)
 mShininess: 4.0
+tileX: 5
+tileY: 1
