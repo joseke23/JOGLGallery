@@ -1,6 +1,7 @@
 #ifndef CLOUD_H
 #define CLOUD_H
 #include <sg_node.h>
+#include <random>
 class Cloud : public SGNode
 {
 public:
@@ -10,5 +11,6 @@ public:
     void animate(float deltaTime);
 
 private:
+    float m_speed;
 };
 #endif

@@ -18,6 +18,11 @@ private:
     Phone *m_phone;
     // Section 2
     SGModelNode *m_floor2;
+    SGModelNode *m_backWall2Bot;
+    SGModelNode *m_backWall2Top;
+    SGModelNode *m_backWall2Left;
+    SGModelNode *m_backWall2Right;
+    SGModelNode *m_window;
     std::vector<SGModelNode *> m_billboards;
 
     // Section 3

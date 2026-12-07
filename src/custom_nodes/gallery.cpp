@@ -7,24 +7,52 @@ Gallery::Gallery(ResourceManager &resourceManager, std::string name)
 	m_floor1 = new SGModelNode(Model(resourceManager.getMesh("plane"), resourceManager.getMaterial("wood"),
 									 glm::scale(glm::translate(glm::mat4(1.0f), glm::vec3(-10.0f, -5.0f, 0.0f)), glm::vec3(10.0f, 1.0f, 30.0f))),
 							   "Floor 1");
-	m_leftWall = new SGModelNode(Model(resourceManager.getMesh("cube"), resourceManager.getMaterial("standard"),
+	m_leftWall = new SGModelNode(Model(resourceManager.getMesh("cube"), resourceManager.getMaterial("flatColor"),
 									   glm::scale(glm::translate(glm::mat4(1.0f), glm::vec3(-15.0f, 0.0f, 0.0f)), glm::vec3(1.0f, 10.0f, 30.0f))),
 								 "Left Wall");
-	m_backWall1 = new SGModelNode(Model(resourceManager.getMesh("cube"), resourceManager.getMaterial("standard"),
+	m_backWall1 = new SGModelNode(Model(resourceManager.getMesh("cube"), resourceManager.getMaterial("flatColor"),
 										glm::scale(glm::translate(glm::mat4(1.0f), glm::vec3(-10.0f, 0.0f, -15.0f)), glm::vec3(10.0f, 10.0f, 1.0f))),
 								  "Back Wall 1");
 	// Section 2
-	m_floor2 = new SGModelNode(Model(resourceManager.getMesh("plane"), resourceManager.getMaterial("standard"),
+	m_floor2 = new SGModelNode(Model(resourceManager.getMesh("plane"), resourceManager.getMaterial("grassFloor"),
 									 glm::scale(glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, -5.0f, 0.0f)), glm::vec3(10.0f, 1.0f, 30.0f))),
 							   "Floor 2");
+
+	m_backWall2Bot = new SGModelNode(Model(resourceManager.getMesh("cube"), resourceManager.getMaterial("middleBottomWall"),
+										   glm::scale(glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, -3.5f, -15.0f)), glm::vec3(10.0f, 3.0f, 1.0f))),
+									 "Back Wall 2 Bottom");
+	m_backWall2Left = new SGModelNode(Model(resourceManager.getMesh("cube"), resourceManager.getMaterial("middleWall"),
+											glm::scale(glm::translate(glm::mat4(1.0f), glm::vec3(-4.5f, 0.5f, -15.0f)), glm::vec3(1.0f, 5.0f, 1.0f))),
+									  "Back Wall 2 Left");
+	m_backWall2Right = new SGModelNode(Model(resourceManager.getMesh("cube"), resourceManager.getMaterial("middleWall"),
+											 glm::scale(glm::translate(glm::mat4(1.0f), glm::vec3(4.5f, 0.5f, -15.0f)), glm::vec3(1.0f, 5.0f, 1.0f))),
+									   "Back Wall 2 Right");
+	m_backWall2Top = new SGModelNode(Model(resourceManager.getMesh("cube"), resourceManager.getMaterial("middleWall"),
+										   glm::scale(glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 4.0f, -15.0f)), glm::vec3(10.0f, 2.0f, 1.0f))),
+									 "Back Wall 2 Top");
+	m_window = new SGModelNode(Model(resourceManager.getMesh("plane"), resourceManager.getMaterial("window"),
+									 glm::scale(
+										 glm::rotate(
+											 glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 0.5f, -15.0f)),
+											 glm::radians(90.0f), glm::vec3(1.0f, 0.0f, 0.0f)),
+										 glm::vec3(8.0f, 1.0f, 5.0f))),
+							   "Window");
+
+	for (int i = 0; i < 5; ++i)
+	{
+		SGModelNode *billboard = new SGModelNode(Model(resourceManager.getMesh("plane"), resourceManager.getMaterial("billboard"),
+													   glm::scale(glm::translate(glm::mat4(1.0f), glm::vec3(-10.0f + i * 5.0f, -2.0f, -14.9f)), glm::vec3(2.0f, 2.0f, 1.0f))),
+												 "Billboard " + std::to_string(i + 1));
+		m_billboards.push_back(billboard);
+	}
 	// Section 3
-	m_floor3 = new SGModelNode(Model(resourceManager.getMesh("plane"), resourceManager.getMaterial("standard"),
+	m_floor3 = new SGModelNode(Model(resourceManager.getMesh("plane"), resourceManager.getMaterial("leylines"),
 									 glm::scale(glm::translate(glm::mat4(1.0f), glm::vec3(10.0f, -5.0f, 0.0f)), glm::vec3(10.0f, 1.0f, 30.0f))),
 							   "Floor 3");
-	m_rightWall = new SGModelNode(Model(resourceManager.getMesh("cube"), resourceManager.getMaterial("standard"),
+	m_rightWall = new SGModelNode(Model(resourceManager.getMesh("cube"), resourceManager.getMaterial("flatColor"),
 										glm::scale(glm::translate(glm::mat4(1.0f), glm::vec3(15.0f, 0.0f, 0.0f)), glm::vec3(1.0f, 10.0f, 30.0f))),
 								  "Right Wall");
-	m_backWall3 = new SGModelNode(Model(resourceManager.getMesh("cube"), resourceManager.getMaterial("standard"),
+	m_backWall3 = new SGModelNode(Model(resourceManager.getMesh("cube"), resourceManager.getMaterial("flatColor"),
 										glm::scale(glm::translate(glm::mat4(1.0f), glm::vec3(10.0f, 0.0f, -15.0f)), glm::vec3(10.0f, 10.0f, 1.0f))),
 								  "Back Wall 3");
 
@@ -33,6 +61,11 @@ Gallery::Gallery(ResourceManager &resourceManager, std::string name)
 	m_children.push_back(m_backWall1);
 
 	m_children.push_back(m_floor2);
+	m_children.push_back(m_backWall2Bot);
+	m_children.push_back(m_backWall2Top);
+	m_children.push_back(m_backWall2Left);
+	m_children.push_back(m_backWall2Right);
+	m_children.push_back(m_window);
 
 	m_children.push_back(m_floor3);
 	m_children.push_back(m_rightWall);
