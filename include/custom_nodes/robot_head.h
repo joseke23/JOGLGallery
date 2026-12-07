@@ -21,6 +21,7 @@ class RobotHead : public SGTransformNode
 private:
     float m_animationTime;
     SGModelNode *m_headModel;
+    Material *m_headMaterial;
 
     SGModelNode *m_eyeL1;
     SGModelNode *m_eyeL2;

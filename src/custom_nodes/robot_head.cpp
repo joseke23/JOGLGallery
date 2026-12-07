@@ -13,9 +13,10 @@ RobotHead::RobotHead(ResourceManager &resourceManager, std::string name)
 	: SGTransformNode(glm::translate(glm::scale(glm::mat4(1.0f), glm::vec3(ROBOT_HEAD_SIZE)), glm::vec3(0.0f, 1.5f, 0.0f)), name),
 	  m_eyeMaterial(new Material(*resourceManager.getMaterial("robotEye")))
 {
+	m_headMaterial = new Material(*resourceManager.getMaterial("robotHead"));
 
 	// ------HEAD------
-	m_headModel = new SGModelNode(Model(resourceManager.getMesh("sphere"), resourceManager.getMaterial("robotHead"),
+	m_headModel = new SGModelNode(Model(resourceManager.getMesh("sphere"), m_headMaterial,
 										glm::scale(glm::mat4(1.0f), glm::vec3(0.5f))),
 								  "Robot Head Model");
 	m_children.push_back(m_headModel);
@@ -104,6 +105,8 @@ void RobotHead::animate(float deltaTime, float currentTime)
 	setEyeDilation((std::sin(currentTime * 5.0f) + 1.0f) / 2.0f);
 	float rotation = (std::sin(currentTime * 2.0f) + 1.0f) / 2.0f * glm::radians(30.0f);
 	m_setMandibleRotation(glm::vec3(rotation, 0.0f, rotation));
+	m_headMaterial->setUniform("percentage", (std::sin(currentTime * 2.0f) + 1.0f) / 2.0f);
+	m_headMaterial->setUniform("headColor", glm::vec3(1.0f, 0.0f, 0.0f));
 }
 // Uses euler angles
 void RobotHead::m_setMandibleRotation(glm::vec3 rotation)
