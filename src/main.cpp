@@ -13,6 +13,8 @@
 #include <skybox.h>
 #include <sg_root.h>
 #include <gallery.h>
+#include <dog.h>
+#include <cloud.h>
 const unsigned int SCR_WIDTH = 800;
 const unsigned int SCR_HEIGHT = 600;
 
@@ -98,7 +100,8 @@ int main()
     // Will change
     std::vector<Light> lights = {Light(glm::vec3(0.0f, 5.0f, 5.0f), glm::vec3(1.0f, 1.0f, 1.0f), LightType::POINT, glm::vec3(1.0f, -0.007f, -0.0017f)),
                                  Light(glm::vec3(0.0f, 5.0f, -5.0f), glm::vec3(1.0f, 1.0f, 1.0f), LightType::SPOT, glm::vec3(1.0f, -0.007f, -0.0017f), glm::vec3(-1.0f), glm::cos(glm::radians(12.5f)), glm::cos(glm::radians(17.5f))),
-                                 Light(glm::vec3(5.0f, 5.0f, 0.0f), glm::vec3(1.0f), LightType::DIRECTIONAL, glm::vec3(1.0f, 0.0f, 0.0f), glm::vec3(1.0f, -1.0f, 0.0f))};
+                                 Light(glm::vec3(5.0f, 5.0f, 0.0f), glm::vec3(0.7f), LightType::DIRECTIONAL, glm::vec3(1.0f, 0.0f, 0.0f), glm::vec3(1.0f, -1.0f, 0.1f)),
+                                 Light(glm::vec3(-5.0f, 5.0f, 0.0f), glm::vec3(0.4f), LightType::DIRECTIONAL, glm::vec3(1.0f, 0.0f, 0.0f), glm::vec3(-1.0f, -1.0f, -0.2f))};
 
     /*-------------SCENE GRAPH SETUP-------------*/
     SGRoot root(new SGNode("Root Node"));
@@ -107,9 +110,25 @@ int main()
     const Texture *dayTexture = resourceManager.getTexture("Day");
     Skybox skybox(resourceManager.getMesh("plane"), skyboxShader, dayTexture, "Skybox", 200.0f);
     root.rootNode->addChild(&skybox);
+    // Outside World Setup
+    SGModelNode *ground = new SGModelNode(Model(resourceManager.getMesh("plane"), resourceManager.getMaterial("grassOutdoor"),
+                                                glm::scale(glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, -6.0f, -50.0f)), glm::vec3(100.0f, 1.0f, 50.0f))),
+                                          "Ground");
+
+    SGModelNode *hill = new SGModelNode(Model(resourceManager.getMesh("plane"), resourceManager.getMaterial("hill"),
+                                              glm::scale(glm::translate(glm::rotate(glm::mat4(1.0f), glm::radians(-90.0f), glm::vec3(1.0f, 0.0f, 0.0f)), glm::vec3(0.0f, 70.0f, 10.0f)), glm::vec3(100.0f, 50.0f, 50.0f)), true),
+                                        "Hill");
+    root.rootNode->addChild(ground);
+    root.rootNode->addChild(hill);
+    Dog *dog = new Dog(resourceManager, "Dog");
+    root.rootNode->addChild(dog);
+    for (int i = 0; i < 10; i++)
+    {
+        root.rootNode->addChild(new Cloud(resourceManager, "Cloud " + std::to_string(i)));
+    }
     // Gallery Setup
     SGTransformNode *galleryTransform = new SGTransformNode(glm::mat4(1.0f), "Gallery Transform");
-    galleryTransform->translate(glm::vec3(0.0f, 0.0f, -30.0f));
+    galleryTransform->translate(glm::vec3(0.0f, 0.0f, -20.0f));
     Gallery gallery(resourceManager, "Gallery");
     root.rootNode->addChild(galleryTransform);
     galleryTransform->addChild(&gallery);
@@ -152,6 +171,13 @@ int main()
         // Robot
         robot->animate(deltaTime, glfwGetTime());
 
+        // Outside
+        dog->animate(deltaTime, glfwGetTime());
+        for (int i = 0; i < 10; i++)
+        {
+            Cloud *cloud = static_cast<Cloud *>(root.findNodeByName("Cloud " + std::to_string(i)));
+            cloud->animate(deltaTime, glfwGetTime());
+        }
         /*-------------RENDERING--------------*/
         // Clear
         glClearColor(0.2f, 0.3f, 0.3f, 1.0f);

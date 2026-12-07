@@ -35,7 +35,8 @@ Gallery::Gallery(ResourceManager &resourceManager, std::string name)
 										 glm::rotate(
 											 glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 0.5f, -15.0f)),
 											 glm::radians(90.0f), glm::vec3(1.0f, 0.0f, 0.0f)),
-										 glm::vec3(8.0f, 1.0f, 5.0f))),
+										 glm::vec3(8.0f, 1.0f, 5.0f)),
+									 true),
 							   "Window");
 
 	for (int i = 0; i < 5; ++i)
@@ -72,16 +73,21 @@ Gallery::Gallery(ResourceManager &resourceManager, std::string name)
 	m_children.push_back(m_backWall3);
 
 	SGTransformNode *phoneTrans = new SGTransformNode(glm::mat4(1.0f), "Phone Transform");
+	SGTransformNode *phoneRot = new SGTransformNode(glm::mat4(1.0f), "Phone Rotation");
 	m_children.push_back(phoneTrans);
+	phoneTrans->addChild(phoneRot);
 	// Phone Setup
-	phoneTrans->addChild(new Phone(resourceManager, "Phone"));
-	phoneTrans->rotate(glm::vec3(0.0f, 45.0f, 0.0f));
-	phoneTrans->translate(glm::vec3(-10.0f, -5.0f, -5.0f));
+	phoneRot->addChild(new Phone(resourceManager, "Phone"));
+	phoneTrans->translate(glm::vec3(-10.0f, -5.0f, -10.0f));
+	phoneRot->rotate(glm::vec3(0.0f, 30.0f, 0.0f));
 	phoneTrans->scale(glm::vec3(2.0f));
 
 	// Robot Setup
 	m_robot = new Robot(resourceManager, "Robot");
 	m_children.push_back(m_robot);
+	// Sculpture Setup
+	m_sculpture = new Sculpture(resourceManager, "Sculpture");
+	m_children.push_back(m_sculpture);
 }
 
 void Gallery::traverse(const glm::mat4 &parentTransform, std::vector<Model> &models, std::vector<Light> &lights)

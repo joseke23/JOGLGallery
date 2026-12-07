@@ -3,17 +3,23 @@
 #include <sg_node.h>
 #include <sg_transform_node.h>
 #include <sg_light_node.h>
+#include <sg_model_node.h>
 class Sculpture : public SGNode
 {
 private:
-    const Texture *m_sculptureTexture;
+    Material *m_sculptureMaterial;
+    Material *m_lightMaterial;
     std::vector<const Texture *> m_faceTextures;
+    SGTransformNode *m_sculptureTransform;
     SGLightNode *m_spot;
-    Model *m_sculptureModel;
+    SGModelNode *m_sculptureModel;
     SGTransformNode *m_stalkTransform;
     float m_animationTime;
 
 public:
+    bool discoMode;
+    float intensity;
+
     Sculpture(ResourceManager &resourceManager, std::string name = "Unnamed Sculpture Node");
     void traverse(const glm::mat4 &parentTransform, std::vector<Model> &models, std::vector<Light> &lights) override;
     void print() override;

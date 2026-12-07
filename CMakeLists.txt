@@ -31,6 +31,7 @@ add_executable(Robbie
     src/custom_nodes/sculpture.cpp
     src/custom_nodes/cloud.cpp
     src/custom_nodes/robot_head.cpp
+    src/custom_nodes/dog.cpp
 
     
 )

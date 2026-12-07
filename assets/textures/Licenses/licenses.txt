@@ -13,5 +13,8 @@ dirt - https://www.deviantart.com/fabooguy/art/Dirt-Ground-Texture-Tileable-2048
 cloud - https://freepngimg.com/png/90792-cumulus-overcast-sky-cloud-png-download-free - CC4.0
 cloud2 - https://freepngimg.com/png/27990-mist-file - CC4.0
 cloud3 - https://freepngimg.com/png/27989-mist-clipart - CC4.0
+pear - https://www.freeimageslive.co.uk/free_stock_image/pair-pears-jpg - CC3.0
+doggo - https://pngimg.com/image/50348 - CC4.0
+grassHill - https://freepngimg.com/png/28191-field-free-download - CC4.0
 
 All other textures either procedurally generated or created by me in GIMP

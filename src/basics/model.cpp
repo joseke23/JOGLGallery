@@ -1,7 +1,7 @@
 #include "model.h"
 
-Model::Model(const Mesh *mesh, const Material *material, glm::mat4 modelMatrix)
-	: mesh(mesh), material(material), modelMatrix(modelMatrix) {};
+Model::Model(const Mesh *mesh, const Material *material, glm::mat4 modelMatrix, bool transparent)
+	: mesh(mesh), material(material), modelMatrix(modelMatrix), transparent(transparent) {};
 
 Model::Model(ResourceManager resourceManager, std::string meshName, std::string materialName, glm::mat4 modelMatrix)
 	: modelMatrix(modelMatrix)

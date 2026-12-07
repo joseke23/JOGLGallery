@@ -6,3 +6,4 @@ mAmbient: (1.0,1.0,1.0)
 mDiffuse: (1.0,1.0,1.0)
 mSpecular: (0.1,0.1,0.1)
 mShininess: 4.0
+headColor: (0.0,0.0,0.0)
