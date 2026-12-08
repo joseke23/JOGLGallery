@@ -26,16 +26,17 @@ enum class RobotState
 class Robot : public SGNode
 {
 private:
+    glm::vec2 m_startPosition;
     glm::vec2 m_targetPosition;
     float m_targetBodyRotation;
     float m_currentBodyRotation;
 
-    SGTransformNode *m_robotTransform;
+    SGTransformNode *m_robotPosTransform;
 
-    SGTransformNode *m_footTransform;
+    SGTransformNode *m_footPosTransform;
     SGModelNode *m_footModel;
 
-    SGTransformNode *m_bodyTransform;
+    SGTransformNode *m_bodyRotTransform;
     SGModelNode *m_bodyModel;
 
     RobotHead *m_head;
@@ -54,10 +55,8 @@ private:
     void m_animateRoll(float deltaTime, glm::vec2 direction);
 
     float m_rollAnimation;
-    glm::vec2 m_rollDirection;
-
-    glm::vec2 m_integralError;
-    glm::vec2 m_previousError;
+    glm::vec2 m_velocity;
+    glm::vec2 m_acceleration;
 
 public:
     Robot(ResourceManager &resourceManager, std::string name = "Unnamed Robot Node");

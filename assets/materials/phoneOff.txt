@@ -1,4 +1,4 @@
-shader: "standard"
+shader: "phone"
 diffuseTex: "white"
 specularTex: "white"
 emmissiveTex: "black"
