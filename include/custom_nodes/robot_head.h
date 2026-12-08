@@ -38,6 +38,8 @@ private:
     SGModelNode *m_mandibleR;
     SGTransformNode *m_mandibleRRotationTransform;
 
+    float m_chitterProgress;
+    float m_chitterSpeed;
     void m_setMandibleRotation(glm::vec3 rotation);
 
 public:

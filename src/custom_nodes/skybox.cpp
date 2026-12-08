@@ -19,18 +19,10 @@ const glm::mat4 Skybox::SKYBOX_TRANSFORMS[6] = {
 	faceTransform(-90.0f, 180.0f)  // Bottom
 };
 
-Skybox::Skybox(const Mesh *planeMesh, const Material *materials[6], std::string name, float distance)
-	: SGNode(name), m_planeMesh(planeMesh), m_distance(distance)
-{
-	for (int i = 0; i < 6; i++)
-	{
-		m_materials[i] = materials[i];
-		std::cout << "Material " << i << " set." << materials[i] << std::endl;
-	}
-}
 Skybox::Skybox(const Mesh *planeMesh, const Shader *shader, const Texture *texture, std::string name, float distance)
-	: SGNode(name), m_planeMesh(planeMesh), m_distance(distance)
+	: SGNode(name), m_planeMesh(planeMesh), m_distance(distance), m_shader(shader)
 {
+
 	for (int i = 0; i < 6; i++)
 	{
 		m_materials[i] = new Material(shader, {{"skyboxTex", texture}, {"face", i}});
@@ -56,7 +48,13 @@ void Skybox::print()
 	// TODO
 }
 
-void Skybox::setMaterial(int index, Material *material)
+void Skybox::changeTex(const Texture *texture)
 {
-	// TODO
+	for (int i = 0; i < 6; i++)
+	{
+		if (m_materials[i] != nullptr)
+		{
+			m_materials[i]->setUniform("skyboxTex", texture);
+		}
+	}
 }

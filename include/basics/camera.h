@@ -29,12 +29,12 @@ private:
 
 public:
     glm::vec3 position;
-    float speed = 0.2f;
+    float speed = 0.1f;
     float sensitivity = 0.0015f; // Pixels to radians
 
     Camera(glm::vec3 position = glm::vec3(0.0f, 0.0f, 3.0f), glm::vec3 target = glm::vec3(0.0f, 0.0f, -1.0f),
            glm::vec3 up = glm::vec3(0.0f, 1.0f, 0.0f), float fov = glm::radians(45.0f), float width = 640,
-           float height = 480, bool ortho = false, float nearPlane = 0.1, float farPlane = 500.0f);
+           float height = 480, bool ortho = false, float nearPlane = 0.1, float farPlane = 200.0f);
     void setProjection(float fov, float aspectRatio, float nearPlane, float farPlane);
     void setFov(float fov);
 

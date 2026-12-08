@@ -17,5 +17,7 @@ pear - https://www.freeimageslive.co.uk/free_stock_image/pair-pears-jpg - CC3.0
 doggo - https://pngimg.com/image/50348 - CC4.0
 grassHill - https://freepngimg.com/png/28191-field-free-download - CC4.0
 tiles - https://www.deviantart.com/fabooguy/art/Marble-Floor-Tiles-Texture-Tileable-2048x2048-436170199 - CC3.0
+face - https://www.deviantart.com/wollack/art/Face-Lineart-131503180 - CC3.0
+faceFem - https://svgsilh.com/fr/image/1417267.html - CC0.0
 
 All other textures either procedurally generated or created by me in GIMP

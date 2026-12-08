@@ -100,17 +100,26 @@ int main()
     // Will change
     std::vector<Light> lights = {Light(glm::vec3(0.0f, 5.0f, 5.0f), glm::vec3(1.0f, 1.0f, 1.0f), LightType::POINT, glm::vec3(1.0f, -0.007f, -0.0017f)),
                                  Light(glm::vec3(0.0f, 5.0f, -5.0f), glm::vec3(1.0f, 1.0f, 1.0f), LightType::SPOT, glm::vec3(1.0f, -0.007f, -0.0017f), glm::vec3(-1.0f), glm::cos(glm::radians(12.5f)), glm::cos(glm::radians(17.5f))),
-                                 Light(glm::vec3(5.0f, 5.0f, 0.0f), glm::vec3(0.7f), LightType::DIRECTIONAL, glm::vec3(1.0f, 0.0f, 0.0f), glm::vec3(1.0f, -1.0f, 0.1f)),
-                                 Light(glm::vec3(-5.0f, 5.0f, 0.0f), glm::vec3(0.4f), LightType::DIRECTIONAL, glm::vec3(1.0f, 0.0f, 0.0f), glm::vec3(-1.0f, -1.0f, -0.2f))};
+                                 Light(glm::vec3(-5.0f, 5.0f, 0.0f), glm::vec3(0.2f), LightType::DIRECTIONAL, glm::vec3(1.0f, 0.0f, 0.0f), glm::vec3(-1.0f, -1.0f, -0.2f))};
 
     /*-------------SCENE GRAPH SETUP-------------*/
     SGRoot root(new SGNode("Root Node"));
-    w
-        // Skybox setup
-        const Shader *skyboxShader = resourceManager.getShader("skybox");
+
+    // Skybox setup
+
+    const Shader *skyboxShader = resourceManager.getShader("skybox");
     const Texture *dayTexture = resourceManager.getTexture("Day");
+    const Texture *nightTexture = resourceManager.getTexture("Night");
+    const Texture *dawnTexture = resourceManager.getTexture("Dawn");
+
     Skybox skybox(resourceManager.getMesh("plane"), skyboxShader, dayTexture, "Skybox", 200.0f);
-    root.rootNode->addChild(&skybox);
+    SGTransformNode *skyboxTransform = new SGTransformNode(glm::mat4(1.0f), "Skybox Transform");
+    SGTransformNode *skyboxPosTrans = new SGTransformNode(glm::mat4(1.0f), "Skybox Position Transform");
+    root.rootNode->addChild(skyboxPosTrans);
+    skyboxPosTrans->addChild(skyboxTransform);
+    skyboxTransform->addChild(&skybox);
+    SGLightNode *sun = new SGLightNode(Light(glm::vec3(5.0f, 5.0f, 0.0f), glm::vec3(0.8f), LightType::DIRECTIONAL, glm::vec3(1.0f, 0.0f, 0.0f), glm::vec3(0.1f, -1.0f, -1.0f)));
+    skyboxTransform->addChild(sun);
     // Outside World Setup
     SGModelNode *ground = new SGModelNode(Model(resourceManager.getMesh("plane"), resourceManager.getMaterial("grassOutdoor"),
                                                 glm::scale(glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, -6.0f, -50.0f)), glm::vec3(100.0f, 1.0f, 50.0f))),
@@ -146,10 +155,12 @@ int main()
     Robot *robot = static_cast<Robot *>(root.findNodeByName("Robot"));
 
     // Render loop
+    glfwSwapInterval(0); // Just for fun
     while (!glfwWindowShouldClose(window))
     {
         /* -------------PROCESSING and animation--------------*/
         deltaTime = glfwGetTime() - lastFrame;
+        std::cout << "\rFPS: " << 1.0 / deltaTime << "    " << std::flush;
         lastFrame = glfwGetTime();
 
         float distanceFromCamera = glm::length(camera.position - phoneTrans->getPosition());
@@ -167,7 +178,7 @@ int main()
             camera.setFov(targetFov);
         }
         camera.update(input_handler.getChange());
-        skybox.position = camera.position;
+        skyboxPosTrans->transform = glm::translate(glm::mat4(1.0f), camera.position);
 
         // Robot
         robot->animate(deltaTime, glfwGetTime());
@@ -178,6 +189,25 @@ int main()
         {
             Cloud *cloud = static_cast<Cloud *>(root.findNodeByName("Cloud " + std::to_string(i)));
             cloud->animate(deltaTime, glfwGetTime());
+        }
+        if (glfwGetKey(window, GLFW_KEY_1) == GLFW_PRESS)
+        {
+            skybox.changeTex(dayTexture);
+            sun->light.color = glm::vec3(0.8f);
+            skyboxTransform->transform = glm::mat4(1.0f);
+        }
+        else if (glfwGetKey(window, GLFW_KEY_2) == GLFW_PRESS)
+        {
+            skybox.changeTex(nightTexture);
+            sun->light.color = glm::vec3(0.2f);
+            skyboxTransform->transform = glm::mat4(1.0f);
+        }
+        else if (glfwGetKey(window, GLFW_KEY_3) == GLFW_PRESS)
+        {
+            skybox.changeTex(dawnTexture);
+            sun->light.color = glm::vec3(1.0f, 0.5f, 0.2f);
+
+            skyboxTransform->transform = glm::rotate(glm::mat4(1.0f), glm::radians(180.0f), glm::vec3(0.0f, 1.0f, 0.0f));
         }
         /*-------------RENDERING--------------*/
         // Clear

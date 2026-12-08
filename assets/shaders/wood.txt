@@ -1,2 +1,2 @@
 vertex: "standardVertex"
-fragment: "wood"
+fragment: "betterWood"

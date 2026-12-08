@@ -186,7 +186,7 @@ const Shader *ResourceManager::getShader(const std::string &shaderName)
 	for (const fs::directory_entry &entry : fs::directory_iterator(m_vertexShaderPath))
 	{
 		// std::cout << "Checking vertex shader file: " << entry.path().filename() << std::endl;
-		if (entry.is_regular_file() && entry.path().filename() == vertexShaderName + ".txt")
+		if (entry.is_regular_file() && entry.path().filename() == vertexShaderName + ".c")
 		{
 			// std::cout << "Found vertex shader file: " << entry.path() << std::endl;
 			std::ifstream vertexShaderFile(entry.path());
@@ -202,7 +202,7 @@ const Shader *ResourceManager::getShader(const std::string &shaderName)
 	}
 	for (const fs::directory_entry &entry : fs::directory_iterator(m_fragmentShaderPath))
 	{
-		if (entry.is_regular_file() && entry.path().filename() == fragmentShaderName + ".txt")
+		if (entry.is_regular_file() && entry.path().filename() == fragmentShaderName + ".c")
 		{
 			// std::cout << "Found fragment shader file: " << entry.path() << std::endl;
 			std::ifstream fragmentShaderFile(entry.path());

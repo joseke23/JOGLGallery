@@ -79,7 +79,7 @@ void Camera::update(Change change)
 
 	changeViewAngle(change.rotationChange);
 
-	position += (change.positionChange.x * m_right + glm::vec3(0.0f, change.positionChange.y, 0.0f) - change.positionChange.z * m_direction) * speed;
+	position += (change.positionChange.x * m_right + glm::vec3(0.0f, change.positionChange.y / 2, 0.0f) - change.positionChange.z * m_direction) * speed;
 	m_viewMatrix = glm::lookAt(position, position + m_direction, m_up);
 }
 

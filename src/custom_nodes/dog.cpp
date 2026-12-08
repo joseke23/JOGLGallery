@@ -22,5 +22,5 @@ void Dog::print()
 
 void Dog::animate(float deltaTime, float currentTime)
 {
-	m_dogModel->model.modelMatrix = glm::translate(glm::mat4(1.0f), glm::vec3(std::sin(currentTime / 10) * 50.0f, -69.0f, -2.0f + std::pow(std::cos(currentTime * 5), 2.0f) * 0.5f));
+	m_dogModel->model.modelMatrix = glm::translate(glm::mat4(1.0f), glm::vec3(std::sin(currentTime / 10) * 50.0f, -60.0f, -2.0f + std::pow(std::cos(currentTime * 5), 2.0f) * 0.5f));
 }

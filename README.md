@@ -6,6 +6,8 @@ cmake -S . -B build
 cmake --build build
 ./build/Robbie
 ```
+## Controls
+`1`, `2` and `3` change the sun.
 
 # Implementation details
 The implementation is split into basics, scenegraph and resources.
