@@ -83,7 +83,7 @@ int main()
     glEnable(GL_DEPTH_TEST);
     glEnable(GL_BLEND);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-
+	std::cout << "OpenGL initialized successfully." << std::endl;
     /*-------------RESOURCE LOADING-------------*/
     ResourceManager resourceManager("assets/");
     const Material *material = resourceManager.getMaterial("standard");
@@ -161,6 +161,7 @@ int main()
 
     // Render loop
     glfwSwapInterval(0); // Just for fun
+	std::cout << "Starting render loop" << std::endl;
     while (!glfwWindowShouldClose(window))
     {
         /* -------------PROCESSING and animation--------------*/
