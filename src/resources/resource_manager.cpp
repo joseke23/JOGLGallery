@@ -1,4 +1,7 @@
 #include "resource_manager.h"
+const std::map<std::string, int> TEX_WRAP_MODES = {
+	{"grassHill", GL_CLAMP_TO_EDGE},
+};
 
 ResourceManager::ResourceManager(std::string assetPath)
 {
@@ -272,7 +275,12 @@ const Texture *ResourceManager::getTexture(const std::string &textureName)
 				return nullptr;
 			}
 			// Assuming the texture is 2D and using GL_RGB format for simplicity
-			m_textures.emplace(textureName, Texture(data, width, height, nrChannels, GL_REPEAT));
+			int wrapMode = GL_REPEAT; // Default wrap mode
+			if (TEX_WRAP_MODES.find(textureName) != TEX_WRAP_MODES.end())
+			{
+				wrapMode = TEX_WRAP_MODES.at(textureName);
+			}
+			m_textures.emplace(textureName, Texture(data, width, height, nrChannels, wrapMode));
 			stbi_image_free(data);
 			return &m_textures.at(textureName);
 		}
