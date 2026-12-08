@@ -105,8 +105,9 @@ int main()
 
     /*-------------SCENE GRAPH SETUP-------------*/
     SGRoot root(new SGNode("Root Node"));
-    // Skybox setup
-    const Shader *skyboxShader = resourceManager.getShader("skybox");
+    w
+        // Skybox setup
+        const Shader *skyboxShader = resourceManager.getShader("skybox");
     const Texture *dayTexture = resourceManager.getTexture("Day");
     Skybox skybox(resourceManager.getMesh("plane"), skyboxShader, dayTexture, "Skybox", 200.0f);
     root.rootNode->addChild(&skybox);

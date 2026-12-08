@@ -47,7 +47,7 @@ Gallery::Gallery(ResourceManager &resourceManager, std::string name)
 		m_billboards.push_back(billboard);
 	}
 	// Section 3
-	m_floor3 = new SGModelNode(Model(resourceManager.getMesh("plane"), resourceManager.getMaterial("leylines"),
+	m_floor3 = new SGModelNode(Model(resourceManager.getMesh("plane"), resourceManager.getMaterial("tiles"),
 									 glm::scale(glm::translate(glm::mat4(1.0f), glm::vec3(10.0f, -5.0f, 0.0f)), glm::vec3(10.0f, 1.0f, 30.0f))),
 							   "Floor 3");
 	m_rightWall = new SGModelNode(Model(resourceManager.getMesh("cube"), resourceManager.getMaterial("flatColor"),
