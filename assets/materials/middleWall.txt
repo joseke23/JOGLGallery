@@ -6,3 +6,4 @@ mAmbient: (1.0,1.0,1.0)
 mDiffuse: (0.4,0.6,1.0)
 mSpecular: (1.0,1.0,1.0)
 mShininess: 100.0
+mEmmissive: (1.0,1.0,1.0)

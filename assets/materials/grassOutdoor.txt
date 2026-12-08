@@ -8,3 +8,4 @@ mSpecular: (1.0,1.0,1.0)
 mShininess: 100.0
 tileX: 10
 tileY: 10
+mEmmissive: (1.0,1.0,1.0)

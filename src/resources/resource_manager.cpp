@@ -139,7 +139,7 @@ const Shader *ResourceManager::getShader(const std::string &shaderName)
 	{
 		return &m_shaders.at(shaderName);
 	}
-	std::cout << "Loading shader: " << shaderName << std::endl;
+	// std::cout << "Loading shader: " << shaderName << std::endl;
 	std::string vertexShaderName;
 	std::string fragmentShaderName;
 	for (const fs::directory_entry &entry : fs::directory_iterator(m_shaderPath))
@@ -250,7 +250,7 @@ const Texture *ResourceManager::getTexture(const std::string &textureName)
 		return &m_textures.at(textureName);
 	}
 
-	std::cout << "Loading texture: " << textureName << std::endl;
+	// std::cout << "Loading texture: " << textureName << std::endl;
 	unsigned char *data = nullptr;
 	int width, height, nrChannels;
 	for (const fs::directory_entry &entry : fs::directory_iterator(m_texturePath))
@@ -326,7 +326,7 @@ const Material *ResourceManager::getMaterial(const std::string &materialName)
 	}
 	const Shader *shader = nullptr;
 	std::map<std::string, UniformValue> uniformBindings;
-	std::cout << "Loading material: " << materialName << std::endl;
+	// std::cout << "Loading material: " << materialName << std::endl;
 
 	// Directory handling loop
 	for (const fs::directory_entry &entry : fs::directory_iterator(m_materialPath))

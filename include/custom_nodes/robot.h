@@ -16,16 +16,19 @@ The robot class manages the body and foot and gives instructions to the head
 */
 enum class RobotState
 {
+    neutral,
     angry,
     awe,
-    bow,
     shock,
-    neutral
+    bow
 };
+
 class Robot : public SGNode
 {
 private:
     glm::vec2 m_targetPosition;
+    float m_targetBodyRotation;
+    float m_currentBodyRotation;
 
     SGTransformNode *m_robotTransform;
 
@@ -50,18 +53,24 @@ private:
     void m_animateMovement(float deltaTime, float currentTime);
     void m_animateRoll(float deltaTime, glm::vec2 direction);
 
+    float m_rollAnimation;
     glm::vec2 m_rollDirection;
 
-public:
-    bool isOn;
+    glm::vec2 m_integralError;
+    glm::vec2 m_previousError;
 
+public:
     Robot(ResourceManager &resourceManager, std::string name = "Unnamed Robot Node");
     void traverse(const glm::mat4 &parentTransform, std::vector<Model> &models, std::vector<Light> &lights) override;
     void animate(float deltaTime, float currentTime);
     void print() override;
-    void goTo(glm::vec2 position, float deltaTime);
-    void setState(RobotState state);
+    int goTo(glm::vec2 position);
+    int setState(RobotState state);
+    void lookAt(glm::vec3 target);
     glm::vec3 getPosition() const;
+    bool isStatic() const;
+    RobotState getState() const;
+    void setPosition(glm::vec3 position);
 };
 
 #endif

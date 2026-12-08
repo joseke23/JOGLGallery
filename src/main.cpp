@@ -153,6 +153,11 @@ int main()
 
     // Robot
     Robot *robot = static_cast<Robot *>(root.findNodeByName("Robot"));
+    float robotAnimationTime = 0.0f;
+    bool robotOn = true;
+    root.traverse();
+    robot->goTo(glm::vec2(0.0f, -5.0f));
+    int robotState = 0;
 
     // Render loop
     glfwSwapInterval(0); // Just for fun
@@ -181,7 +186,92 @@ int main()
         skyboxPosTrans->transform = glm::translate(glm::mat4(1.0f), camera.position);
 
         // Robot
-        robot->animate(deltaTime, glfwGetTime());
+        if (robotOn)
+        {
+            robotAnimationTime += deltaTime;
+            robot->animate(deltaTime, robotAnimationTime);
+            // Timecoding
+            switch (robotState)
+            {
+            case 0: // start to phone
+                if (robotAnimationTime < 0.1f)
+                {
+                    robot->goTo(glm::vec2(0.0f, -5.0f));
+                }
+                else if (robot->isStatic())
+                {
+                    robotState = 1;
+                    robotAnimationTime = 0.0f;
+                    robot->lookAt(phoneTrans->getPosition());
+                }
+                break;
+            case 1: // phone to window
+                if (robotAnimationTime < 0.1f)
+                {
+                    robot->setState(RobotState::angry);
+                }
+                else if (robot->getState() == RobotState::neutral)
+                {
+                    robot->goTo(glm::vec2(0.0f, -5.0f));
+                }
+                else if (robot->isStatic())
+                {
+                    robot->lookAt(glm::vec3(0.0f, 0.0f, -50.0f));
+                    robotState = 2;
+                    robotAnimationTime = 0.0f;
+                }
+                break;
+            case 2: // window to statue
+                if (robotAnimationTime < 0.1f)
+                {
+                    robot->setState(RobotState::awe);
+                }
+                else if (robot->getState() == RobotState::neutral)
+                {
+                    robot->goTo(glm::vec2(0.0f, -5.0f));
+                }
+                else if (robot->isStatic())
+                {
+                    robot->lookAt(glm::vec3(0.0f, 0.0f, -50.0f));
+                    robotState = 3;
+                    robotAnimationTime = 0.0f;
+                }
+                break;
+            case 3: // statue to random
+                if (robotAnimationTime < 0.1f)
+                {
+                    robot->setState(RobotState::shock);
+                }
+                else if (robot->getState() == RobotState::neutral)
+                {
+                    robot->goTo(glm::vec2(0.0f, -5.0f)); // CHANGE WITH STATUS
+                }
+                else if (robot->isStatic())
+                {
+                    robotState = 4;
+                    robotAnimationTime = 0.0f;
+                }
+                break;
+            case 4: // random to center
+                if (robotAnimationTime < 0.1f)
+                {
+                    robot->goTo(glm::vec2(0.0f, -5.0f)); // CHANGE WITH ANYTHING
+                }
+                else if (robot->isStatic())
+                {
+                    robot->setState(RobotState::bow);
+                }
+                else if (robot->getState() == RobotState::neutral)
+                {
+                    robotState = 5;
+                    robotAnimationTime = 0.0f;
+                    robot->setPosition(glm::vec3(0.0f, -5.0f, 0.0f)); // CHANGE WITH START
+                }
+                break;
+            }
+        }
+
+        std::cout << "Robot Position: " << robot->getPosition().x << ", " << robot->getPosition().y << ", " << robot->getPosition().z << " ";
 
         // Outside
         dog->animate(deltaTime, glfwGetTime());
@@ -223,6 +313,5 @@ int main()
         glfwPollEvents();
     }
     glfwTerminate();
-    std::cout << "GLFW window created successfully." << std::endl;
     return 0;
 }
