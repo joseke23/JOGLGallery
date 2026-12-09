@@ -5,14 +5,20 @@ Sculpture::Sculpture(ResourceManager &resourceManager, std::string name)
 {
 
 	m_sculptureMaterial = new Material(*resourceManager.getMaterial("wood3D"));
-	m_sculpturePosTransform = new SGTransformNode(glm::translate(glm::mat4(1.0f), glm::vec3(10.0f, -0.5f, -10.0f)), "Sculpture  Transform");
+	m_sculpturePosTransform = new SGTransformNode(glm::mat4(1.0f), "Sculpture Position Transform");
+	SGTransformNode *sculptureTransform = new SGTransformNode(glm::translate(glm::mat4(1.0f), glm::vec3(10.0f, -0.5f, -10.0f)), "Sculpture  Transform");
+	m_sculptureRotationTransform = new SGTransformNode(glm::rotate(glm::mat4(1.0f), glm::radians(90.0f), glm::vec3(0.0f, 1.0f, 0.0f)), "Sculpture Rotation Transform");
+
 	m_children.push_back(m_sculpturePosTransform);
 	m_sculptureModel = new SGModelNode(Model(resourceManager.getMesh("sphere"), m_sculptureMaterial,
 											 glm::scale(glm::mat4(1.0f), glm::vec3(2.0f, 3.0f, 2.0f))),
 									   "Sculpture Model");
-	m_sculpturePosTransform->addChild(m_sculptureModel);
+	m_sculpturePosTransform->addChild(sculptureTransform);
+	sculptureTransform->addChild(m_sculptureRotationTransform);
+	m_sculptureRotationTransform->addChild(m_sculptureModel);
+	// CHECKPOINT
 	m_stalkTransform = new SGTransformNode(glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 3.0f, 0.0f)), "Sculpture Stalk Transform");
-	m_sculpturePosTransform->addChild(m_stalkTransform);
+	sculptureTransform->addChild(m_stalkTransform);
 	SGModelNode *stalkModel = new SGModelNode(Model(resourceManager.getMesh("sphere"), m_sculptureMaterial,
 													glm::scale(glm::mat4(1.0f), glm::vec3(0.1f, 1.0f, 0.1f))),
 											  "Sculpture Stalk Model");
@@ -43,5 +49,7 @@ void Sculpture::animate(float deltaTime, float currentTime)
 	m_animationTime += deltaTime;
 	m_sculptureMaterial->setUniform("time", m_animationTime);
 	m_sculptureMaterial->setUniform("noiseOverlayTex", m_faceTextures[0]);
+	m_sculptureRotationTransform->transform = glm::rotate(glm::mat4(1.0f), std::sin(m_animationTime * 0.5f) * 0.5f + 1.0f, glm::vec3(0.0f, 1.0f, 0.0f));
+	m_sculpturePosTransform->transform = glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, std::sin(m_animationTime * 1.0f) * 1.0f, 0.0f));
 	// std::cout << "Sculpture Animation Time: " << m_animationTime << std::endl;
 }

@@ -11,6 +11,7 @@ private:
     Material *m_lightMaterial;
     std::vector<const Texture *> m_faceTextures;
     SGTransformNode *m_sculpturePosTransform;
+    SGTransformNode *m_sculptureRotationTransform;
     SGLightNode *m_spot;
     SGModelNode *m_sculptureModel;
     SGTransformNode *m_stalkTransform;
