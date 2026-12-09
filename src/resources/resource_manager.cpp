@@ -1,6 +1,8 @@
 #include "resource_manager.h"
 const std::map<std::string, int> TEX_WRAP_MODES = {
 	{"grassHill", GL_CLAMP_TO_EDGE},
+	{"grassSmall", GL_CLAMP_TO_EDGE},
+	{"grassSmall2", GL_CLAMP_TO_EDGE},
 };
 
 ResourceManager::ResourceManager(std::string assetPath)

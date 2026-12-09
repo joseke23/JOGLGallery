@@ -40,11 +40,7 @@ Gallery::Gallery(ResourceManager &resourceManager, std::string name)
 							   "Window");
 
 	Material *billboardMaterial = new Material(*resourceManager.getMaterial("cutout"));
-	std::vector<std::string> billboardTextureNamesBig = {
-		"treeCutout1",
-		"treeCutout2",
-		"treeCutout3",
-	};
+
 	std::vector<std::string> billboardTextureNamesSmall = {
 		"grassSmall",
 		"grassSmall2",
@@ -59,25 +55,19 @@ Gallery::Gallery(ResourceManager &resourceManager, std::string name)
 	std::uniform_real_distribution<float> bigScale(6.0f, 7.0f);
 	std::uniform_real_distribution<float> smallScale(1.0f, 3.0f);
 
-	std::uniform_int_distribution<int> bigTextureDist(
-		0, billboardTextureNamesBig.size() - 1);
-
 	std::uniform_int_distribution<int> smallTextureDist(
 		0, billboardTextureNamesSmall.size() - 1);
 
 	SGModelNode *billboard;
 
-	for (int i = 0; i < 6; ++i)
+	for (int i = 0; i < 10; ++i)
 	{
-		bool useBigTexture = (std::uniform_int_distribution<int>(0, 1)(rng) == 0);
 
-		texName = useBigTexture
-					  ? billboardTextureNamesBig[bigTextureDist(rng)]
-					  : billboardTextureNamesSmall[smallTextureDist(rng)];
+		texName = billboardTextureNamesSmall[smallTextureDist(rng)];
 
 		billboardMaterial->setUniform("diffuseTex", resourceManager.getTexture(texName));
 
-		float scale = useBigTexture ? bigScale(rng) : smallScale(rng);
+		float scale = smallScale(rng);
 
 		// Random position and rotation
 		float x = 0.0f + positionOffset(rng);
