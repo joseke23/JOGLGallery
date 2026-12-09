@@ -18,6 +18,10 @@ cmake -S . -B build
 cmake --build build
 ./build/Robbie.exe
 ```
+or 
+```
+run.bat
+```
 # Usage
 ## Controls
 `1`, `2` and `3` change the sun and skybox.
