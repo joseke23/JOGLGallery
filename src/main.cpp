@@ -175,7 +175,6 @@ int main()
         // std::cout << "Phone Position: " << phoneTrans->getPosition().x << ", " << phoneTrans->getPosition().y << ", " << phoneTrans->getPosition().z << std::endl;
         phone->isOn = distanceFromCamera < 10.0f;
         phone->animate(deltaTime);
-        std::cout << "camera position: " << camera.position.x << ", " << camera.position.y << ", " << camera.position.z << std::endl;
         // sculpture
         sculpture->animate(deltaTime, glfwGetTime());
         if (glfwGetKey(window, GLFW_KEY_Z) == GLFW_PRESS)
@@ -238,7 +237,7 @@ int main()
             {
             case 0: // start to phone
                 robot->goTo(glm::vec2(-8.0f, -25.0f));
-                robot->lookAt(phoneTrans->getPosition());
+                robot->lookAt(phoneTrans->getPosition() + glm::vec3(0.0f, 5.0f, 0.0f));
                 std::cout << "Robot going to phone" << std::endl;
                 robotState = 1;
                 break;
@@ -248,7 +247,7 @@ int main()
                 {
                     robotState = 2;
                     robotAnimationTime = 0.0f;
-                    robot->lookAt(phoneTrans->getPosition());
+                    robot->lookAt(phoneTrans->getPosition() + glm::vec3(0.0f, 5.0f, 0.0f));
                     robot->setState(RobotState::reactPhone);
                     std::cout << "Robot looking at phone" << std::endl;
                 }
@@ -269,7 +268,7 @@ int main()
             case 3: // window to statue
                 if (robot->isStatic())
                 {
-                    robot->lookAt(glm::vec3(0.0f, 0.0f, -50.0f));
+                    robot->lookAt(glm::vec3(0.0f, 10.0f, -50.0f));
                     robotState = 4;
                     robotAnimationTime = 0.0f;
                     robot->setState(RobotState::reactWindow);
@@ -292,7 +291,7 @@ int main()
             case 5:
                 if (robot->isStatic())
                 {
-                    robot->lookAt(sculpture->getPosition());
+                    robot->lookAt(sculpture->getPosition() + glm::vec3(0.0f, 5.0f, 0.0f));
                     robotState = 6;
                     robotAnimationTime = 0.0f;
                     robot->setState(RobotState::reactSculpture);
@@ -332,6 +331,7 @@ int main()
                 {
                     robot->setState(RobotState::pause);
                     std::cout << "Robot pausing" << std::endl;
+                    robot->lookAt(camera.position);
                     robotState = 9;
                 }
                 break;
@@ -339,7 +339,7 @@ int main()
                 if (robot->getState() == RobotState::neutral)
                 {
                     robotState = 0;
-                    robot->setPosition(glm::vec3(-10.0f, -4.5f, 10.0f)); // CHANGE WITH START
+                    robot->setPosition(glm::vec3(-10.0f, -4.5f, 10.0f));
                     std::cout << "Robot reset" << std::endl;
                 }
                 break;

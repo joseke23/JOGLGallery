@@ -129,8 +129,9 @@ void RobotHead::setEyeDilation(float dilation)
 
 void RobotHead::focusEyes(glm::vec3 target)
 {
-	// std::cout << "Focusing eyes on target: " << target.x << ", " << target.y << ", " << target.z << std::endl;
+	std::cout << "Focusing eyes on target: " << target.x << ", " << target.y << ", " << target.z << std::endl;
 	m_eyeMaterial->setUniform("lookAt", target);
+	setEyeColor(glm::vec3(1.0f, 0.0f, 0.0f));
 }
 
 void RobotHead::setHeadColor(glm::vec3 color)

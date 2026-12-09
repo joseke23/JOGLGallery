@@ -195,7 +195,7 @@ void Robot::m_reactSculpture(float deltaTime, float currentTime)
 }
 void Robot::m_pause(float deltaTime, float currentTime)
 {
-	if (m_animationTime > 1.0f)
+	if (m_animationTime > 3.0f)
 	{
 		m_animationTime = 0.0f;
 		m_state = RobotState::neutral;
