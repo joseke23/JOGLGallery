@@ -36,6 +36,7 @@ WASD camera controls
 - Randomly generated foliage
 - Dog in the hills
 - Procedurally generated wood
+- Eyes look at objects
 ## Video
 https://youtu.be/56Tta409z7M
 # Implementation details
