@@ -6,8 +6,10 @@ metalScratch - https://www.deviantart.com/hhh316/art/Seamless-metal-texture-smoo
 frame - https://www.publicdomainpictures.net/en/view-image.php?image=315927&picture=pictures-frame-border-vintage - CC0
 treeCutout1 - https://freepngimg.com/png/6714-tree-png-image-download-picture - CC4.0
 treeCutout2 - https://freepngimg.com/png/6719-tree-png-image-download-picture - CC4.0
+treeCutout3 - https://freepngimg.com/png/6723-tree-png-image - CC4.0
 grass - https://freepngimg.com/png/4785-grass-png-image-green-picture - CC4.0
 grassSmall - https://freepngimg.com/png/4787-grass-png-image-green-grass-png-picture - CC4.0
+grassSmall2 - https://freepngimg.com/png/4791-grass-png-image-green-grass-png-picture - CC4.0
 grassFloor - https://www.deviantart.com/mushin3d/art/Seamless-tileable-Grass-texture-516838656 - CC3.0
 dirt - https://www.deviantart.com/fabooguy/art/Dirt-Ground-Texture-Tileable-2048x2048-441212191 - CC3.0
 cloud - https://freepngimg.com/png/90792-cumulus-overcast-sky-cloud-png-download-free - CC4.0

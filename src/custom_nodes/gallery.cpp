@@ -1,5 +1,5 @@
 #include "gallery.h"
-
+#include <random>
 Gallery::Gallery(ResourceManager &resourceManager, std::string name)
 	: SGNode(name)
 {
@@ -39,13 +39,79 @@ Gallery::Gallery(ResourceManager &resourceManager, std::string name)
 									 true),
 							   "Window");
 
-	for (int i = 0; i < 5; ++i)
+	Material *billboardMaterial = new Material(*resourceManager.getMaterial("cutout"));
+	std::vector<std::string> billboardTextureNamesBig = {
+		"treeCutout1",
+		"treeCutout2",
+		"treeCutout3",
+	};
+	std::vector<std::string> billboardTextureNamesSmall = {
+		"grassSmall",
+		"grassSmall2",
+	};
+
+	std::string texName;
+	glm::mat4 transMat;
+	std::mt19937 rng(std::random_device{}());
+
+	std::uniform_real_distribution<float> positionOffset(-4.0f, 4.0f);
+	std::uniform_real_distribution<float> rotationDist(-1.0f, 1.0f);
+	std::uniform_real_distribution<float> bigScale(6.0f, 7.0f);
+	std::uniform_real_distribution<float> smallScale(1.0f, 3.0f);
+
+	std::uniform_int_distribution<int> bigTextureDist(
+		0, billboardTextureNamesBig.size() - 1);
+
+	std::uniform_int_distribution<int> smallTextureDist(
+		0, billboardTextureNamesSmall.size() - 1);
+
+	SGModelNode *billboard;
+
+	for (int i = 0; i < 6; ++i)
 	{
-		SGModelNode *billboard = new SGModelNode(Model(resourceManager.getMesh("plane"), resourceManager.getMaterial("billboard"),
-													   glm::scale(glm::translate(glm::mat4(1.0f), glm::vec3(-10.0f + i * 5.0f, -2.0f, -14.9f)), glm::vec3(2.0f, 2.0f, 1.0f))),
-												 "Billboard " + std::to_string(i + 1));
+		bool useBigTexture = (std::uniform_int_distribution<int>(0, 1)(rng) == 0);
+
+		texName = useBigTexture
+					  ? billboardTextureNamesBig[bigTextureDist(rng)]
+					  : billboardTextureNamesSmall[smallTextureDist(rng)];
+
+		billboardMaterial->setUniform("diffuseTex", resourceManager.getTexture(texName));
+
+		float scale = useBigTexture ? bigScale(rng) : smallScale(rng);
+
+		// Random position and rotation
+		float x = 0.0f + positionOffset(rng);
+		float y = -5.0f + scale / 2.0f;
+		float z = 0.0f + positionOffset(rng) * 3;
+
+		float rotation = rotationDist(rng);
+
+		transMat = glm::translate(
+			glm::mat4(1.0f),
+			glm::vec3(x, y, z));
+
+		transMat = glm::rotate(
+			transMat,
+			rotation,
+			glm::vec3(0.0f, 1.0f, 0.0f));
+		transMat = glm::rotate(
+			transMat,
+			glm::radians(-90.0f),
+			glm::vec3(1.0f, 0.0f, 0.0f));
+
+		transMat = glm::scale(
+			transMat,
+			glm::vec3(scale / 2.0, scale, scale));
+
+		billboard = new SGModelNode(Model(resourceManager.getMesh("plane"), billboardMaterial,
+										  transMat, true),
+									"Billboard " + std::to_string(i + 1));
 		m_billboards.push_back(billboard);
+		m_children.push_back(billboard);
+		m_billboardMaterials.push_back(billboardMaterial);
+		billboardMaterial = new Material(*resourceManager.getMaterial("cutout"));
 	}
+
 	// Section 3
 	m_floor3 = new SGModelNode(Model(resourceManager.getMesh("plane"), resourceManager.getMaterial("tiles"),
 									 glm::scale(glm::translate(glm::mat4(1.0f), glm::vec3(10.0f, -5.0f, 0.0f)), glm::vec3(10.0f, 1.0f, 30.0f))),

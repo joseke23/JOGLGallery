@@ -23,6 +23,7 @@ private:
     SGModelNode *m_backWall2Left;
     SGModelNode *m_backWall2Right;
     SGModelNode *m_window;
+    std::vector<Material *> m_billboardMaterials;
     std::vector<SGModelNode *> m_billboards;
 
     // Section 3
