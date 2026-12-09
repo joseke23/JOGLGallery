@@ -201,6 +201,14 @@ int main()
                 sculpture->intensity = 0.0f;
             }
         }
+        if (glm::length(sculpture->getPosition() - robot->getPosition()) < 10.0f)
+        {
+            sculpture->setTexture(1);
+        }
+        else
+        {
+            sculpture->setTexture(0);
+        }
         // Camera
         input_handler.processInput();
         float targetFov = glfwGetKey(window, GLFW_KEY_C) == GLFW_PRESS ? glm::radians(15.0f) : glm::radians(45.0f);

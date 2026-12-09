@@ -49,7 +49,7 @@ void Sculpture::animate(float deltaTime, float currentTime)
 {
 	m_animationTime += deltaTime;
 	m_sculptureMaterial->setUniform("time", m_animationTime);
-	m_sculptureMaterial->setUniform("noiseOverlayTex", m_faceTextures[0]);
+	m_sculptureMaterial->setUniform("noiseOverlayTex", m_faceTextures[m_textureIndex]);
 	m_sculptureRotationTransform->transform = glm::rotate(glm::mat4(1.0f), std::sin(m_animationTime * 0.5f) * 0.5f + 1.0f, glm::vec3(0.0f, 1.0f, 0.0f));
 	m_sculpturePosTransform->transform = glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, std::sin(m_animationTime * 1.0f) * 1.0f, 0.0f));
 	// std::cout << "Sculpture Animation Time: " << m_animationTime << std::endl;
@@ -65,4 +65,13 @@ void Sculpture::animate(float deltaTime, float currentTime)
 	lightOutput *= intensity;
 	m_lightMaterial->setUniform("mEmmissive", lightOutput);
 	m_spot->light.color = lightOutput;
+}
+
+glm::vec3 Sculpture::getPosition() const
+{
+	return glm::vec3(10.0f, -0.5f, -25.0f);
+}
+void Sculpture::setTexture(int index)
+{
+	m_textureIndex = index % m_faceTextures.size();
 }

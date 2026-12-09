@@ -16,6 +16,7 @@ private:
     SGModelNode *m_sculptureModel;
     SGTransformNode *m_stalkTransform;
     float m_animationTime;
+    int m_textureIndex = 0;
 
 public:
     bool discoMode;
@@ -26,5 +27,7 @@ public:
     void traverse(const glm::mat4 &parentTransform, std::vector<Model> &models, std::vector<Light> &lights) override;
     void print() override;
     void animate(float deltaTime, float currentTime);
+    glm::vec3 getPosition() const;
+    void setTexture(int index);
 };
 #endif

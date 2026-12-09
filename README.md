@@ -6,12 +6,26 @@ cmake -S . -B build
 cmake --build build
 ./build/Robbie
 ```
+Windows
+```
+cmake -S . -B build
+cmake --build build
+./build/Robbie.exe
+```
 ## Controls
 `1`, `2` and `3` change the sun and skybox.
 `p` to pause the robot, `o` to start it.
 `z` to turn on disco mode, `x` to end it.
 `up` and `down` to change spot intensity
 
+## Points of Interest
+- Skybox
+- Moving clouds
+- Randomly generated foliage
+- Dog in the hills
+- Procedurally generated wood
+## Video
+https://youtu.be/56Tta409z7M
 # Implementation details
 The implementation is split into basics, scenegraph and resources.
 
