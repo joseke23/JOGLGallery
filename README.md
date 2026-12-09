@@ -18,6 +18,11 @@ cmake --build build
 `z` to turn on disco mode, `x` to end it.
 `up` and `down` to change spot intensity
 
+WASD camera controls
+`C` to zoom in
+`Shift` to go down
+`Space` to go up
+
 ## Points of Interest
 - Skybox
 - Moving clouds
