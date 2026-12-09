@@ -170,11 +170,27 @@ void Robot::m_reactWindow(float deltaTime, float currentTime)
 }
 void Robot::m_reactSculpture(float deltaTime, float currentTime)
 {
-	if (m_animationTime > 1.0f)
+	if (m_animationTime > 6.0f)
 	{
+		m_head->setHeadPercentage(0.0f);
+		m_head->setHeadColor(glm::vec3(0.0f, 0.0f, 0.0f));
 		m_animationTime = 0.0f;
 		m_state = RobotState::neutral;
 	}
+	if (m_animationTime < 5.0f) // Wind up
+	{
+		float scaledTime = m_animationTime / 5.0f;
+		m_head->setChitterSpeed(std::sin(m_animationTime / 5.0f * glm::pi<float>()) * 8.0f);
+		m_head->setHeadPercentage(scaledTime);
+		m_head->setHeadColor(glm::vec3(0.0f, 0.0f, 0.1f));
+	}
+	if (m_animationTime < 6.0f) // Wind down
+	{
+		float scaledTime = (m_animationTime - 5.0f) / 1.0f;
+		m_head->setChitterSpeed(2.0f);
+		m_head->setHeadPercentage(1 - scaledTime);
+	}
+
 	return;
 }
 void Robot::m_pause(float deltaTime, float currentTime)
@@ -206,21 +222,31 @@ int Robot::setState(RobotState state)
 void Robot::m_animateBody(float deltaTime, float currentTime)
 {
 	// Fix body rotation to be shortest
-	float rotationDifference = std::abs(m_targetBodyRotation - m_currentBodyRotation);
-	if (rotationDifference > 0.01f)
+	float rotationDifference = std::fmod((m_targetBodyRotation - m_currentBodyRotation) + glm::pi<float>(), glm::two_pi<float>());
+	if (rotationDifference < 0.0f)
+	{
+		rotationDifference += glm::two_pi<float>();
+	}
+	rotationDifference -= glm::pi<float>();
+	if (std::abs(rotationDifference) > 0.01f)
 	{
 
-		if (rotationDifference < 0.01f)
+		m_currentBodyRotation += rotationDifference * deltaTime * 5.0f;
+		m_currentBodyRotation = std::fmod(m_currentBodyRotation + glm::pi<float>(), glm::two_pi<float>()) - glm::pi<float>();
+		if (m_currentBodyRotation < 0.0f)
 		{
-			m_currentBodyRotation = m_targetBodyRotation;
+			m_currentBodyRotation += glm::two_pi<float>();
 		}
-		else
+		else if (m_currentBodyRotation > glm::two_pi<float>())
 		{
-			m_currentBodyRotation += std::copysign(1.0f, m_targetBodyRotation - m_currentBodyRotation) * deltaTime * 5.0f;
+			m_currentBodyRotation -= glm::two_pi<float>();
 		}
-		// std::cout << "Animating body rotation: " << m_currentBodyRotation << std::endl;
-		m_bodyRotTransform->transform = glm::rotate(glm::mat4(1.0f), m_currentBodyRotation, glm::vec3(0.0f, 1.0f, 0.0f));
 	}
+	else
+	{
+		m_currentBodyRotation = m_targetBodyRotation;
+	}
+	m_bodyRotTransform->transform = glm::rotate(glm::mat4(1.0f), m_currentBodyRotation, glm::vec3(0.0f, 1.0f, 0.0f));
 	switch (m_state)
 	{
 	case RobotState::reactPhone:

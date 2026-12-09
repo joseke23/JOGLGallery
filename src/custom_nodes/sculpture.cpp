@@ -69,7 +69,7 @@ void Sculpture::animate(float deltaTime, float currentTime)
 
 glm::vec3 Sculpture::getPosition() const
 {
-	return glm::vec3(10.0f, -0.5f, -25.0f);
+	return glm::vec3(10.0f, -5.0f, -30.0f);
 }
 void Sculpture::setTexture(int index)
 {

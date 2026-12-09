@@ -175,6 +175,7 @@ int main()
         // std::cout << "Phone Position: " << phoneTrans->getPosition().x << ", " << phoneTrans->getPosition().y << ", " << phoneTrans->getPosition().z << std::endl;
         phone->isOn = distanceFromCamera < 10.0f;
         phone->animate(deltaTime);
+        std::cout << "camera position: " << camera.position.x << ", " << camera.position.y << ", " << camera.position.z << std::endl;
         // sculpture
         sculpture->animate(deltaTime, glfwGetTime());
         if (glfwGetKey(window, GLFW_KEY_Z) == GLFW_PRESS)
@@ -291,7 +292,7 @@ int main()
             case 5:
                 if (robot->isStatic())
                 {
-                    robot->lookAt(glm::vec3(0.0f, 0.0f, -50.0f));
+                    robot->lookAt(sculpture->getPosition());
                     robotState = 6;
                     robotAnimationTime = 0.0f;
                     robot->setState(RobotState::reactSculpture);
