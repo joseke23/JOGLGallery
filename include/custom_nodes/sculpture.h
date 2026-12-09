@@ -10,7 +10,7 @@ private:
     Material *m_sculptureMaterial;
     Material *m_lightMaterial;
     std::vector<const Texture *> m_faceTextures;
-    SGTransformNode *m_sculptureTransform;
+    SGTransformNode *m_sculpturePosTransform;
     SGLightNode *m_spot;
     SGModelNode *m_sculptureModel;
     SGTransformNode *m_stalkTransform;
@@ -19,10 +19,11 @@ private:
 public:
     bool discoMode;
     float intensity;
+    float speed;
 
     Sculpture(ResourceManager &resourceManager, std::string name = "Unnamed Sculpture Node");
     void traverse(const glm::mat4 &parentTransform, std::vector<Model> &models, std::vector<Light> &lights) override;
     void print() override;
-    void animate(float deltaTime);
+    void animate(float deltaTime, float currentTime);
 };
 #endif

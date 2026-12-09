@@ -17,10 +17,10 @@ The robot class manages the body and foot and gives instructions to the head
 enum class RobotState
 {
     neutral,
-    angry,
-    awe,
-    shock,
-    bow
+    reactPhone,
+    reactWindow,
+    reactSculpture,
+    pause
 };
 
 class Robot : public SGNode
@@ -32,23 +32,33 @@ private:
     float m_currentBodyRotation;
 
     SGTransformNode *m_robotPosTransform;
+    SGTransformNode *m_robotScaleTransform;
 
     SGTransformNode *m_footPosTransform;
     SGModelNode *m_footModel;
 
     SGTransformNode *m_bodyRotTransform;
+    SGTransformNode *m_bodyPosTransform;
     SGModelNode *m_bodyModel;
 
     RobotHead *m_head;
+    SGTransformNode *m_headPosTransform;
     // Body and head
     RobotState m_state;
     float m_animationTime;
     void m_animateBody(float deltaTime, float currentTime);
 
-    void m_animateAngry(float deltaTime, float currentTime);
-    void m_animateAwe(float deltaTime, float currentTime);
-    void m_animateBow(float deltaTime, float currentTime);
-    void m_animateShock(float deltaTime, float currentTime);
+    void m_reactPhone(float deltaTime, float currentTime);
+    void m_reactWindow(float deltaTime, float currentTime);
+    void m_pause(float deltaTime, float currentTime);
+    void m_reactSculpture(float deltaTime, float currentTime);
+
+    float m_robotHeight{1.0f};
+    float m_robotWidth{1.0f};
+    void m_animateScale();
+
+    void m_setBodyTranslate(float translateY);
+    void m_setHeadTranslate(float translateY);
 
     // Foot
     void m_animateMovement(float deltaTime, float currentTime);

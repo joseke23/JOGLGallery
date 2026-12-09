@@ -4,7 +4,7 @@ Gallery::Gallery(ResourceManager &resourceManager, std::string name)
 	: SGNode(name)
 {
 	// Section 1
-	m_floor1 = new SGModelNode(Model(resourceManager.getMesh("plane"), resourceManager.getMaterial("wood"),
+	m_floor1 = new SGModelNode(Model(resourceManager.getMesh("plane"), resourceManager.getMaterial("woodPlanks"),
 									 glm::scale(glm::translate(glm::mat4(1.0f), glm::vec3(-10.0f, -5.0f, 0.0f)), glm::vec3(10.0f, 1.0f, 30.0f))),
 							   "Floor 1");
 	m_leftWall = new SGModelNode(Model(resourceManager.getMesh("cube"), resourceManager.getMaterial("flatColor"),

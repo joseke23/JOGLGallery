@@ -83,7 +83,7 @@ int main()
     glEnable(GL_DEPTH_TEST);
     glEnable(GL_BLEND);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-	std::cout << "OpenGL initialized successfully." << std::endl;
+    std::cout << "OpenGL initialized successfully." << std::endl;
     /*-------------RESOURCE LOADING-------------*/
     ResourceManager resourceManager("assets/");
     const Material *material = resourceManager.getMaterial("standard");
@@ -98,8 +98,7 @@ int main()
 
     //  Light and renderer setup
     // Will change
-    std::vector<Light> lights = {Light(glm::vec3(0.0f, 5.0f, 5.0f), glm::vec3(1.0f, 1.0f, 1.0f), LightType::POINT, glm::vec3(1.0f, -0.007f, -0.0017f)),
-                                 Light(glm::vec3(0.0f, 5.0f, -5.0f), glm::vec3(1.0f, 1.0f, 1.0f), LightType::SPOT, glm::vec3(1.0f, -0.007f, -0.0017f), glm::vec3(-1.0f), glm::cos(glm::radians(12.5f)), glm::cos(glm::radians(17.5f))),
+    std::vector<Light> lights = {Light(glm::vec3(0.0f, 5.0f, 5.0f), glm::vec3(1.0f, 1.0f, 1.0f), LightType::POINT, glm::vec3(1.0f, -0.045f, -0.0075f)),
                                  Light(glm::vec3(-5.0f, 5.0f, 0.0f), glm::vec3(0.2f), LightType::DIRECTIONAL, glm::vec3(1.0f, 0.0f, 0.0f), glm::vec3(-1.0f, -1.0f, -0.2f))};
 
     /*-------------SCENE GRAPH SETUP-------------*/
@@ -150,7 +149,8 @@ int main()
     // Finding phone
     Phone *phone = static_cast<Phone *>(root.findNodeByName("Phone"));
     SGTransformNode *phoneTrans = static_cast<SGTransformNode *>(root.findNodeByName("Phone Transform"));
-
+    // Finding sculpture
+    Sculpture *sculpture = static_cast<Sculpture *>(root.findNodeByName("Sculpture"));
     // Robot
     Robot *robot = static_cast<Robot *>(root.findNodeByName("Robot"));
     float robotAnimationTime = 0.0f;
@@ -161,7 +161,7 @@ int main()
 
     // Render loop
     glfwSwapInterval(0); // Just for fun
-	std::cout << "Starting render loop" << std::endl;
+    std::cout << "Starting render loop" << std::endl;
     while (!glfwWindowShouldClose(window))
     {
         /* -------------PROCESSING and animation--------------*/
@@ -169,13 +169,14 @@ int main()
         // std::cout << "\rFPS: " << 1.0 / deltaTime << "    " << std::flush;
         lastFrame = glfwGetTime();
 
-        float distanceFromCamera = glm::length(camera.position - phoneTrans->getPosition());
+        float distanceFromCamera = glm::length(robot->getPosition() - phoneTrans->getPosition());
         // std::cout << distanceFromCamera << std::endl;
         // std::cout << "Camera Position: " << camera.position.x << ", " << camera.position.y << ", " << camera.position.z << std::endl;
         // std::cout << "Phone Position: " << phoneTrans->getPosition().x << ", " << phoneTrans->getPosition().y << ", " << phoneTrans->getPosition().z << std::endl;
         phone->isOn = distanceFromCamera < 10.0f;
         phone->animate(deltaTime);
-
+        // sculpture
+        sculpture->animate(deltaTime, glfwGetTime());
         // Camera
         input_handler.processInput();
         float targetFov = glfwGetKey(window, GLFW_KEY_C) == GLFW_PRESS ? glm::radians(15.0f) : glm::radians(45.0f);
@@ -187,6 +188,14 @@ int main()
         skyboxPosTrans->transform = glm::translate(glm::mat4(1.0f), camera.position);
 
         // Robot
+        if (glfwGetKey(window, GLFW_KEY_P) == GLFW_PRESS)
+        {
+            robotOn = false;
+        }
+        else if (glfwGetKey(window, GLFW_KEY_O) == GLFW_PRESS)
+        {
+            robotOn = true;
+        }
         if (robotOn)
         {
             robotAnimationTime += deltaTime;
@@ -207,7 +216,7 @@ int main()
                     robotState = 2;
                     robotAnimationTime = 0.0f;
                     robot->lookAt(phoneTrans->getPosition());
-                    robot->setState(RobotState::angry);
+                    robot->setState(RobotState::reactPhone);
                     std::cout << "Robot looking at phone" << std::endl;
                 }
                 break;
@@ -215,7 +224,11 @@ int main()
 
                 if (robot->getState() == RobotState::neutral)
                 {
-                    robot->goTo(glm::vec2(0.0f, -30.0f));
+                    bool test = robot->goTo(glm::vec2(0.0f, -30.0f));
+                    if (test)
+                    {
+                        std::cout << "Robot Failed to go to window" << std::endl;
+                    }
                     std::cout << "Robot going to window" << std::endl;
                     robotState = 3;
                 }
@@ -226,14 +239,19 @@ int main()
                     robot->lookAt(glm::vec3(0.0f, 0.0f, -50.0f));
                     robotState = 4;
                     robotAnimationTime = 0.0f;
-                    robot->setState(RobotState::awe);
+                    robot->setState(RobotState::reactWindow);
                     std::cout << "Robot looking at window" << std::endl;
                 }
                 break;
             case 4: // window to statue
                 if (robot->getState() == RobotState::neutral)
                 {
-                    robot->goTo(glm::vec2(10.0f, -25.0f));
+                    bool test = robot->goTo(glm::vec2(10.0f, -25.0f));
+                    if (test)
+                    {
+                        std::cout << "Robot Failed to go to statue" << std::endl;
+                    }
+                    robotAnimationTime = 0.0f;
                     std::cout << "Robot going to statue" << std::endl;
                     robotState = 5;
                 }
@@ -244,7 +262,7 @@ int main()
                     robot->lookAt(glm::vec3(0.0f, 0.0f, -50.0f));
                     robotState = 6;
                     robotAnimationTime = 0.0f;
-                    robot->setState(RobotState::shock);
+                    robot->setState(RobotState::reactSculpture);
                     std::cout << "Robot looking at statue" << std::endl;
                 }
                 break;
@@ -252,7 +270,11 @@ int main()
 
                 if (robot->getState() == RobotState::neutral)
                 {
-                    robot->goTo(glm::vec2(10.0f, -15.0f)); // CHANGE WITH STATUS
+                    bool test = robot->goTo(glm::vec2(10.0f, -15.0f)); // CHANGE WITH STATUS
+                    if (test)
+                    {
+                        std::cout << "Robot Failed to go to random" << std::endl;
+                    }
                     std::cout << "Robot going to random" << std::endl;
                     robotState = 7;
                 }
@@ -263,7 +285,7 @@ int main()
 
                     robotAnimationTime = 0.0f;
                     std::cout << "Robot at random" << std::endl;
-                    bool test = robot->goTo(glm::vec2(-10.0f, -10.0f));
+                    bool test = robot->goTo(glm::vec2(0.0f, -10.0f));
                     if (test)
                     {
                         std::cout << "Robot Failed to go to center" << std::endl;
@@ -275,8 +297,8 @@ int main()
             case 8: // random to center
                 if (robot->isStatic())
                 {
-                    robot->setState(RobotState::bow);
-                    std::cout << "Robot bowing" << std::endl;
+                    robot->setState(RobotState::pause);
+                    std::cout << "Robot pausing" << std::endl;
                     robotState = 9;
                 }
                 break;
@@ -284,7 +306,7 @@ int main()
                 if (robot->getState() == RobotState::neutral)
                 {
                     robotState = 0;
-                    robot->setPosition(glm::vec3(0.0f, -5.0f, 0.0f)); // CHANGE WITH START
+                    robot->setPosition(glm::vec3(-10.0f, -4.5f, 10.0f)); // CHANGE WITH START
                     std::cout << "Robot reset" << std::endl;
                 }
                 break;

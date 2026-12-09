@@ -17,27 +17,33 @@ Robot::Robot(ResourceManager &resourceManager, std::string name)
 	  m_targetBodyRotation(0.0f), m_currentBodyRotation(0.0f)
 {
 	std::cout << "Creating Robot Node" << std::endl;
+	// Robot Position and Scale
 	m_robotPosTransform = new SGTransformNode(glm::translate(glm::mat4(1.0f), glm::vec3(-10.0f, -4.5f, 10.0f)), "Robot Transform");
-	SGTransformNode *robotScaleTransform = new SGTransformNode(glm::scale(glm::mat4(1.0f), glm::vec3(ROBOT_SIZE)), "Robot Scale Transform");
-	m_robotPosTransform->addChild(robotScaleTransform);
+	m_robotScaleTransform = new SGTransformNode(glm::scale(glm::mat4(1.0f), glm::vec3(ROBOT_SIZE)), "Robot Scale Transform");
+	m_robotPosTransform->addChild(m_robotScaleTransform);
+	m_children.push_back(m_robotPosTransform);
+	// Foot
 	m_footPosTransform = new SGTransformNode(glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 0.5f, 0.0f)), "Robot Body Transform");
 	m_footModel = new SGModelNode(Model(resourceManager.getMesh("sphere"), resourceManager.getMaterial("robotFoot"),
 										glm::mat4(1.0f)),
 								  "Robot Foot");
-	robotScaleTransform->addChild(m_footPosTransform);
+	m_robotScaleTransform->addChild(m_footPosTransform);
 	m_footPosTransform->addChild(m_footModel);
-
+	// Body
+	m_bodyPosTransform = new SGTransformNode(glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 0.0f, 0.0f)), "Robot Body Transform");
 	m_bodyRotTransform = new SGTransformNode(glm::mat4(1.0f), "Robot Body Transform"); // Unneeded but might be useful
 	m_bodyModel = new SGModelNode(Model(resourceManager.getMesh("sphere"), resourceManager.getMaterial("robotBody"),
 										glm::translate(glm::scale(glm::mat4(1.0f), glm::vec3(0.9f, ROBOT_BODY_SIZE, 0.9f)), glm::vec3(0.0f, 1.0f, 0.0f))),
 								  "Robot Body");
 	m_footPosTransform->addChild(m_bodyRotTransform);
-	m_bodyRotTransform->addChild(m_bodyModel);
+	m_bodyRotTransform->addChild(m_bodyPosTransform);
+	m_bodyPosTransform->addChild(m_bodyModel);
 
+	m_headPosTransform = new SGTransformNode(glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 0.0f, 0.0f)), "Robot Head Transform");
 	m_head = new RobotHead(resourceManager, "Robot Head");
-	m_bodyModel->addChild(m_head);
+	m_bodyModel->addChild(m_headPosTransform);
+	m_headPosTransform->addChild(m_head);
 
-	m_children.push_back(m_robotPosTransform);
 	std::cout << "Robot Node Created" << std::endl;
 }
 
@@ -54,6 +60,7 @@ void Robot::animate(float deltaTime, float currentTime)
 
 	m_animateBody(deltaTime, currentTime);
 	m_animateMovement(deltaTime, currentTime);
+	m_animateScale();
 	m_head->animate(deltaTime, currentTime);
 	m_animationTime += deltaTime;
 	// std::cout << "Robot Animation Time: " << m_animationTime << std::endl;
@@ -114,7 +121,54 @@ void Robot::m_animateRoll(float deltaTime, glm::vec2 direction)
 
 	m_footModel->model.modelMatrix = glm::rotate(m_footModel->model.modelMatrix, angle, axis);
 }
-void Robot::m_animateAngry(float deltaTime, float currentTime)
+void Robot::m_reactPhone(float deltaTime, float currentTime)
+{
+	if (m_animationTime > 9.0f)
+	{
+		m_animationTime = 0.0f;
+		m_state = RobotState::neutral;
+	}
+	if (m_animationTime < 5.0f) // Wind up
+	{
+		m_head->setChitterSpeed(m_animationTime / 5.0f * 6.0f + 2.0f);
+		m_head->setHeadPercentage(m_animationTime / 5.0f);
+		m_head->setHeadColor(glm::vec3(1.0f, 0.0f, 0.0f));
+		m_robotHeight = 1.0f + std::sin(m_animationTime / 5.0f * glm::two_pi<float>() * 3.25f) * (m_animationTime / 5.0f) * 0.3f;
+		// m_robotWidth = 1.0f + std::sin(m_animationTime / 2.5f * glm::two_pi<float>()) * (m_animationTime / 2.5f);
+	}
+	else if (m_animationTime < 6.0f) // Reaction
+	{
+		float scaledTime = (m_animationTime - 5.0f) / 1.0f;
+		m_head->setChitterSpeed(0.0f);
+		m_head->setAntennaTranslation(std::sin(scaledTime * glm::pi<float>()) * 0.5f);
+		m_setBodyTranslate(std::sin(scaledTime * glm::pi<float>()));
+		m_setHeadTranslate(std::sin(scaledTime * glm::pi<float>()));
+	}
+	else if (m_animationTime < 8.0f) // Wind down
+	{
+		float scaledTime = (m_animationTime - 6.0f) / 2.0f;
+		m_robotHeight = 1.3f - scaledTime * 0.3f;
+		m_head->setHeadPercentage(1.0f - scaledTime);
+	}
+	return;
+}
+void Robot::m_reactWindow(float deltaTime, float currentTime)
+{
+	if (m_animationTime > 7.0f)
+	{
+		m_animationTime = 0.0f;
+		m_state = RobotState::neutral;
+	}
+	if (m_animationTime < 6.0f)
+	{
+
+		m_head->setChitterSpeed(0.0f);
+		m_head->setMandibleRotation(glm::vec3((1 - std::pow(std::cos(m_animationTime / 6.0f * glm::pi<float>()), 4.0f)) * glm::radians(60.0f), 0.0f, 0.0f));
+		m_robotHeight = 1.0f - std::sin(m_animationTime / 6.0f * glm::pi<float>()) * (m_animationTime / 6.0f) * 0.3f;
+	}
+	return;
+}
+void Robot::m_reactSculpture(float deltaTime, float currentTime)
 {
 	if (m_animationTime > 1.0f)
 	{
@@ -123,7 +177,7 @@ void Robot::m_animateAngry(float deltaTime, float currentTime)
 	}
 	return;
 }
-void Robot::m_animateAwe(float deltaTime, float currentTime)
+void Robot::m_pause(float deltaTime, float currentTime)
 {
 	if (m_animationTime > 1.0f)
 	{
@@ -132,24 +186,7 @@ void Robot::m_animateAwe(float deltaTime, float currentTime)
 	}
 	return;
 }
-void Robot::m_animateBow(float deltaTime, float currentTime)
-{
-	if (m_animationTime > 1.0f)
-	{
-		m_animationTime = 0.0f;
-		m_state = RobotState::neutral;
-	}
-	return;
-}
-void Robot::m_animateShock(float deltaTime, float currentTime)
-{
-	if (m_animationTime > 1.0f)
-	{
-		m_animationTime = 0.0f;
-		m_state = RobotState::neutral;
-	}
-	return;
-}
+
 int Robot::goTo(glm::vec2 position)
 {
 
@@ -186,17 +223,17 @@ void Robot::m_animateBody(float deltaTime, float currentTime)
 	}
 	switch (m_state)
 	{
-	case RobotState::angry:
-		m_animateAngry(deltaTime, currentTime);
+	case RobotState::reactPhone:
+		m_reactPhone(deltaTime, currentTime);
 		break;
-	case RobotState::awe:
-		m_animateAwe(deltaTime, currentTime);
+	case RobotState::reactWindow:
+		m_reactWindow(deltaTime, currentTime);
 		break;
-	case RobotState::bow:
-		m_animateBow(deltaTime, currentTime);
+	case RobotState::pause:
+		m_pause(deltaTime, currentTime);
 		break;
-	case RobotState::shock:
-		m_animateShock(deltaTime, currentTime);
+	case RobotState::reactSculpture:
+		m_reactSculpture(deltaTime, currentTime);
 		break;
 	default:
 		break;
@@ -205,6 +242,10 @@ void Robot::m_animateBody(float deltaTime, float currentTime)
 
 bool Robot::isStatic() const
 {
+	if (m_targetPosition == glm::vec2(256.0f, 256.0f))
+	{
+		return true;
+	}
 	return glm::length(m_velocity) < 0.1f && glm::length(m_targetPosition - glm::vec2(getPosition().x, getPosition().z)) < 0.1f;
 }
 RobotState Robot::getState() const
@@ -224,4 +265,20 @@ void Robot::lookAt(glm::vec3 target)
 void Robot::setPosition(glm::vec3 position)
 {
 	m_robotPosTransform->transform = glm::translate(glm::mat4(1.0f), position);
+}
+
+void Robot::m_animateScale()
+{
+
+	m_robotScaleTransform->transform = glm::scale(glm::mat4(1.0f), glm::vec3(m_robotWidth, m_robotHeight, m_robotWidth));
+}
+
+void Robot::m_setBodyTranslate(float translateY)
+{
+	m_bodyPosTransform->transform = glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, translateY, 0.0f));
+}
+
+void Robot::m_setHeadTranslate(float translateY)
+{
+	m_headPosTransform->transform = glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, translateY, 0.0f));
 }

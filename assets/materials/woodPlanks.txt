@@ -1,0 +1,8 @@
+shader: "woodPlanks"
+mWoodDark: (1.0,0.6,0.2)
+mWoodLight: (0.3,0.1,0.0)
+mSpecular: 0.0
+mShininess: 100.0
+mDiffuseTex: "plankTex"
+tileX: 1
+tileY: 3

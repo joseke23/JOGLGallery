@@ -37,7 +37,7 @@ uniform float highestIntensity;
 in vec3 aPosition;
 in vec3 aNormal;
 in vec2 aTexCoord;
-flat in int facenum;
+flat in int faceNum;
 
 // ----- OUTPUT ------
 out vec4 fragColor;
@@ -59,6 +59,7 @@ vec3 CalcLightContribution(Light light, vec3 normal, vec3 position, vec3 viewDir
     vec3 ambient = light.color * mAmbient * vec3(texture(diffuseTex, aTexCoord)) * 0.05f / highestIntensity;
 
     // gives the cosine of the angle between light direction and light-frag vector
+    bool onScreen = aTexCoord.x >= 0.1 && aTexCoord.x <= 0.9 && aTexCoord.y >= 0.1 && aTexCoord.y <= 0.9;
     float diffAngle = dot(-lightDir, normalize(light.direction));
     float cutoffDiff = light.innerConeLimit - light.outerConeLimit;
     cutoffDiff = cutoffDiff == 0 ? 0.00000001 : cutoffDiff;
@@ -66,10 +67,14 @@ vec3 CalcLightContribution(Light light, vec3 normal, vec3 position, vec3 viewDir
 
     // gives the cosine of the angle between normal and light direction
     float diff = max(dot(normal, lightDir), 0.0);
-    vec3 diffuse = light.color * diff * mDiffuse * vec3(texture(diffuseTex, aTexCoord)) * directionalIntensity * attenuation / highestIntensity; //
+    vec3 dTexCol = vec3(texture(diffuseTex, aTexCoord));
+    dTexCol = faceNum == 0 && onScreen ? vec3(0.0) : dTexCol;
+    vec3 diffuse = light.color * diff * mDiffuse * dTexCol * directionalIntensity * attenuation / highestIntensity; //
 
     vec3 reflectDir = reflect(-lightDir, aNormal);
-    vec3 specular = min(pow(max(dot(viewDir, reflectDir), 0.0), mShininess) * light.color, 1.0) * vec3(texture(specularTex, aTexCoord)) * mSpecular * directionalIntensity;
+    vec3 sTexCol = vec3(texture(specularTex, aTexCoord));
+    sTexCol = faceNum == 0 && onScreen ? vec3(1.0) : sTexCol;
+    vec3 specular = min(pow(max(dot(viewDir, reflectDir), 0.0), mShininess) * light.color, 1.0) * sTexCol * mSpecular * directionalIntensity;
 
     vec3 result = min(ambient + diffuse, 1.0);
     return result;
@@ -87,7 +92,8 @@ void main()
 
     vec3 emmission = vec3(texture(emmissiveTex, aTexCoord)) * mEmmissive;
 
-    result = result + (facenum == 0 ? emmission : vec3(0.0));
+    bool onScreen = aTexCoord.x >= 0.1 && aTexCoord.x <= 0.9 && aTexCoord.y >= 0.1 && aTexCoord.y <= 0.9;
+    result = result + (faceNum == 0 && onScreen ? emmission : vec3(0.0));
 
     fragColor = vec4(result, 1.0);
 }

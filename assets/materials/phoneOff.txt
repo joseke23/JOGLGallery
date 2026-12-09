@@ -1,9 +1,9 @@
 shader: "phone"
-diffuseTex: "white"
-specularTex: "white"
+diffuseTex: "metal"
+specularTex: "metal"
 emmissiveTex: "black"
 mAmbient: (0.1,0.1,0.1)
-mDiffuse: (0.1,0.1,0.1)
+mDiffuse: (1.0,1.0,1.0)
 mSpecular: (1.0,1.0,1.0)
 mShininess: 29.0
 mEmmissive: (1.0,1.0,1.0)

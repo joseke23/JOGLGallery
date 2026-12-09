@@ -1,4 +1,0 @@
-shader: "wood"
-mWoodColor: (1.0,0.6,0.2)
-mSpecular: 0.0
-mShininess: 100.0

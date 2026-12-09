@@ -19,5 +19,7 @@ grassHill - https://freepngimg.com/png/28191-field-free-download - CC4.0
 tiles - https://www.deviantart.com/fabooguy/art/Marble-Floor-Tiles-Texture-Tileable-2048x2048-436170199 - CC3.0
 face - https://www.deviantart.com/wollack/art/Face-Lineart-131503180 - CC3.0
 faceFem - https://svgsilh.com/fr/image/1417267.html - CC0.0
+finger - https://openclipart.org/detail/20377 - CC1.0
+plankTex - https://www.swtexture.com/2021/03/black-trevertine-tiles.html - CC
 
 All other textures either procedurally generated or created by me in GIMP

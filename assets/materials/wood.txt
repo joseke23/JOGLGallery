@@ -1,4 +1,6 @@
 shader: "wood"
-mWoodColor: (1.0,0.6,0.2)
+mWoodDark: (1.0,0.6,0.2)
+mWoodLight: (0.3,0.1,0.0)
 mSpecular: 0.0
 mShininess: 100.0
+mDiffuseTex: "tilesSpec"

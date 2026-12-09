@@ -32,7 +32,7 @@ private:
     SGModelNode *m_eyeC;
     Material *m_eyeMaterial;
     SGModelNode *m_antenna;
-    SGTransformNode *m_antennaTransform;
+    SGTransformNode *m_antennaPosTransform;
     SGModelNode *m_mandibleL;
     SGTransformNode *m_mandibleLRotationTransform;
     SGModelNode *m_mandibleR;
@@ -40,7 +40,8 @@ private:
 
     float m_chitterProgress;
     float m_chitterSpeed;
-    void m_setMandibleRotation(glm::vec3 rotation);
+    float m_cuedChitterSpeed;
+    void m_animateChitter(float deltaTime, float currentTime);
 
 public:
     bool isOn;
@@ -53,6 +54,9 @@ public:
     void focusEyes(glm::vec3 target);
     void setHeadColor(glm::vec3 color);
     void setHeadPercentage(float percentage);
+    void setAntennaTranslation(float translateY);
+    void setMandibleRotation(glm::vec3 rotation);
+    void setChitterSpeed(float speed);
 };
 
 #endif

@@ -1,9 +1,9 @@
 #version 330 core
 
 // Set from Material
-uniform sampler2D diffuseTex;
 
-uniform vec3 mWoodColor;
+uniform vec3 mWoodDark;
+uniform vec3 mWoodLight;
 uniform float mSpecular;
 uniform float mShininess;
 
@@ -150,9 +150,10 @@ vec3 getWood(vec3 pos)
     float dist = length(pos.xy) + perlinNoise(pos * 1.5, 3, 0.5) * 0.2;
 
     float ring = smoothstep(0.0, 1.0, fract(dist * 10.0));
-    float grain = rand(vec3(floor(pos.x * 100), floor(pos.y * 100), floor(pos.z * 30))) * 0.2;
-
-    return vec3(1) * (ring - grain);
+    float grain = rand(vec3(floor(pos.x * 400), floor(pos.y * 500), floor(pos.z * 50))) * 0.2;
+    float knot = 0; // smoothstep(0.60, 0.75, rand(vec3(perlinNoise(pos * vec3(2.0, 2.0, 0.6), 2, 0.5)))) * 0.5;
+    float endDarkness = ring - grain + knot;
+    return mix(mWoodLight, mWoodDark, endDarkness);
 }
 
 // -----MAIN-----

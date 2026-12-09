@@ -2,7 +2,7 @@
 
 Phone::Phone(ResourceManager &resourceManager, std::string name)
 	: m_phoneModel(resourceManager.getMesh("cube"), resourceManager.getMaterial("phoneOff")),
-	  m_baseModel(resourceManager.getMesh("cube"), resourceManager.getMaterial("standard")),
+	  m_baseModel(resourceManager.getMesh("cube"), resourceManager.getMaterial("flatColor")),
 	  m_phoneMaterial(new Material(*resourceManager.getMaterial("phoneOff"))),
 	  m_offMaterial(resourceManager.getMaterial("phoneOff")),
 	  m_animationTime(0.0f),

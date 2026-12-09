@@ -1,0 +1,8 @@
+shader: "wood"
+mWoodDark: (1.0,0.6,0.2)
+mWoodLight: (0.2,0.1,0.1)
+mSpecular: 0.0
+mShininess: 100.0
+mDiffuseTex: "tilesSpec"
+time : 0.0
+noiseOverlayTex : "cat"

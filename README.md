@@ -8,6 +8,7 @@ cmake --build build
 ```
 ## Controls
 `1`, `2` and `3` change the sun.
+`p` to pause the robot, `o` to start it.
 
 # Implementation details
 The implementation is split into basics, scenegraph and resources.

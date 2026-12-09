@@ -1,0 +1,2 @@
+vertex: "standardTileVertex"
+fragment: "woodPlanks"

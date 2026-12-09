@@ -69,29 +69,32 @@ RobotHead::RobotHead(ResourceManager &resourceManager, std::string name)
 	eyeCTransform->addChild(m_eyeC);
 	m_children.push_back(eyeCTransform);
 	// ------ANTENNA------
-	m_antennaTransform = new SGTransformNode(glm::translate(glm::mat4(1.0f), glm::vec3(0.2f, 0.5f, 0.0f)), "Robot Antenna Transform");
+
+	m_antennaPosTransform = new SGTransformNode(glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 0.0f, 0.0f)), "Robot Antenna Transform");
+	SGTransformNode *antennaTranform = new SGTransformNode(glm::translate(glm::mat4(1.0f), glm::vec3(0.2f, 0.5f, 0.0f)), "Robot Antenna Transform");
 	m_antenna = new SGModelNode(Model(resourceManager.getMesh("sphere"), resourceManager.getMaterial("robotAntenna"),
 									  glm::scale(glm::mat4(1.0f), glm::vec3(0.03f, 0.4f, 0.03f))),
 								"Robot Antenna");
-	m_antennaTransform->addChild(m_antenna);
-	m_children.push_back(m_antennaTransform);
+	m_antennaPosTransform->addChild(antennaTranform);
+	antennaTranform->addChild(m_antenna);
+	m_children.push_back(m_antennaPosTransform);
 
 	// ------MANDIBLES------
-	SGTransformNode *mandibleLTransform = new SGTransformNode(glm::translate(glm::mat4(1.0f), glm::vec3(-0.2f, 0.0f, 0.5f)), "Robot Left Mandible Transform");
+	SGTransformNode *mandibleLTransform = new SGTransformNode(glm::translate(glm::mat4(1.0f), glm::vec3(-0.3f, 0.0f, 0.45f)), "Robot Left Mandible Transform");
 	m_mandibleLRotationTransform = new SGTransformNode(glm::mat4(1.0f), "Robot Left Mandible Rotation Transform");
 	mandibleLTransform->addChild(m_mandibleLRotationTransform);
 	m_mandibleL = new SGModelNode(Model(resourceManager.getMesh("sphere"), resourceManager.getMaterial("robotMandible"),
-										glm::scale(glm::mat4(1.0f), glm::vec3(0.07f, 0.2f, 0.07f)) * glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 1.0f, 0.0f))),
+										glm::scale(glm::mat4(1.0f), glm::vec3(0.07f, 0.15f, 0.07f)) * glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 1.0f, 0.0f))),
 								  "Robot Left Mandible");
 
 	m_mandibleLRotationTransform->addChild(m_mandibleL);
 	m_children.push_back(mandibleLTransform);
 
-	SGTransformNode *mandibleRTransform = new SGTransformNode(glm::translate(glm::mat4(1.0f), glm::vec3(0.2f, 0.0f, 0.5f)), "Robot Right Mandible Transform");
+	SGTransformNode *mandibleRTransform = new SGTransformNode(glm::translate(glm::mat4(1.0f), glm::vec3(0.3f, 0.0f, 0.45f)), "Robot Right Mandible Transform");
 	m_mandibleRRotationTransform = new SGTransformNode(glm::mat4(1.0f), "Robot Right Mandible Rotation Transform");
 	mandibleRTransform->addChild(m_mandibleRRotationTransform);
 	m_mandibleR = new SGModelNode(Model(resourceManager.getMesh("sphere"), resourceManager.getMaterial("robotMandible"),
-										glm::scale(glm::mat4(1.0f), glm::vec3(0.07f, 0.2f, 0.07f)) * glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 1.0f, 0.0f))),
+										glm::scale(glm::mat4(1.0f), glm::vec3(0.07f, 0.15f, 0.07f)) * glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 1.0f, 0.0f))),
 								  "Robot Right Mandible");
 	m_mandibleRRotationTransform->addChild(m_mandibleR);
 	m_children.push_back(mandibleRTransform);
@@ -101,18 +104,13 @@ RobotHead::RobotHead(ResourceManager &resourceManager, std::string name)
 
 void RobotHead::animate(float deltaTime, float currentTime)
 {
-	focusEyes(glm::vec3(0.0f, 0.0f, -currentTime * 10.0f));
-	setEyeDilation((std::sin(currentTime * 5.0f) + 1.0f) / 2.0f);
-	float rotation = (std::sin(currentTime * 2.0f) + 1.0f) / 2.0f * glm::radians(30.0f);
-	m_setMandibleRotation(glm::vec3(rotation, 0.0f, rotation));
-	m_headMaterial->setUniform("percentage", (std::sin(currentTime * 2.0f) + 1.0f) / 2.0f);
-	m_headMaterial->setUniform("headColor", glm::vec3(1.0f, 0.0f, 0.0f));
+	m_animateChitter(deltaTime, currentTime);
 }
 // Uses euler angles
-void RobotHead::m_setMandibleRotation(glm::vec3 rotation)
+void RobotHead::setMandibleRotation(glm::vec3 rotation)
 {
-	m_mandibleLRotationTransform->transform = glm::eulerAngleZ(rotation.z) * glm::eulerAngleY(rotation.y) * glm::eulerAngleX(rotation.x);
-	m_mandibleRRotationTransform->transform = glm::eulerAngleZ(-rotation.z) * glm::eulerAngleY(-rotation.y) * glm::eulerAngleX(rotation.x);
+	m_mandibleLRotationTransform->transform = glm::eulerAngleZ(rotation.z - glm::radians(90.0f)) * glm::eulerAngleY(rotation.y) * glm::eulerAngleX(rotation.x + 0.3f);
+	m_mandibleRRotationTransform->transform = glm::eulerAngleZ(-rotation.z + glm::radians(90.0f)) * glm::eulerAngleY(-rotation.y) * glm::eulerAngleX(rotation.x + 0.3f);
 }
 void RobotHead::print()
 {
@@ -137,10 +135,37 @@ void RobotHead::focusEyes(glm::vec3 target)
 
 void RobotHead::setHeadColor(glm::vec3 color)
 {
-	// TODO
+	m_headMaterial->setUniform("headColor", color);
 }
 
 void RobotHead::setHeadPercentage(float percentage)
 {
-	// TODO
+	m_headMaterial->setUniform("percentage", percentage);
+}
+void RobotHead::setAntennaTranslation(float translateY)
+{
+	m_antennaPosTransform->transform = glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, translateY, 0.0f));
+}
+void RobotHead::setChitterSpeed(float speed)
+{
+	m_cuedChitterSpeed = speed;
+}
+void RobotHead::m_animateChitter(float deltaTime, float currentTime)
+{
+	if (m_chitterSpeed == 0.0f && m_cuedChitterSpeed == 0.0f)
+	{
+		return;
+	}
+	// std::cout << "Chitter progress: " << m_chitterProgress << ", speed: " << m_chitterSpeed << ", cued speed: " << m_cuedChitterSpeed << std::endl;
+	if (m_chitterProgress > 1.0f or m_chitterProgress < 1.0e-6f)
+	{
+		m_chitterProgress = 0.0f;
+		m_chitterSpeed = m_cuedChitterSpeed;
+	}
+
+	m_chitterProgress += m_chitterSpeed * deltaTime;
+
+	float rotationAngle = std::sin(m_chitterProgress * glm::two_pi<float>()) * glm::radians(20.0f);
+
+	setMandibleRotation(glm::vec3(rotationAngle, 0.0f, 0.0f));
 }
