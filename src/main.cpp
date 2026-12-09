@@ -177,6 +177,30 @@ int main()
         phone->animate(deltaTime);
         // sculpture
         sculpture->animate(deltaTime, glfwGetTime());
+        if (glfwGetKey(window, GLFW_KEY_Z) == GLFW_PRESS)
+        {
+            sculpture->discoMode = true;
+        }
+        else if (glfwGetKey(window, GLFW_KEY_X) == GLFW_PRESS)
+        {
+            sculpture->discoMode = false;
+        }
+        if (glfwGetKey(window, GLFW_KEY_UP) == GLFW_PRESS)
+        {
+            sculpture->intensity += deltaTime;
+            if (sculpture->intensity > 1.0f)
+            {
+                sculpture->intensity = 1.0f;
+            }
+        }
+        else if (glfwGetKey(window, GLFW_KEY_DOWN) == GLFW_PRESS)
+        {
+            sculpture->intensity -= deltaTime;
+            if (sculpture->intensity < 0.0f)
+            {
+                sculpture->intensity = 0.0f;
+            }
+        }
         // Camera
         input_handler.processInput();
         float targetFov = glfwGetKey(window, GLFW_KEY_C) == GLFW_PRESS ? glm::radians(15.0f) : glm::radians(45.0f);

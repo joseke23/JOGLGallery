@@ -7,8 +7,10 @@ cmake --build build
 ./build/Robbie
 ```
 ## Controls
-`1`, `2` and `3` change the sun.
+`1`, `2` and `3` change the sun and skybox.
 `p` to pause the robot, `o` to start it.
+`z` to turn on disco mode, `x` to end it.
+`up` and `down` to change spot intensity
 
 # Implementation details
 The implementation is split into basics, scenegraph and resources.

@@ -1,7 +1,7 @@
 #include "sculpture.h"
 
 Sculpture::Sculpture(ResourceManager &resourceManager, std::string name)
-	: SGNode(name)
+	: SGNode(name), intensity(1.0f), discoMode(true), speed(1.0f), m_animationTime(0.0f)
 {
 
 	m_sculptureMaterial = new Material(*resourceManager.getMaterial("wood3D"));
@@ -18,7 +18,7 @@ Sculpture::Sculpture(ResourceManager &resourceManager, std::string name)
 	m_sculptureRotationTransform->addChild(m_sculptureModel);
 	// CHECKPOINT
 	m_stalkTransform = new SGTransformNode(glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 3.0f, 0.0f)), "Sculpture Stalk Transform");
-	sculptureTransform->addChild(m_stalkTransform);
+	m_sculptureRotationTransform->addChild(m_stalkTransform);
 	SGModelNode *stalkModel = new SGModelNode(Model(resourceManager.getMesh("sphere"), m_sculptureMaterial,
 													glm::scale(glm::mat4(1.0f), glm::vec3(0.1f, 1.0f, 0.1f))),
 											  "Sculpture Stalk Model");
@@ -32,6 +32,7 @@ Sculpture::Sculpture(ResourceManager &resourceManager, std::string name)
 	m_stalkTransform->addChild(m_spot);
 
 	m_faceTextures.push_back(resourceManager.getTexture("faceFem"));
+	m_faceTextures.push_back(resourceManager.getTexture("face"));
 }
 
 void Sculpture::traverse(const glm::mat4 &parentTransform, std::vector<Model> &models, std::vector<Light> &lights)
@@ -52,4 +53,16 @@ void Sculpture::animate(float deltaTime, float currentTime)
 	m_sculptureRotationTransform->transform = glm::rotate(glm::mat4(1.0f), std::sin(m_animationTime * 0.5f) * 0.5f + 1.0f, glm::vec3(0.0f, 1.0f, 0.0f));
 	m_sculpturePosTransform->transform = glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, std::sin(m_animationTime * 1.0f) * 1.0f, 0.0f));
 	// std::cout << "Sculpture Animation Time: " << m_animationTime << std::endl;
+
+	// Lights
+	glm::vec3 lightOutput = glm::vec3(1.0f);
+	if (discoMode)
+	{
+		lightOutput = glm::vec3((std::sin(currentTime * speed) + 1.0f) / 2.0f,
+								(std::sin(currentTime * speed + glm::radians(120.0f)) + 1.0f) / 2.0f,
+								(std::sin(currentTime * speed + glm::radians(240.0f)) + 1.0f) / 2.0f);
+	}
+	lightOutput *= intensity;
+	m_lightMaterial->setUniform("mEmmissive", lightOutput);
+	m_spot->light.color = lightOutput;
 }
