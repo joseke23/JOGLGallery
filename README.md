@@ -1,17 +1,24 @@
 A "JOGL" gallery project.
 # Running
+I do not have a mac so I cannot test mac.
+## Linux
 In the source directory
 ```
 cmake -S . -B build
 cmake --build build
 ./build/Robbie
 ```
-Windows
+or 
+```
+./run.sh
+```
+## Windows
 ```
 cmake -S . -B build
 cmake --build build
 ./build/Robbie.exe
 ```
+# Usage
 ## Controls
 `1`, `2` and `3` change the sun and skybox.
 `p` to pause the robot, `o` to start it.
